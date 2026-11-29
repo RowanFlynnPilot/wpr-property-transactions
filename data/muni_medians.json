@@ -1,5 +1,5 @@
 {
-  "generated_on": "2026-11-22",
+  "generated_on": "2026-11-29",
   "use_group": "Single family",
   "months": [
     "2025-12",
@@ -33,7 +33,7 @@
       "county": "Langlade",
       "municipality": "Antigo, City of",
       "median": 150000,
-      "count": 146
+      "count": 149
     },
     {
       "county": "Langlade",
@@ -44,8 +44,8 @@
     {
       "county": "Langlade",
       "municipality": "Elcho, Town of",
-      "median": 235000,
-      "count": 42
+      "median": 240000,
+      "count": 45
     },
     {
       "county": "Langlade",
@@ -140,8 +140,8 @@
     {
       "county": "Lincoln",
       "municipality": "Bradley, Town of",
-      "median": 245000,
-      "count": 88
+      "median": 236250,
+      "count": 90
     },
     {
       "county": "Lincoln",
@@ -158,8 +158,8 @@
     {
       "county": "Lincoln",
       "municipality": "Harrison, Town of",
-      "median": 300000,
-      "count": 41
+      "median": 294000,
+      "count": 42
     },
     {
       "county": "Lincoln",
@@ -170,8 +170,8 @@
     {
       "county": "Lincoln",
       "municipality": "Merrill, City of",
-      "median": 157000,
-      "count": 187
+      "median": 157500,
+      "count": 189
     },
     {
       "county": "Lincoln",
@@ -188,8 +188,8 @@
     {
       "county": "Lincoln",
       "municipality": "Rock Falls, Town of",
-      "median": 305000,
-      "count": 15
+      "median": 311000,
+      "count": 16
     },
     {
       "county": "Lincoln",
@@ -224,8 +224,8 @@
     {
       "county": "Lincoln",
       "municipality": "Tomahawk, City of",
-      "median": 200000,
-      "count": 75
+      "median": 205000,
+      "count": 76
     },
     {
       "county": "Lincoln",
@@ -284,14 +284,14 @@
     {
       "county": "Marathon",
       "municipality": "Cassel, Town of",
-      "median": 287500,
-      "count": 8
+      "median": 235000,
+      "count": 9
     },
     {
       "county": "Marathon",
       "municipality": "Cleveland, Town of",
       "median": 250000,
-      "count": 29
+      "count": 30
     },
     {
       "county": "Marathon",
@@ -363,7 +363,7 @@
       "county": "Marathon",
       "municipality": "Green Valley, Town of",
       "median": 185450,
-      "count": 18
+      "count": 19
     },
     {
       "county": "Marathon",
@@ -386,8 +386,8 @@
     {
       "county": "Marathon",
       "municipality": "Harrison, Town of",
-      "median": 100612,
-      "count": 9
+      "median": 96306,
+      "count": 10
     },
     {
       "county": "Marathon",
@@ -422,14 +422,14 @@
     {
       "county": "Marathon",
       "municipality": "Knowlton, Town of",
-      "median": 405000,
-      "count": 36
+      "median": 410000,
+      "count": 37
     },
     {
       "county": "Marathon",
       "municipality": "Kronenwetter, Village of",
-      "median": 335450,
-      "count": 116
+      "median": 333000,
+      "count": 119
     },
     {
       "county": "Marathon",
@@ -470,14 +470,14 @@
     {
       "county": "Marathon",
       "municipality": "Mosinee, Town of",
-      "median": 99900,
-      "count": 31
+      "median": 130000,
+      "count": 33
     },
     {
       "county": "Marathon",
       "municipality": "Norrie, Town of",
-      "median": 265075,
-      "count": 16
+      "median": 281625,
+      "count": 18
     },
     {
       "county": "Marathon",
@@ -500,8 +500,8 @@
     {
       "county": "Marathon",
       "municipality": "Rib Mountain, Village of",
-      "median": 310000,
-      "count": 107
+      "median": 310500,
+      "count": 110
     },
     {
       "county": "Marathon",
@@ -518,14 +518,14 @@
     {
       "county": "Marathon",
       "municipality": "Rothschild, Village of",
-      "median": 250000,
-      "count": 85
+      "median": 252000,
+      "count": 87
     },
     {
       "county": "Marathon",
       "municipality": "Schofield, City of",
-      "median": 175500,
-      "count": 48
+      "median": 175000,
+      "count": 49
     },
     {
       "county": "Marathon",
@@ -542,8 +542,8 @@
     {
       "county": "Marathon",
       "municipality": "Stettin, Town of",
-      "median": 509900,
-      "count": 31
+      "median": 510000,
+      "count": 33
     },
     {
       "county": "Marathon",
@@ -566,14 +566,14 @@
     {
       "county": "Marathon",
       "municipality": "Wausau, City of",
-      "median": 199500,
-      "count": 636
+      "median": 196750,
+      "count": 643
     },
     {
       "county": "Marathon",
       "municipality": "Wausau, Town of",
-      "median": 290000,
-      "count": 21
+      "median": 294500,
+      "count": 22
     },
     {
       "county": "Marathon",
@@ -584,8 +584,8 @@
     {
       "county": "Marathon",
       "municipality": "Weston, Village of",
-      "median": 317345,
-      "count": 213
+      "median": 316672,
+      "count": 216
     },
     {
       "county": "Marathon",
@@ -608,8 +608,8 @@
     {
       "county": "Portage",
       "municipality": "Almond, Village of",
-      "median": 82000,
-      "count": 9
+      "median": 86000,
+      "count": 10
     },
     {
       "county": "Portage",
@@ -620,8 +620,8 @@
     {
       "county": "Portage",
       "municipality": "Amherst, Town of",
-      "median": 396750,
-      "count": 20
+      "median": 386000,
+      "count": 21
     },
     {
       "county": "Portage",
@@ -662,8 +662,8 @@
     {
       "county": "Portage",
       "municipality": "Grant, Town of",
-      "median": 285000,
-      "count": 43
+      "median": 281000,
+      "count": 44
     },
     {
       "county": "Portage",
@@ -722,8 +722,8 @@
     {
       "county": "Portage",
       "municipality": "Plover, Village of",
-      "median": 325500,
-      "count": 176
+      "median": 325000,
+      "count": 180
     },
     {
       "county": "Portage",
@@ -740,8 +740,8 @@
     {
       "county": "Portage",
       "municipality": "Stevens Point, City of",
-      "median": 249950,
-      "count": 324
+      "median": 250000,
+      "count": 325
     },
     {
       "county": "Portage",
@@ -752,8 +752,8 @@
     {
       "county": "Portage",
       "municipality": "Whiting, Village of",
-      "median": 260425,
-      "count": 28
+      "median": 260850,
+      "count": 29
     },
     {
       "county": "Shawano",
@@ -764,8 +764,8 @@
     {
       "county": "Shawano",
       "municipality": "Angelica, Town of",
-      "median": 299950,
-      "count": 34
+      "median": 289900,
+      "count": 35
     },
     {
       "county": "Shawano",
@@ -794,8 +794,8 @@
     {
       "county": "Shawano",
       "municipality": "Birnamwood, Town of",
-      "median": 331500,
-      "count": 7
+      "median": 248250,
+      "count": 8
     },
     {
       "county": "Shawano",
@@ -806,8 +806,8 @@
     {
       "county": "Shawano",
       "municipality": "Bonduel, Village of",
-      "median": 250000,
-      "count": 27
+      "median": 245000,
+      "count": 28
     },
     {
       "county": "Shawano",
@@ -818,8 +818,8 @@
     {
       "county": "Shawano",
       "municipality": "Cecil, Village of",
-      "median": 290000,
-      "count": 17
+      "median": 255000,
+      "count": 18
     },
     {
       "county": "Shawano",
@@ -867,7 +867,7 @@
       "county": "Shawano",
       "municipality": "Herman, Town of",
       "median": 190000,
-      "count": 14
+      "count": 15
     },
     {
       "county": "Shawano",
@@ -878,8 +878,8 @@
     {
       "county": "Shawano",
       "municipality": "Lessor, Town of",
-      "median": 336450,
-      "count": 10
+      "median": 325000,
+      "count": 11
     },
     {
       "county": "Shawano",
@@ -945,7 +945,7 @@
       "county": "Shawano",
       "municipality": "Shawano, City of",
       "median": 205000,
-      "count": 179
+      "count": 182
     },
     {
       "county": "Shawano",
@@ -1034,8 +1034,8 @@
     {
       "county": "Taylor",
       "municipality": "Greenwood, Town of",
-      "median": 150000,
-      "count": 19
+      "median": 145000,
+      "count": 20
     },
     {
       "county": "Taylor",
@@ -1046,8 +1046,8 @@
     {
       "county": "Taylor",
       "municipality": "Hammel, Town of",
-      "median": 190000,
-      "count": 10
+      "median": 200000,
+      "count": 11
     },
     {
       "county": "Taylor",
@@ -1088,14 +1088,14 @@
     {
       "county": "Taylor",
       "municipality": "Medford, City of",
-      "median": 190000,
-      "count": 69
+      "median": 189500,
+      "count": 70
     },
     {
       "county": "Taylor",
       "municipality": "Medford, Town of",
-      "median": 292500,
-      "count": 36
+      "median": 285000,
+      "count": 37
     },
     {
       "county": "Taylor",
@@ -9032,7 +9032,11 @@
       "Marathon|Bern, Town of": [
         345000
       ],
+      "Marathon|Cassel, Town of": [
+        230500
+      ],
       "Marathon|Cleveland, Town of": [
+        121800,
         169000,
         180000,
         250000,
@@ -9053,7 +9057,8 @@
       "Marathon|Green Valley, Town of": [
         25100,
         185450,
-        185450
+        185450,
+        349900
       ],
       "Marathon|Guenther, Town of": [
         365000
@@ -9063,6 +9068,9 @@
       ],
       "Marathon|Hamburg, Town of": [
         235000
+      ],
+      "Marathon|Harrison, Town of": [
+        87666
       ],
       "Marathon|Hatley, Village of": [
         75000,
@@ -9075,17 +9083,21 @@
         290000,
         300000,
         375000,
+        650000,
         670000
       ],
       "Marathon|Kronenwetter, Village of": [
+        40000,
         220000,
         232000,
         239900,
         266000,
+        277000,
         295000,
         369900,
         396800,
-        595819
+        595819,
+        1550000
       ],
       "Marathon|Maine, Village of": [
         36000,
@@ -9111,11 +9123,15 @@
       ],
       "Marathon|Mosinee, Town of": [
         74900,
+        130000,
+        320000,
         355000,
         550000
       ],
       "Marathon|Norrie, Town of": [
-        100000
+        100000,
+        466695,
+        565000
       ],
       "Marathon|Reid, Town of": [
         1500
@@ -9124,13 +9140,16 @@
         50000,
         120000,
         236000,
+        239900,
         240000,
         265000,
         275000,
         281500,
         285000,
+        315000,
         319929,
         372500,
+        420000,
         450000,
         482000,
         615000,
@@ -9151,6 +9170,8 @@
         265000,
         298320,
         300000,
+        330000,
+        350000,
         360000
       ],
       "Marathon|Schofield, City of": [
@@ -9161,13 +9182,16 @@
         100000,
         115000,
         120000,
+        149500,
         235000
       ],
       "Marathon|Spencer, Village of": [
         376273
       ],
       "Marathon|Stettin, Town of": [
+        510000,
         587500,
+        645000,
         1150000
       ],
       "Marathon|Stratford, Village of": [
@@ -9179,6 +9203,7 @@
       ],
       "Marathon|Wausau, City of": [
         26500,
+        37500,
         45000,
         50000,
         58500,
@@ -9191,6 +9216,9 @@
         145000,
         146000,
         155000,
+        155000,
+        156000,
+        158000,
         160000,
         160000,
         165000,
@@ -9198,6 +9226,7 @@
         175000,
         178000,
         180000,
+        185000,
         185000,
         185000,
         187500,
@@ -9212,8 +9241,10 @@
         250000,
         250000,
         270000,
+        272500,
         300000,
         310000,
+        312000,
         333333,
         335500,
         345000,
@@ -9225,19 +9256,23 @@
       ],
       "Marathon|Wausau, Town of": [
         290000,
-        310000
+        310000,
+        1100000
       ],
       "Marathon|Weston, Town of": [
         330000
       ],
       "Marathon|Weston, Village of": [
         27500,
+        32000,
+        80500,
         100000,
         176000,
         240000,
         245000,
         351091,
         367500,
+        375000,
         394900,
         399900,
         482500
@@ -9250,13 +9285,16 @@
       ],
       "Lincoln|Bradley, Town of": [
         29000,
+        29000,
         45000,
+        89000,
         175000,
         245000,
         408000,
         625000
       ],
       "Lincoln|Harrison, Town of": [
+        181028,
         240000,
         729000
       ],
@@ -9278,8 +9316,10 @@
         160000,
         179000,
         184000,
+        185000,
         205000,
-        219000
+        219000,
+        275000
       ],
       "Lincoln|Merrill, Town of": [
         15000,
@@ -9291,7 +9331,8 @@
       ],
       "Lincoln|Rock Falls, Town of": [
         150000,
-        240000
+        240000,
+        365000
       ],
       "Lincoln|Russell, Town of": [
         145000,
@@ -9315,6 +9356,7 @@
         189000,
         200000,
         200000,
+        360000,
         432678
       ],
       "Lincoln|Wilson, Town of": [
@@ -9326,19 +9368,25 @@
         319000
       ],
       "Langlade|Antigo, City of": [
+        48000,
         55000,
         80000,
         101000,
         150000,
+        166000,
         170000,
         175000,
         197850,
         210000,
-        222500
+        222500,
+        387500
       ],
       "Langlade|Elcho, Town of": [
+        203000,
         380000,
-        579900
+        515741,
+        579900,
+        660000
       ],
       "Langlade|Langlade, Town of": [
         48000
@@ -9374,10 +9422,14 @@
       "Taylor|Goodrich, Town of": [
         560000
       ],
+      "Taylor|Greenwood, Town of": [
+        35000
+      ],
       "Taylor|Grover, Town of": [
         199900
       ],
       "Taylor|Hammel, Town of": [
+        200000,
         400000,
         580000
       ],
@@ -9398,12 +9450,14 @@
       ],
       "Taylor|Medford, City of": [
         72600,
+        144000,
         169900,
         232700,
         241000
       ],
       "Taylor|Medford, Town of": [
         109000,
+        260000,
         285000,
         300000,
         354000
@@ -9417,21 +9471,29 @@
       "Shawano|Almon, Town of": [
         114000
       ],
+      "Shawano|Angelica, Town of": [
+        68000
+      ],
       "Shawano|Belle Plaine, Town of": [
         9000,
         327500,
         485000
+      ],
+      "Shawano|Birnamwood, Town of": [
+        60000
       ],
       "Shawano|Birnamwood, Village of": [
         196000
       ],
       "Shawano|Bonduel, Village of": [
         160000,
+        200000,
         230000,
         325000
       ],
       "Shawano|Cecil, Village of": [
-        34000
+        34000,
+        215000
       ],
       "Shawano|Fairbanks, Town of": [
         177700,
@@ -9448,7 +9510,11 @@
       "Shawano|Hartland, Town of": [
         324900
       ],
+      "Shawano|Herman, Town of": [
+        330000
+      ],
       "Shawano|Lessor, Town of": [
+        225000,
         395000
       ],
       "Shawano|Mattoon, Village of": [
@@ -9462,11 +9528,14 @@
         275000
       ],
       "Shawano|Shawano, City of": [
+        100000,
         148000,
         178000,
+        179900,
         190000,
         192000,
         215100,
+        270000,
         452000
       ],
       "Shawano|Washington, Town of": [
@@ -9495,6 +9564,12 @@
       "Shawano|Wittenberg, Village of": [
         40000
       ],
+      "Portage|Almond, Village of": [
+        212000
+      ],
+      "Portage|Amherst, Town of": [
+        48900
+      ],
       "Portage|Amherst, Village of": [
         200000,
         267500,
@@ -9512,6 +9587,7 @@
         330000
       ],
       "Portage|Grant, Town of": [
+        240000,
         253000,
         325000,
         340000,
@@ -9544,8 +9620,12 @@
       ],
       "Portage|Plover, Village of": [
         142800,
+        182000,
         250000,
+        300000,
         317000,
+        325000,
+        400000,
         554807
       ],
       "Portage|Sharon, Town of": [
@@ -9566,6 +9646,7 @@
         257000,
         259050,
         259900,
+        271000,
         275000,
         285000,
         285000,
@@ -9583,7 +9664,8 @@
         254900,
         259700,
         270000,
-        302500
+        302500,
+        345000
       ]
     }
   }
