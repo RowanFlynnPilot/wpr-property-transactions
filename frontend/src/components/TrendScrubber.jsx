@@ -32,12 +32,21 @@ export default function TrendScrubber({
   // Lines float in the middle 76% of the box; bars grow from the floor.
   const y = (v) => (kind === "bars" ? 100 - (v / (hi || 1)) * 100 : 88 - ((v - lo) / span) * 76);
   const x = (i) => (kind === "bars" ? ((i + 0.5) / n) * 100 : (i / (n - 1)) * 100);
-  const path = (series) =>
-    series
-      .map((v, i) => (v == null ? null : [x(i), y(v)]))
-      .filter(Boolean)
-      .map(([px, py], i) => `${i ? "L" : "M"}${px.toFixed(2)} ${py.toFixed(2)}`)
-      .join(" ");
+  // `broken` lifts the pen at missing months instead of bridging them — used for
+  // the year-earlier line, where a missing month means "not comparable".
+  const path = (series, broken = false) => {
+    let d = "";
+    let pen = false;
+    series.forEach((v, i) => {
+      if (v == null) {
+        if (broken) pen = false;
+        return;
+      }
+      d += `${pen ? "L" : "M"}${x(i).toFixed(2)} ${y(v).toFixed(2)} `;
+      pen = true;
+    });
+    return d.trim();
+  };
 
   const indexAt = (clientX) => {
     const r = ref.current.getBoundingClientRect();
@@ -118,7 +127,7 @@ export default function TrendScrubber({
                 <stop offset="100%" stopColor={color} stopOpacity="0" />
               </linearGradient>
             </defs>
-            {prior && <path className="scrub-prior" d={path(prior)} vectorEffect="non-scaling-stroke" />}
+            {prior && <path className="scrub-prior" d={path(prior, true)} vectorEffect="non-scaling-stroke" />}
             {prior ? (
               <>
                 <path className="scrub-gap up" d={gap.up} />

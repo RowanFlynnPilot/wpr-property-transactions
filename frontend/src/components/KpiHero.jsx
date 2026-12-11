@@ -5,7 +5,7 @@ import { money, moneyCompact, monthLong, monthName, fmtPct, muniLabel, shortMuni
 import { matchesUse } from "../lib/use.js";
 import { useCountUp } from "../lib/useCountUp.js";
 import { TEAL, TEAL_BRIGHT, AMBER } from "../lib/palette.js";
-import { latestCompleteIndex, yoyChange, momChange } from "../lib/history.js";
+import { latestCompleteIndex, yoyChange, momChange, MIN_YOY_SALES } from "../lib/history.js";
 
 // The pop-out charts are the only part of the hero that needs recharts; load
 // them when a card is expanded rather than with the page.
@@ -176,7 +176,11 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
       med,
       cnt,
       last,
-      prior: history.prior?.series[useGroup]?.[geoKey] ?? [],
+      // The year-earlier line follows the same floor as the percentages: a month
+      // is drawn only when it and its year-ago twin both have enough sales.
+      prior: (history.prior?.series[useGroup]?.[geoKey] ?? []).map((v, i) =>
+        Math.min(cnt[i] ?? 0, history.prior.counts[useGroup]?.[geoKey]?.[i] ?? 0) >= MIN_YOY_SALES ? v : null
+      ),
       medianNow: med[last],
       // True year over year: the same month one year earlier.
       yoy: yoyChange(history, useGroup, geoKey, last),
@@ -247,6 +251,8 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
   // The month the lead card is reading out: under the pointer, else the latest
   // complete month.
   const m = medAt ?? stats.last;
+  // A line needs two comparable months in a row; a lone one draws nothing.
+  const hasPriorLine = stats.prior.some((v, i) => v != null && stats.prior[i + 1] != null);
   const mMed = stats.med[m];
   const mYoy = mMed == null ? null : yoyChange(history, useGroup, geoKey, m);
   const mMom = mMed == null ? null : momChange(history, useGroup, geoKey, m);
@@ -299,7 +305,7 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
             <TrendScrubber
               kind="line"
               values={stats.med}
-              prior={stats.prior.some((v) => v != null) ? stats.prior : null}
+              prior={hasPriorLine ? stats.prior : null}
               labels={stats.months.map((k) => monthName(k))}
               active={medAt}
               onActive={setMedAt}
@@ -313,7 +319,7 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
             />
             <div className="kpi-lead-legend" aria-hidden="true">
               <span className="lg-now">Past 12 months</span>
-              {stats.prior.some((v) => v != null) && (
+              {hasPriorLine && (
                 <>
                   <span className="lg-prior">A year earlier</span>
                   <span className="lg-up">Above it</span>
