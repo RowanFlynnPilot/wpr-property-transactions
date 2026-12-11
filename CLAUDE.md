@@ -259,7 +259,8 @@ wpr-property-transactions/
 │       │                     #   TransactionTable, MunicipalityMap, ShareCard,
 │       │                     #   Sparkline, SponsorTag, BookmarkButton,
 │       │                     #   KpiDetailChart, LoadWhenVisible, ChartDataTable,
-│       │                     #   TrendScrubber (SVG-only scrubbable KPI chart), MarketMix
+│       │                     #   TrendScrubber (SVG-only scrubbable KPI chart), MarketMix,
+│       │                     #   PriceStrip (one dot per sale + "compare a price")
 │       ├── lib/              # format.js, use.js, wpr-logo.js, sponsor.js,
 │       │                     #   municipalities.js (generated), useCountUp.js, embed.js
 │       └── styles/           # tokens.css (design tokens) + app.css

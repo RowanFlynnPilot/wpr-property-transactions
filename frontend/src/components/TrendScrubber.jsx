@@ -18,6 +18,7 @@ export default function TrendScrubber({
   ariaLabel,
   color,
   restIndex,
+  formatExtreme,
 }) {
   const ref = useRef(null);
   const id = useId();
@@ -52,6 +53,42 @@ export default function TrendScrubber({
   };
 
   const line = kind === "line" ? path(values) : "";
+
+  // The gap between this year and the same months a year earlier, split where
+  // the lines cross: one shape for months above last year, one for below.
+  const gap = { up: "", down: "" };
+  if (kind === "line" && prior) {
+    const tri = (pts, up) => {
+      gap[up ? "up" : "down"] += `M${pts.map((q) => `${q[0].toFixed(2)} ${q[1].toFixed(2)}`).join(" L")} Z `;
+    };
+    for (let i = 0; i < n - 1; i++) {
+      const [v0, v1, p0, p1] = [values[i], values[i + 1], prior[i], prior[i + 1]];
+      if ([v0, v1, p0, p1].some((v) => v == null)) continue;
+      const a0 = [x(i), y(v0)], a1 = [x(i + 1), y(v1)], b0 = [x(i), y(p0)], b1 = [x(i + 1), y(p1)];
+      const d0 = v0 - p0, d1 = v1 - p1;
+      if (d0 * d1 >= 0) {
+        if (d0 + d1 !== 0) tri([a0, a1, b1, b0], d0 + d1 > 0);
+      } else {
+        const t = d0 / (d0 - d1);
+        const c = [a0[0] + t * (a1[0] - a0[0]), a0[1] + t * (a1[1] - a0[1])];
+        tri([a0, c, b0], d0 > 0);
+        tri([c, a1, b1], d1 > 0);
+      }
+    }
+  }
+
+  // 12-month high and low, among complete months only (the partial current
+  // month can be an extreme on a handful of sales).
+  let hiAt = -1, loAt = -1;
+  if (kind === "line" && formatExtreme) {
+    for (let i = 0; i <= restIndex; i++) {
+      if (values[i] == null) continue;
+      if (hiAt < 0 || values[i] > values[hiAt]) hiAt = i;
+      if (loAt < 0 || values[i] < values[loAt]) loAt = i;
+    }
+    if (hiAt === loAt) hiAt = loAt = -1;
+  }
+  const edge = (i) => (x(i) < 12 ? " at-start" : x(i) > 88 ? " at-end" : "");
   const first = values.findIndex((v) => v != null);
   const lastIdx = n - 1 - [...values].reverse().findIndex((v) => v != null);
 
@@ -82,7 +119,14 @@ export default function TrendScrubber({
               </linearGradient>
             </defs>
             {prior && <path className="scrub-prior" d={path(prior)} vectorEffect="non-scaling-stroke" />}
-            <path d={`${line} L ${x(lastIdx)} 100 L ${x(first)} 100 Z`} fill={`url(#fill-${id})`} />
+            {prior ? (
+              <>
+                <path className="scrub-gap up" d={gap.up} />
+                <path className="scrub-gap down" d={gap.down} />
+              </>
+            ) : (
+              <path d={`${line} L ${x(lastIdx)} 100 L ${x(first)} 100 Z`} fill={`url(#fill-${id})`} />
+            )}
             <path className="scrub-line" d={line} vectorEffect="non-scaling-stroke" />
           </svg>
         ) : (
@@ -92,6 +136,20 @@ export default function TrendScrubber({
             ))}
           </div>
         )}
+        {hiAt >= 0 &&
+          [[hiAt, "hi", "High"], [loAt, "lo", "Low"]].map(([i, cls, word]) => (
+            <span
+              key={cls}
+              className={`scrub-extreme ${cls}${edge(i)}`}
+              style={{ left: `${x(i)}%`, top: `${y(values[i])}%` }}
+              aria-hidden="true"
+            >
+              <i />
+              <b>
+                {word} {formatExtreme(values[i])}
+              </b>
+            </span>
+          ))}
         {kind === "line" && values[shown] != null && (
           <>
             <span className="scrub-cursor" style={{ left: `${x(shown)}%` }} />

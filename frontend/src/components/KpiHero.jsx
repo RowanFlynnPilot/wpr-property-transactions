@@ -1,9 +1,11 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import TrendScrubber from "./TrendScrubber.jsx";
+import Sparkline from "./Sparkline.jsx";
+import PriceStrip from "./PriceStrip.jsx";
 import { money, moneyCompact, monthLong, monthName, pctChange, fmtPct, muniLabel, shortMuni } from "../lib/format.js";
 import { matchesUse } from "../lib/use.js";
 import { useCountUp } from "../lib/useCountUp.js";
-import { TEAL_BRIGHT, AMBER } from "../lib/palette.js";
+import { TEAL, TEAL_BRIGHT, AMBER } from "../lib/palette.js";
 import { BUCKETS, bucketLabel } from "../lib/buckets.js";
 import { latestCompleteIndex } from "../lib/history.js";
 
@@ -76,21 +78,6 @@ function MiniHBars({ rows, max }) {
   );
 }
 
-function MiniHistogram({ bins, max }) {
-  return (
-    <div className="kpi-minihist" aria-hidden="true">
-      {bins.map((b, i) => (
-        <span
-          key={i}
-          className="kpi-minihist-bar"
-          style={{ height: `${max ? (b.count / max) * 100 : 0}%` }}
-          title={`${b.label}: ${b.count}`}
-        />
-      ))}
-    </div>
-  );
-}
-
 // Premium market header: scope-aware (selected county or the whole region). The
 // median + volume cards are driven by the 12-month history; the community + price
 // range cards summarise the live 30-day feed. Each card's mini-chart expands into
@@ -129,7 +116,55 @@ function CashRing({ mix }) {
   );
 }
 
-export default function KpiHero({ history, records, mix, selectedCounty, use = "Overall", useGroup = "All" }) {
+const MIN_COUNTY_SALES = 25;
+
+// One tile per county: latest complete month's median, the change on a year
+// earlier, and the 12-month line. Clicking a tile scopes the whole tool to it.
+function CountyStrip({ history, useGroup, selected, onSelect }) {
+  const tiles = Object.keys(history.series[useGroup] ?? {})
+    .filter((k) => k !== "Region")
+    .map((county) => {
+      const med = history.series[useGroup][county];
+      const last = latestCompleteIndex(history.months, med);
+      const sales = last < 0 ? 0 : history.counts[useGroup][county][last] ?? 0;
+      const salesBefore = last < 0 ? 0 : history.prior?.counts[useGroup]?.[county]?.[last] ?? 0;
+      // A median of a dozen sales swings 40-50% on its own; only compare months
+      // that both rest on a real sample.
+      const thin = Math.min(sales, salesBefore) < MIN_COUNTY_SALES;
+      return {
+        county,
+        med,
+        sales,
+        thin,
+        value: last < 0 ? null : med[last],
+        yoy: last < 0 || thin ? null : pctChange(med[last], history.prior?.series[useGroup]?.[county]?.[last]),
+      };
+    });
+  if (!tiles.length) return null;
+  return (
+    <div className="county-strip" role="group" aria-label="Median sale price by county">
+      {tiles.map((t) => (
+        <button
+          key={t.county}
+          type="button"
+          className={`county-tile${selected === t.county ? " on" : ""}`}
+          aria-pressed={selected === t.county}
+          title={selected === t.county ? "Show all six counties" : `Show ${t.county} County only`}
+          onClick={() => onSelect(t.county)}
+        >
+          <span className="county-name">{t.county}</span>
+          <span className="county-value">{t.value == null ? "—" : moneyCompact(t.value)}</span>
+          <span className="county-delta">
+            {t.yoy == null ? <span className="kpi-sub">too few sales to compare</span> : <><Delta value={t.yoy} /> <span className="kpi-sub">YoY</span></>}
+          </span>
+          <Sparkline values={t.med} color={selected === t.county ? TEAL_BRIGHT : TEAL} />
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export default function KpiHero({ history, records, mix, selectedCounty, onSelectCounty, use = "Overall", useGroup = "All" }) {
   const scopeName = selectedCounty ? `${selectedCounty} County` : "6-County Region";
   const useWord = use === "Overall" ? "" : `${use.toLowerCase()} `;
   const geoKey = selectedCounty || "Region";
@@ -187,7 +222,7 @@ export default function KpiHero({ history, records, mix, selectedCounty, use = "
       label: bucketLabel(b),
       count: scoped.filter((r) => r.sale_price >= b[0] && r.sale_price < b[1]).length,
     }));
-    return { p25: q(0.25), p50: q(0.5), p75: q(0.75), bins, count: prices.length };
+    return { p25: q(0.25), p50: q(0.5), p75: q(0.75), bins, prices, count: prices.length };
   }, [scoped]);
 
   const monthsData = useMemo(
@@ -286,6 +321,7 @@ export default function KpiHero({ history, records, mix, selectedCounty, use = "
               onActive={setMedAt}
               restIndex={stats.last}
               color={TEAL_BRIGHT}
+              formatExtreme={moneyCompact}
               ariaLabel={`Median ${useWord}sale price by month, ${scopeName}`}
               describe={(i) =>
                 `${monthLong(stats.months[i])}: ${stats.med[i] == null ? "no sales" : money(stats.med[i])}`
@@ -293,11 +329,19 @@ export default function KpiHero({ history, records, mix, selectedCounty, use = "
             />
             <div className="kpi-lead-legend" aria-hidden="true">
               <span className="lg-now">Past 12 months</span>
-              {stats.prior.some((v) => v != null) && <span className="lg-prior">A year earlier</span>}
+              {stats.prior.some((v) => v != null) && (
+                <>
+                  <span className="lg-prior">A year earlier</span>
+                  <span className="lg-up">Above it</span>
+                  <span className="lg-down">Below it</span>
+                </>
+              )}
               <span className="lg-hint">Move across the chart to read any month</span>
             </div>
           </div>
         </article>
+
+        <CountyStrip history={history} useGroup={useGroup} selected={selectedCounty} onSelect={onSelectCounty} />
 
         <article className="kpi-card">
           <ExpandBtn onClick={() => setExpanded("sales")} label="monthly sales" />
@@ -357,27 +401,35 @@ export default function KpiHero({ history, records, mix, selectedCounty, use = "
           )}
         </article>
 
-        <article className="kpi-card">
+        <CashRing mix={mix} />
+
+        <article className="kpi-card kpi-price">
           {priceStats && <ExpandBtn onClick={() => setExpanded("range")} label="price distribution" />}
-          <div className="kpi-label">Typical price range · 30 days</div>
+          <div className="kpi-label">Where does a price fall? · last 30 days</div>
           {priceStats ? (
             <>
               <div className="kpi-value kpi-value-range">
                 {moneyCompact(priceStats.p25)}–{moneyCompact(priceStats.p75)}
               </div>
               <div className="kpi-meta">
-                <span className="kpi-sub">middle 50% · median {moneyCompact(priceStats.p50)}</span>
+                <span className="kpi-sub">
+                  half of all {useWord}sales fell in this range · median {moneyCompact(priceStats.p50)}
+                </span>
               </div>
-              <div className="kpi-spark">
-                <MiniHistogram bins={priceStats.bins} max={Math.max(...priceStats.bins.map((b) => b.count))} />
-              </div>
+              <PriceStrip
+                prices={priceStats.prices}
+                p25={priceStats.p25}
+                p50={priceStats.p50}
+                p75={priceStats.p75}
+                what={`${useWord}sales recorded ${
+                  selectedCounty ? `in ${selectedCounty} County` : "across the six counties"
+                } in the last 30 days`}
+              />
             </>
           ) : (
             <div className="kpi-value">—</div>
           )}
         </article>
-
-        <CashRing mix={mix} />
       </div>
 
       {detail && (

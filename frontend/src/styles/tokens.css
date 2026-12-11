@@ -6,6 +6,7 @@
   --wpr-teal: #3a867c;
   --wpr-teal-bright: #4aaba7;
   --wpr-teal-dark: #2f6f66; /* hover / selected */
+  --wpr-amber: #c8922e; /* highlight against teal (matches palette.js AMBER) */
   --wpr-paper: #ffffff; /* page ground — the site is pure white */
   --wpr-tint: #f7f7f5; /* table headers / zebra tint on the white ground */
   --wpr-ink: #111111; /* site body/headline color (rgb 17,17,17) */

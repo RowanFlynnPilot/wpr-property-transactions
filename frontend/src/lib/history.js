@@ -44,6 +44,9 @@ export function trailingYear(raw, span = 12) {
     months: raw.months.slice(start),
     series: cut(raw.series, start, n),
     counts: cut(raw.counts, start, n),
-    prior: { series: cut(raw.series, start - span, n - span) },
+    prior: {
+      series: cut(raw.series, start - span, n - span),
+      counts: cut(raw.counts, start - span, n - span),
+    },
   };
 }
