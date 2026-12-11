@@ -236,6 +236,7 @@ export default function App() {
       <KpiHero
         history={history}
         records={all}
+        mix={feed.market_mix?.[historyGroup(filters.use)]?.[filters.county || "Region"]}
         selectedCounty={filters.county}
         use={filters.use}
         useGroup={historyGroup(filters.use)}

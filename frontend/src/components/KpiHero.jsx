@@ -1,9 +1,9 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
-import Sparkline from "./Sparkline.jsx";
+import TrendScrubber from "./TrendScrubber.jsx";
 import { money, moneyCompact, monthLong, monthName, pctChange, fmtPct, muniLabel, shortMuni } from "../lib/format.js";
 import { matchesUse } from "../lib/use.js";
 import { useCountUp } from "../lib/useCountUp.js";
-import { TEAL, AMBER } from "../lib/palette.js";
+import { TEAL_BRIGHT, AMBER } from "../lib/palette.js";
 import { BUCKETS, bucketLabel } from "../lib/buckets.js";
 import { latestCompleteIndex } from "../lib/history.js";
 
@@ -96,11 +96,47 @@ function MiniHistogram({ bins, max }) {
 // range cards summarise the live 30-day feed. Each card's mini-chart expands into
 // a full pop-out visual (in-flow, so it works embedded where the iframe
 // auto-resizes its height and a fixed overlay would mis-position).
-export default function KpiHero({ history, records, selectedCounty, use = "Overall", useGroup = "All" }) {
+// Share of purchases made without a loan, as a ring. Needs a real sample.
+function CashRing({ mix }) {
+  const ok = mix && mix.financing_known >= 10;
+  const share = ok ? mix.cash / mix.financing_known : 0;
+  const C = 2 * Math.PI * 42;
+  return (
+    <article className="kpi-card kpi-ring-card">
+      <div className="kpi-label">Paid without a loan · 30 days</div>
+      <div className="kpi-ring">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="42" className="ring-track" />
+          {ok && (
+            <circle
+              cx="50"
+              cy="50"
+              r="42"
+              className="ring-value"
+              strokeDasharray={`${share * C} ${C}`}
+              transform="rotate(-90 50 50)"
+            />
+          )}
+        </svg>
+        <div className="kpi-ring-num">{ok ? `${Math.round(share * 100)}%` : "—"}</div>
+      </div>
+      <div className="kpi-meta">
+        <span className="kpi-sub">
+          {ok ? `${mix.cash} of ${mix.financing_known} sales` : "Not enough sales to say"}
+        </span>
+      </div>
+    </article>
+  );
+}
+
+export default function KpiHero({ history, records, mix, selectedCounty, use = "Overall", useGroup = "All" }) {
   const scopeName = selectedCounty ? `${selectedCounty} County` : "6-County Region";
   const useWord = use === "Overall" ? "" : `${use.toLowerCase()} `;
   const geoKey = selectedCounty || "Region";
   const [expanded, setExpanded] = useState(null);
+  // Month under the pointer on each scrubbable chart; null = at rest.
+  const [medAt, setMedAt] = useState(null);
+  const [salesAt, setSalesAt] = useState(null);
   const detailRef = useRef(null);
 
   const stats = useMemo(() => {
@@ -115,6 +151,8 @@ export default function KpiHero({ history, records, selectedCounty, use = "Overa
       months,
       med,
       cnt,
+      last,
+      prior: history.prior?.series[useGroup]?.[geoKey] ?? [],
       medianNow: med[last],
       mom: pctChange(med[last], med[last - 1]),
       // True year over year: the same month one year earlier.
@@ -195,49 +233,104 @@ export default function KpiHero({ history, records, selectedCounty, use = "Overa
 
   const topCommunity = communities[0];
 
+  // The month the lead card is reading out: under the pointer, else the latest
+  // complete month.
+  const m = medAt ?? stats.last;
+  const mMed = stats.med[m];
+  const mYoy = pctChange(mMed, stats.prior[m]);
+  const mMom = m > 0 ? pctChange(mMed, stats.med[m - 1]) : null;
+
   return (
     <section className="kpi" aria-label="Market summary">
-      <div className="kpi-head">
-        <span className="kpi-scope">{scopeName}</span>
-        {use !== "Overall" && <span className="kpi-use">{use}</span>}
-        {trend && <p className="kpi-trend">{trend}</p>}
-      </div>
-
       <div className="kpi-grid">
-        <article className="kpi-card">
+        <article className={`kpi-lead${medAt != null ? " scrubbing" : ""}`}>
           <ExpandBtn onClick={() => setExpanded("median")} label="median price trend" />
-          <div className="kpi-label">Median {useWord}sale price</div>
-          <div className="kpi-value">
-            <MoneyValue target={stats.medianNow} />
+          <div className="kpi-lead-copy">
+            <div className="kpi-lead-tags">
+              <span className="kpi-scope">{scopeName}</span>
+              {use !== "Overall" && <span className="kpi-use">{use}</span>}
+            </div>
+            <div className="kpi-label">
+              Median {useWord}sale price · {monthLong(stats.months[m])}
+              {m > stats.last && <span className="partial-tag"> · partial month</span>}
+            </div>
+            <div className="kpi-lead-value">
+              {mMed == null ? "—" : medAt == null ? <MoneyValue target={mMed} /> : money(mMed)}
+            </div>
+            <div className="kpi-meta">
+              {mYoy != null && (
+                <span className={`kpi-chip ${mYoy >= 0 ? "up" : "down"}`}>
+                  {mYoy >= 0 ? "▲" : "▼"} {fmtPct(mYoy).replace(/[+−-]/, "")} vs. a year earlier
+                </span>
+              )}
+              {mMom != null && (
+                <span className="kpi-chip quiet">
+                  {mMom >= 0 ? "▲" : "▼"} {fmtPct(mMom).replace(/[+−-]/, "")} vs. prior month
+                </span>
+              )}
+            </div>
+            <p className="kpi-lead-note">
+              {medAt == null
+                ? trend
+                : `${(stats.cnt[m] ?? 0).toLocaleString()} sales recorded` +
+                  (stats.prior[m] != null ? ` · ${money(stats.prior[m])} a year earlier` : "")}
+            </p>
           </div>
-          <div className="kpi-meta">
-            {stats.mom != null && (
-              <span className="kpi-deltawrap">
-                <Delta value={stats.mom} /> <span className="kpi-sub">MoM</span>
-              </span>
-            )}
-            {stats.yoy != null && (
-              <span className="kpi-deltawrap">
-                <Delta value={stats.yoy} /> <span className="kpi-sub">YoY</span>
-              </span>
-            )}
-          </div>
-          <div className="kpi-spark">
-            <Sparkline values={stats.med} color={TEAL} />
+          <div className="kpi-lead-chart">
+            <TrendScrubber
+              kind="line"
+              values={stats.med}
+              prior={stats.prior.some((v) => v != null) ? stats.prior : null}
+              labels={stats.months.map((k) => monthName(k)[0])}
+              active={medAt}
+              onActive={setMedAt}
+              restIndex={stats.last}
+              color={TEAL_BRIGHT}
+              ariaLabel={`Median ${useWord}sale price by month, ${scopeName}`}
+              describe={(i) =>
+                `${monthLong(stats.months[i])}: ${stats.med[i] == null ? "no sales" : money(stats.med[i])}`
+              }
+            />
+            <div className="kpi-lead-legend" aria-hidden="true">
+              <span className="lg-now">Past 12 months</span>
+              {stats.prior.some((v) => v != null) && <span className="lg-prior">A year earlier</span>}
+              <span className="lg-hint">Move across the chart to read any month</span>
+            </div>
           </div>
         </article>
 
         <article className="kpi-card">
           <ExpandBtn onClick={() => setExpanded("sales")} label="monthly sales" />
-          <div className="kpi-label">Sales · past 12 months</div>
+          <div className="kpi-label">
+            {salesAt == null ? "Sales · past 12 months" : `Sales · ${monthLong(stats.months[salesAt])}`}
+          </div>
           <div className="kpi-value">
-            <NumberValue target={stats.totalSales} />
+            {salesAt == null ? (
+              <NumberValue target={stats.totalSales} />
+            ) : (
+              (stats.cnt[salesAt] ?? 0).toLocaleString()
+            )}
           </div>
           <div className="kpi-meta">
-            <span className="kpi-sub">{Math.round(stats.totalSales / 12).toLocaleString()} / month avg</span>
+            <span className="kpi-sub">
+              {salesAt == null
+                ? `${Math.round(stats.totalSales / 12).toLocaleString()} / month avg`
+                : salesAt > stats.last
+                  ? "month still in progress"
+                  : "recorded sales"}
+            </span>
           </div>
           <div className="kpi-spark">
-            <Sparkline values={stats.cnt} color={AMBER} />
+            <TrendScrubber
+              kind="bars"
+              values={stats.cnt}
+              active={salesAt}
+              onActive={setSalesAt}
+              restIndex={stats.last}
+              color={AMBER}
+              ariaLabel={`Sales recorded by month, ${scopeName}`}
+              describe={(i) => `${monthLong(stats.months[i])}: ${(stats.cnt[i] ?? 0).toLocaleString()} sales`}
+            />
           </div>
         </article>
 
@@ -283,6 +376,8 @@ export default function KpiHero({ history, records, selectedCounty, use = "Overa
             <div className="kpi-value">—</div>
           )}
         </article>
+
+        <CashRing mix={mix} />
       </div>
 
       {detail && (
