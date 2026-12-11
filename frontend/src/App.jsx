@@ -8,6 +8,7 @@ import TransactionTable from "./components/TransactionTable.jsx";
 import ShareCard from "./components/ShareCard.jsx";
 import DayStrip from "./components/DayStrip.jsx";
 import BuyerMix from "./components/BuyerMix.jsx";
+import PriceFall from "./components/PriceFall.jsx";
 import BookmarkButton from "./components/BookmarkButton.jsx";
 import LoadWhenVisible from "./components/LoadWhenVisible.jsx";
 import { weekStartISO, weekLabel, prettyDate } from "./lib/format.js";
@@ -313,6 +314,7 @@ export default function App() {
 
       {tab === "market" && (
         <div role="tabpanel" id="panel-market" aria-labelledby="tab-market">
+          <PriceFall records={all} selectedCounty={filters.county} use={filters.use} />
           <BiggestDeals records={all} selectedCounty={filters.county} use={filters.use} />
           <SponsorBanner label="Sponsored by" />
           <MarketMix

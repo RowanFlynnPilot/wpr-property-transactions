@@ -8,12 +8,11 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Cell,
   LabelList,
 } from "recharts";
 import ChartDataTable from "./ChartDataTable.jsx";
 import { money, moneyCompact } from "../lib/format.js";
-import { TEAL, TEAL_BRIGHT, AMBER, GRID, AXIS, LABEL } from "../lib/palette.js";
+import { TEAL, AMBER, GRID, AXIS, LABEL } from "../lib/palette.js";
 
 // The full-size chart behind a KPI card's expand button. Lazy-loaded by KpiHero:
 // it is the only thing in the hero that needs recharts, and most visitors never
@@ -46,23 +45,10 @@ function CommunityTip({ active, payload }) {
     </div>
   );
 }
-function RangeTip({ active, payload }) {
-  if (!active || !payload?.length) return null;
-  const d = payload[0].payload;
-  return (
-    <div className="chart-tip">
-      <div className="chart-tip-title">{d.label}</div>
-      <div className="chart-tip-row">
-        Sales<b>{d.count}</b>
-      </div>
-    </div>
-  );
-}
-
 // A plain function, not a component: ResponsiveContainer passes its measured
 // width/height to its DIRECT child, so the child must be the recharts chart
 // itself. Wrapping it in a component swallows the size and nothing draws.
-function visual({ kind, monthsData, communities, priceStats }) {
+function visual({ kind, monthsData, communities }) {
   if (kind === "median") {
     return (
       <AreaChart data={monthsData} margin={{ left: 8, right: 16, top: 8 }}>
@@ -116,24 +102,10 @@ function visual({ kind, monthsData, communities, priceStats }) {
       </BarChart>
     );
   }
-  // range
-  return (
-    <BarChart data={priceStats.bins} margin={{ left: 8, right: 16, top: 18 }}>
-      <CartesianGrid stroke={GRID} vertical={false} />
-      <XAxis dataKey="label" tick={{ fontSize: 11 }} stroke={AXIS} interval={0} />
-      <YAxis allowDecimals={false} tick={{ fontSize: 12 }} stroke={AXIS} width={40} />
-      <Tooltip content={<RangeTip />} cursor={{ fill: "rgba(58,134,124,0.08)" }} />
-      <Bar dataKey="count" radius={[3, 3, 0, 0]} isAnimationActive={false}>
-        {priceStats.bins.map((_, i) => (
-          <Cell key={i} fill={i % 2 ? TEAL_BRIGHT : TEAL} />
-        ))}
-        <LabelList dataKey="count" position="top" style={{ fontSize: 11, fill: LABEL }} />
-      </Bar>
-    </BarChart>
-  );
+  return null;
 }
 
-function table(kind, title, { monthsData, communities, priceStats }) {
+function table(kind, title, { monthsData, communities }) {
   if (kind === "median")
     return {
       rows: monthsData,
@@ -158,17 +130,11 @@ function table(kind, title, { monthsData, communities, priceStats }) {
         { label: "Sales", value: (d) => d.count },
       ],
     };
-  return {
-    rows: priceStats.bins,
-    columns: [
-      { label: "Price range", value: (d) => d.label },
-      { label: "Sales", value: (d) => d.count },
-    ],
-  };
+  return null;
 }
 
-export default function KpiDetailChart({ kind, title, monthsData, communities, priceStats }) {
-  const data = { monthsData, communities, priceStats };
+export default function KpiDetailChart({ kind, title, monthsData, communities }) {
+  const data = { monthsData, communities };
   const t = table(kind, title, data);
   return (
     <>

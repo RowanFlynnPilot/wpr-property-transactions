@@ -260,7 +260,7 @@ wpr-property-transactions/
 │       │                     #   Sparkline, SponsorTag, BookmarkButton,
 │       │                     #   KpiDetailChart, LoadWhenVisible, ChartDataTable,
 │       │                     #   TrendScrubber (SVG-only scrubbable KPI chart), MarketMix,
-│       │                     #   PriceStrip (one dot per sale + "compare a price"),
+│       │                     #   PriceFall + PriceStrip (Market tab: one dot per sale, "compare a price"),
 │       │                     #   DayStrip (sales per recorded day; sets the `day` filter),
 │       │                     #   BuyerMix (buyer-type share per county)
 │       ├── lib/              # format.js, use.js, wpr-logo.js, sponsor.js,

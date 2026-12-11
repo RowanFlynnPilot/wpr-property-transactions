@@ -1893,9 +1893,12 @@ h2 {
   font-size: 0.7rem;
   color: rgba(255, 255, 255, 0.5);
 }
+/* Zero-width, centred on the data point, so "Jan"…"Dec" line up with the line. */
 .scrub-axis span {
-  width: 1.2em;
-  text-align: center;
+  width: 0;
+  display: flex;
+  justify-content: center;
+  white-space: nowrap;
 }
 .scrub-axis span.on {
   color: #fff;
@@ -2142,9 +2145,15 @@ h2 {
   margin-top: 0.3rem;
 }
 
-.kpi-price {
-  grid-column: 1 / -1;
-  min-height: 0;
+.pricefall {
+  margin: 0 0 1.5rem;
+}
+.pricefall-card {
+  background: #fff;
+  border: 1px solid var(--wpr-rule);
+  border-top: 3px solid var(--wpr-teal);
+  box-shadow: var(--shadow);
+  padding: 0.4rem 1.1rem 1rem;
 }
 .pstrip {
   display: grid;

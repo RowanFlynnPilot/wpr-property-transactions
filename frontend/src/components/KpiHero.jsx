@@ -1,12 +1,10 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import TrendScrubber from "./TrendScrubber.jsx";
 import Sparkline from "./Sparkline.jsx";
-import PriceStrip from "./PriceStrip.jsx";
 import { money, moneyCompact, monthLong, monthName, pctChange, fmtPct, muniLabel, shortMuni } from "../lib/format.js";
 import { matchesUse } from "../lib/use.js";
 import { useCountUp } from "../lib/useCountUp.js";
 import { TEAL, TEAL_BRIGHT, AMBER } from "../lib/palette.js";
-import { BUCKETS, bucketLabel } from "../lib/buckets.js";
 import { latestCompleteIndex } from "../lib/history.js";
 
 // The pop-out charts are the only part of the hero that needs recharts; load
@@ -79,8 +77,8 @@ function MiniHBars({ rows, max }) {
 }
 
 // Premium market header: scope-aware (selected county or the whole region). The
-// median + volume cards are driven by the 12-month history; the community + price
-// range cards summarise the live 30-day feed. Each card's mini-chart expands into
+// median + volume cards are driven by the 12-month history; the community and
+// cash-share cards summarise the live 30-day feed. Each card's mini-chart expands into
 // a full pop-out visual (in-flow, so it works embedded where the iframe
 // auto-resizes its height and a fixed overlay would mis-position).
 // Share of purchases made without a loan, as a ring. Needs a real sample.
@@ -214,17 +212,6 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
     return [...m.values()].sort((a, b) => b.count - a.count);
   }, [scoped]);
 
-  const priceStats = useMemo(() => {
-    const prices = scoped.map((r) => r.sale_price).sort((a, b) => a - b);
-    if (!prices.length) return null;
-    const q = (p) => prices[Math.min(prices.length - 1, Math.floor(p * prices.length))];
-    const bins = BUCKETS.map((b) => ({
-      label: bucketLabel(b),
-      count: scoped.filter((r) => r.sale_price >= b[0] && r.sale_price < b[1]).length,
-    }));
-    return { p25: q(0.25), p50: q(0.5), p75: q(0.75), bins, prices, count: prices.length };
-  }, [scoped]);
-
   const monthsData = useMemo(
     () =>
       stats
@@ -244,10 +231,9 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
       median: `Median ${useWord}sale price · ${scopeName} · 12-month trend`,
       sales: `Sales recorded · ${scopeName} · by month`,
       community: communities.length && `Most active ${useWord}communities · ${scopeName} · last 30 days`,
-      range: priceStats && `Sale price distribution · ${scopeName} · last 30 days`,
     };
     return titles[expanded] ? { kind: expanded, title: titles[expanded] } : null;
-  }, [expanded, stats, communities, priceStats, scopeName, useWord]);
+  }, [expanded, stats, communities, scopeName, useWord]);
 
   // Bring the pop-out into view on the standalone page (a no-op in the auto-height
   // embed, which simply grows to fit).
@@ -316,7 +302,7 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
               kind="line"
               values={stats.med}
               prior={stats.prior.some((v) => v != null) ? stats.prior : null}
-              labels={stats.months.map((k) => monthName(k)[0])}
+              labels={stats.months.map((k) => monthName(k))}
               active={medAt}
               onActive={setMedAt}
               restIndex={stats.last}
@@ -402,34 +388,6 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
         </article>
 
         <CashRing mix={mix} />
-
-        <article className="kpi-card kpi-price">
-          {priceStats && <ExpandBtn onClick={() => setExpanded("range")} label="price distribution" />}
-          <div className="kpi-label">Where does a price fall? · last 30 days</div>
-          {priceStats ? (
-            <>
-              <div className="kpi-value kpi-value-range">
-                {moneyCompact(priceStats.p25)}–{moneyCompact(priceStats.p75)}
-              </div>
-              <div className="kpi-meta">
-                <span className="kpi-sub">
-                  half of all {useWord}sales fell in this range · median {moneyCompact(priceStats.p50)}
-                </span>
-              </div>
-              <PriceStrip
-                prices={priceStats.prices}
-                p25={priceStats.p25}
-                p50={priceStats.p50}
-                p75={priceStats.p75}
-                what={`${useWord}sales recorded ${
-                  selectedCounty ? `in ${selectedCounty} County` : "across the six counties"
-                } in the last 30 days`}
-              />
-            </>
-          ) : (
-            <div className="kpi-value">—</div>
-          )}
-        </article>
       </div>
 
       {detail && (
@@ -447,7 +405,6 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
                 title={detail.title}
                 monthsData={monthsData}
                 communities={communities}
-                priceStats={priceStats}
               />
             </Suspense>
           </div>
