@@ -260,7 +260,9 @@ wpr-property-transactions/
 │       │                     #   Sparkline, SponsorTag, BookmarkButton,
 │       │                     #   KpiDetailChart, LoadWhenVisible, ChartDataTable,
 │       │                     #   TrendScrubber (SVG-only scrubbable KPI chart), MarketMix,
-│       │                     #   PriceStrip (one dot per sale + "compare a price")
+│       │                     #   PriceStrip (one dot per sale + "compare a price"),
+│       │                     #   DayStrip (sales per recorded day; sets the `day` filter),
+│       │                     #   BuyerMix (buyer-type share per county)
 │       ├── lib/              # format.js, use.js, wpr-logo.js, sponsor.js,
 │       │                     #   municipalities.js (generated), useCountUp.js, embed.js
 │       └── styles/           # tokens.css (design tokens) + app.css
@@ -298,7 +300,9 @@ Matched to wausaupilotandreview.com (2026-07-04 brand pass):
   place: `frontend/src/lib/palette.js`; CSS colors in `styles/tokens.css`.
 - **Logo:** wordmark + typewriter roundel embedded as base64 (`lib/wpr-logo.js`)
   to avoid hotlink failures; both render in the shared Masthead and ShareCard.
-- Chart-led and map-led (Leaflet).
+- Chart-led and map-led (Leaflet). Map bubbles: size = sale count, fill = median
+  price on fixed breaks (`MAP_BREAKS`/`MAP_RAMP` in `lib/palette.js`); communities
+  with fewer than 3 sales stay grey (a median of one or two sales is not typical).
 - **Tabbed layout (2026-12-10):** headline + KPI cards, then tabs — **Sales**
   (search, filters, the transaction list; the default), **Market trends** (biggest
   deals, charts, share image), **Map**. The live WordPress embed is a 1,200px

@@ -2371,3 +2371,215 @@ h2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* --- Sales by day recorded (Sales tab) ----------------------------------- */
+.daystrip {
+  margin: 0.9rem 0 1rem;
+  padding: 0.7rem 0.9rem 0.5rem;
+  background: #fff;
+  border: 1px solid var(--wpr-rule);
+}
+.daystrip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.9rem;
+  margin-bottom: 0.5rem;
+}
+.daystrip-head h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #666;
+}
+.daystrip-read {
+  font-family: var(--font-data);
+  font-size: 0.8rem;
+  color: #111;
+}
+.daystrip-clear {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--wpr-teal-dark);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.daystrip-bars,
+.daystrip-axis {
+  display: flex;
+  gap: 2px;
+}
+.daystrip-bars {
+  height: 54px;
+  align-items: stretch;
+  border-bottom: 1px solid #b9b9b4;
+}
+.daystrip-day {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.daystrip-day:disabled {
+  cursor: default;
+}
+.daystrip-day span {
+  width: 100%;
+  min-height: 0;
+  background: var(--wpr-teal);
+  border-radius: 2px 2px 0 0;
+  transition: background 0.12s ease, opacity 0.12s ease;
+}
+.daystrip-day:hover span,
+.daystrip-day:focus-visible span {
+  background: var(--wpr-teal-dark);
+}
+.daystrip-day:focus-visible {
+  outline: 2px solid var(--wpr-teal);
+  outline-offset: 1px;
+}
+.daystrip-day.dim span {
+  opacity: 0.35;
+}
+.daystrip-day.on span {
+  background: var(--wpr-amber);
+}
+.daystrip-axis {
+  margin-top: 0.25rem;
+  height: 1rem;
+  font-family: var(--font-data);
+  font-size: 0.62rem;
+  color: #666;
+}
+.daystrip-axis span {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: visible;
+}
+
+/* --- Map legend ----------------------------------------------------------- */
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+  margin: 0 0 0.6rem;
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  color: #444;
+}
+.map-legend-title {
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #666;
+}
+.map-legend i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 0.35rem;
+  border-radius: 50%;
+  border: 1px solid rgba(17, 17, 17, 0.25);
+  vertical-align: -1px;
+}
+
+/* --- Who's buying (Market trends) ---------------------------------------- */
+.buyers {
+  margin: 1.5rem 0;
+}
+.buyers-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-bottom: 0.7rem;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  color: #444;
+}
+.buyers-key span::before {
+  content: "";
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 0.35rem;
+  vertical-align: -1px;
+  background: var(--seg);
+}
+.b-individual { --seg: var(--wpr-teal); }
+.b-company { --seg: var(--wpr-amber); }
+.b-trust { --seg: #7a6f9b; }
+.b-government { --seg: #32373c; }
+.b-other { --seg: #b5b5b0; }
+.buyers-row {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) 3rem;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.28rem 0;
+}
+.buyers-row.region {
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.3rem;
+  border-bottom: 1px solid var(--wpr-rule);
+}
+.buyers-name {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.86rem;
+}
+.buyers-row.on .buyers-name {
+  color: var(--wpr-teal-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.buyers-bar {
+  display: flex;
+  gap: 2px;
+  height: 26px;
+}
+.buyers-bar span {
+  flex-basis: 0;
+  min-width: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--seg);
+  color: #fff;
+  font-family: var(--font-data);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.buyers-bar .b-company {
+  color: #111;
+}
+.buyers-thin {
+  font-size: 0.78rem;
+  color: #777;
+}
+.buyers-total {
+  font-family: var(--font-data);
+  font-size: 0.78rem;
+  color: #666;
+  text-align: right;
+}
+@media (max-width: 480px) {
+  .buyers-row {
+    grid-template-columns: 5.2rem minmax(0, 1fr) 2.4rem;
+    gap: 0.4rem;
+  }
+}

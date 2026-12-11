@@ -6,6 +6,8 @@ import BiggestDeals from "./components/BiggestDeals.jsx";
 import Filters from "./components/Filters.jsx";
 import TransactionTable from "./components/TransactionTable.jsx";
 import ShareCard from "./components/ShareCard.jsx";
+import DayStrip from "./components/DayStrip.jsx";
+import BuyerMix from "./components/BuyerMix.jsx";
 import BookmarkButton from "./components/BookmarkButton.jsx";
 import LoadWhenVisible from "./components/LoadWhenVisible.jsx";
 import { weekStartISO, weekLabel, prettyDate } from "./lib/format.js";
@@ -29,6 +31,7 @@ const MarketBreakdown = lazy(() => import("./components/MarketBreakdown.jsx"));
 const EMPTY_FILTERS = {
   use: "Overall",
   week: "",
+  day: "",
   county: "",
   municipality: "",
   propertyType: "",
@@ -123,6 +126,7 @@ export default function App() {
       (r) =>
         matchesUse(r, filters.use) &&
         (!filters.week || weekStartISO(r.recorded_date) === filters.week) &&
+        (!filters.day || r.recorded_date === filters.day) &&
         (!filters.propertyType || r.property_type === filters.propertyType) &&
         (!filters.buyerType || r.buyer_type === filters.buyerType) &&
         r.sale_price >= filters.minPrice &&
@@ -132,7 +136,7 @@ export default function App() {
           r.grantor.toLowerCase().includes(q) ||
           r.grantee.toLowerCase().includes(q))
     );
-  }, [all, filters.use, filters.week, filters.propertyType, filters.buyerType, filters.minPrice, filters.query]);
+  }, [all, filters.use, filters.week, filters.day, filters.propertyType, filters.buyerType, filters.minPrice, filters.query]);
 
   const filteredNoMuni = useMemo(
     () => (filters.county ? base.filter((r) => r.county === filters.county) : base),
@@ -153,6 +157,30 @@ export default function App() {
       return 0;
     });
   }, [filteredNoMuni, filters.municipality, sort]);
+
+  // The day strip counts every day under the current selection, so it reads the
+  // list with the two date filters (week, day) lifted.
+  const undated = useMemo(() => {
+    const q = filters.query.trim().toLowerCase();
+    return all.filter(
+      (r) =>
+        matchesUse(r, filters.use) &&
+        (!filters.county || r.county === filters.county) &&
+        (!filters.municipality || r.municipality === filters.municipality) &&
+        (!filters.propertyType || r.property_type === filters.propertyType) &&
+        (!filters.buyerType || r.buyer_type === filters.buyerType) &&
+        r.sale_price >= filters.minPrice &&
+        (!q ||
+          r.address.toLowerCase().includes(q) ||
+          r.municipality.toLowerCase().includes(q) ||
+          r.grantor.toLowerCase().includes(q) ||
+          r.grantee.toLowerCase().includes(q))
+    );
+  }, [all, filters]);
+  const firstRecorded = useMemo(
+    () => all.reduce((mn, r) => (r.recorded_date < mn ? r.recorded_date : mn), "9999"),
+    [all]
+  );
 
   // Click a county bar to focus on that county (clears any community); click the
   // selected one again to clear.
@@ -264,11 +292,19 @@ export default function App() {
           <Filters
             options={{ ...options, municipalities }}
             filters={filters}
-            onChange={setFilters}
+            // Week and day are two ways to pick dates: choosing one clears the other.
+            onChange={(next) => setFilters(next.week !== filters.week ? { ...next, day: "" } : next)}
             onReset={() => setFilters(EMPTY_FILTERS)}
             resultCount={filtered.length}
             totalCount={all.length}
             onDownload={() => downloadCsv(filtered, `wpr-property-sales-${feed.generated_on}.csv`)}
+          />
+          <DayStrip
+            records={undated}
+            from={firstRecorded}
+            to={latestRecorded}
+            selected={filters.day}
+            onSelect={(day) => setFilters((f) => ({ ...f, day, week: "" }))}
           />
           <TransactionTable records={filtered} sort={sort} onSort={onSort} />
           <SponsorBanner label="Sponsored by" />
@@ -285,6 +321,7 @@ export default function App() {
             scopeName={filters.county ? `${filters.county} County` : "6-County Region"}
             use={filters.use}
           />
+          <BuyerMix records={base} selectedCounty={filters.county} use={filters.use} />
           <LoadWhenVisible minHeight={860} label="Loading the 12-month trend…">
             <PriceHistoryChart history={history} useGroup={historyGroup(filters.use)} use={filters.use} />
           </LoadWhenVisible>

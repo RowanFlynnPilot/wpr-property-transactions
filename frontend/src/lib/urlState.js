@@ -8,6 +8,7 @@
 const KEYS = {
   use: "use",
   week: "week",
+  day: "day",
   county: "county",
   municipality: "community",
   propertyType: "type",

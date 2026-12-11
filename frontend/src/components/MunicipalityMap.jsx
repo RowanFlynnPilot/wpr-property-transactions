@@ -3,7 +3,8 @@ import { MapContainer, TileLayer, CircleMarker, Tooltip } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { median, money, muniLabel } from "../lib/format.js";
 import { MUNI_CENTROIDS, REGION_CENTER, REGION_ZOOM } from "../lib/municipalities.js";
-import { TEAL, TEAL_BRIGHT, TEAL_DARK } from "../lib/palette.js";
+import { MAP_BREAKS, MAP_RAMP, MAP_THIN, INK } from "../lib/palette.js";
+import { moneyCompact } from "../lib/format.js";
 import ChartDataTable from "./ChartDataTable.jsx";
 
 // Case-insensitive centroid index: DOR and Census disagree on some capitalization
@@ -22,6 +23,20 @@ function radiusFor(count, max) {
   return 6 + 22 * Math.sqrt(count / max);
 }
 
+// A median of one or two sales is just those sales; such bubbles stay grey.
+const MIN_FOR_COLOR = 3;
+const fillFor = (p) =>
+  p.count < MIN_FOR_COLOR ? MAP_THIN : MAP_RAMP[MAP_BREAKS.filter((b) => p.medianPrice >= b).length];
+const LEGEND = MAP_RAMP.map((color, i) => ({
+  color,
+  label:
+    i === 0
+      ? `Under ${moneyCompact(MAP_BREAKS[0])}`
+      : i === MAP_RAMP.length - 1
+        ? `${moneyCompact(MAP_BREAKS[i - 1])}+`
+        : `${moneyCompact(MAP_BREAKS[i - 1])}–${moneyCompact(MAP_BREAKS[i])}`,
+}));
+
 export default function MunicipalityMap({ records, selectedKey, onSelect }) {
   const { points, missing } = useMemo(() => {
     const groups = new Map();
@@ -38,6 +53,10 @@ export default function MunicipalityMap({ records, selectedKey, onSelect }) {
       if (center) points.push({ ...entry, center });
       else missing.push(entry);
     }
+    // Draw order: grey (too few sales) underneath, then big bubbles before small,
+    // so the coloured communities are never hidden.
+    const thin = (p) => p.count < MIN_FOR_COLOR;
+    points.sort((a, b) => thin(b) - thin(a) || b.count - a.count);
     return { points, missing };
   }, [records]);
 
@@ -47,8 +66,21 @@ export default function MunicipalityMap({ records, selectedKey, onSelect }) {
     <section className="map-section" aria-label="Transactions by community">
       <h2>Where the sales were</h2>
       <p className="map-hint">
-        Bubble size shows the number of sales. {onSelect && "Click a community to filter the page to it."}
+        Bubble size shows the number of sales; color shows the median sale price. {onSelect && "Click a community to filter the page to it."}
       </p>
+      <div className="map-legend" aria-hidden="true">
+        <span className="map-legend-title">Median price</span>
+        {LEGEND.map((l) => (
+          <span key={l.label}>
+            <i style={{ background: l.color }} />
+            {l.label}
+          </span>
+        ))}
+        <span>
+          <i style={{ background: MAP_THIN }} />
+          Fewer than {MIN_FOR_COLOR} sales
+        </span>
+      </div>
       <div className="map-wrap">
         <MapContainer
           center={REGION_CENTER}
@@ -69,10 +101,10 @@ export default function MunicipalityMap({ records, selectedKey, onSelect }) {
                 radius={radiusFor(p.count, maxCount)}
                 eventHandlers={onSelect ? { click: () => onSelect(p.county, p.muni) } : undefined}
                 pathOptions={{
-                  color: isSelected ? TEAL_DARK : TEAL,
-                  fillColor: isSelected ? TEAL_DARK : TEAL_BRIGHT,
-                  fillOpacity: isSelected ? 0.85 : 0.55,
-                  weight: isSelected ? 3 : 1.5,
+                  color: isSelected ? INK : "#ffffff",
+                  fillColor: fillFor(p),
+                  fillOpacity: isSelected ? 0.95 : p.count < MIN_FOR_COLOR ? 0.5 : 0.85,
+                  weight: isSelected ? 3 : 1.25,
                 }}
               >
                 <Tooltip direction="top">
