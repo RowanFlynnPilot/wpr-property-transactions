@@ -26,6 +26,8 @@ DATE_WINDOW_DAYS = 30
 # --- Output ---------------------------------------------------------------
 OUTPUT_PATH = Path(__file__).resolve().parent.parent / "data" / "transactions.json"
 
+WEEKLY_SUMMARY_PATH = Path(__file__).resolve().parent.parent / "data" / "weekly_summary.json"
+
 # --- Price history (rolling 12-month monthly median by county + overall) ---
 # TAP caps any single search at 1000 returns (spike-confirmed), so history is
 # pulled one calendar month per county at a time (each month is well under the

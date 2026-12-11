@@ -38,6 +38,12 @@ def _use(raw: str) -> str:
     return s or "Unclassified"
 
 
+def _yes_no(raw: str) -> bool | None:
+    """DOR Yes/No answer -> bool; blank (not stated) -> None."""
+    v = raw.strip().lower()
+    return True if v == "yes" else False if v == "no" else None
+
+
 def parse_csv(path: Path) -> list[Transaction]:
     with open(path, newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
@@ -57,6 +63,9 @@ def parse_csv(path: Path) -> list[Transaction]:
                 grantee=r["Grantee Name"].strip(),
                 sale_price=_money(r["Sale Price"]),
                 acres=_acres(r["Acres"]),
+                grantee_type=r.get("Grantee Type", "").strip(),
+                financed=_yes_no(r.get("Has Financing?", "")),
+                primary_residence=_yes_no(r.get("Primary Residence of Grantee?", "")),
             )
             for r in reader
         ]

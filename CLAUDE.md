@@ -170,6 +170,15 @@ Editor's decisions, and how each is enforced:
    Residential/Commercial selector; the 12-month median/KPI headline follows it
    (`price_history.json` is precomputed per use group).
 
+7. **Buyer type published; financing and occupancy only as totals** *(2026-12-10,
+   Claude's default — NOT yet confirmed by the editor)* → each record carries
+   `buyer_type` (Individual / Company / Trust / Government / Other, from DOR's
+   "Grantee Type"; the buyer's name already shows it). DOR's "Has Financing?" and
+   "Primary Residence of Grantee?" answers are parsed onto `Transaction` but are NOT on
+   `PublishedRecord`; `scraper/summary.py` publishes only counts (`market_mix` in the
+   feed: cash purchases, company buyers, not-primary-residence, per use group x
+   county). Never add those two fields to the public record without the editor.
+
 **Parcel number is withheld** (not on `PublishedRecord`): a free county GIS lookup on a
 parcel number re-identifies the exact property, defeating decision (3). This extends the
 editor's intent beyond her literal answers — flagged to her for confirmation. To re-include
@@ -221,8 +230,11 @@ wpr-property-transactions/
 │   ├── policy.py             # editorial publish policy: filter + clean -> PublishedRecord
 │   ├── scrape.py             # orchestration entry point; writes data/transactions.json
 │   └── history.py            # rolling 12-mo aggregates from monthly pulls (both files below)
+│   └── summary.py            # market_mix (feed) + weekly_summary.json; counts only
 ├── data/
 │   ├── transactions.json     # static 30-day feed, committed, read by frontend
+│   ├── weekly_summary.json   # last 7 recorded days: numbers, top 5 sales, a ready-to-run
+│   │                         #   paragraph — for the newsletter (not yet wired into wpr-newsletter)
 │   ├── price_history.json    # 24-mo medians+counts (All/Residential/Commercial x county);
 │   │                         #   the frontend shows the trailing 12 and uses the earlier 12
 │   │                         #   for true year-over-year (lib/history.js:trailingYear)
@@ -290,6 +302,9 @@ Matched to wausaupilotandreview.com (2026-07-04 brand pass):
   deals, charts, share image), **Map**. The live WordPress embed is a 1,200px
   scrolling frame in a ~570-750px column, so as one long page the list sat ~15
   screens down. Keep the list one scroll from the top; new sections go in a tab.
+- **Linkable views:** filters, sort and tab mirror into the URL hash
+  (`lib/urlState.js`). Inside the WordPress iframe that is the frame's URL, so "Copy
+  link" yields a link to the standalone tool, not the WordPress page.
 - **Load budget:** the first paint ships only the app + React (~85 KB gz). recharts,
   Leaflet and html-to-image are reached only through lazy imports — chart sections
   and the map via `LoadWhenVisible`, KPI pop-outs via `KpiDetailChart`, image export

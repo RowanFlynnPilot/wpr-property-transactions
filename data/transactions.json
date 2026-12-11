@@ -1,22 +1,183 @@
 {
-  "generated_on": "2026-12-06",
-  "count": 511,
-  "transactions": [
-    {
-      "county": "Marathon",
-      "document_number": "1947777",
-      "recorded_date": "2026-11-09",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Weston, Village of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Single family",
-      "address": "3844 Muskie Dr",
-      "grantor": "GREEN TREE CONSTRUCTION INC.",
-      "grantee": "CHARLES S SCHROEPFER & MARY E SCHROEPFER REVOCABLE TRUST DATED NOVEMBER 3, 2005",
-      "sale_price": 351091,
-      "acres": 1.0
+  "generated_on": "2026-12-10",
+  "count": 523,
+  "market_mix": {
+    "All": {
+      "Region": {
+        "sales": 523,
+        "financing_known": 521,
+        "cash": 234,
+        "residence_known": 374,
+        "not_primary_residence": 142,
+        "company_buyers": 88
+      },
+      "Marathon": {
+        "sales": 198,
+        "financing_known": 196,
+        "cash": 79,
+        "residence_known": 148,
+        "not_primary_residence": 49,
+        "company_buyers": 36
+      },
+      "Lincoln": {
+        "sales": 64,
+        "financing_known": 64,
+        "cash": 39,
+        "residence_known": 45,
+        "not_primary_residence": 23,
+        "company_buyers": 14
+      },
+      "Langlade": {
+        "sales": 37,
+        "financing_known": 37,
+        "cash": 16,
+        "residence_known": 27,
+        "not_primary_residence": 16,
+        "company_buyers": 7
+      },
+      "Taylor": {
+        "sales": 51,
+        "financing_known": 51,
+        "cash": 29,
+        "residence_known": 25,
+        "not_primary_residence": 12,
+        "company_buyers": 4
+      },
+      "Shawano": {
+        "sales": 75,
+        "financing_known": 75,
+        "cash": 40,
+        "residence_known": 51,
+        "not_primary_residence": 21,
+        "company_buyers": 10
+      },
+      "Portage": {
+        "sales": 98,
+        "financing_known": 98,
+        "cash": 31,
+        "residence_known": 78,
+        "not_primary_residence": 21,
+        "company_buyers": 17
+      }
     },
+    "Residential": {
+      "Region": {
+        "sales": 417,
+        "financing_known": 417,
+        "cash": 167,
+        "residence_known": 364,
+        "not_primary_residence": 133,
+        "company_buyers": 42
+      },
+      "Marathon": {
+        "sales": 165,
+        "financing_known": 165,
+        "cash": 62,
+        "residence_known": 147,
+        "not_primary_residence": 49,
+        "company_buyers": 21
+      },
+      "Lincoln": {
+        "sales": 51,
+        "financing_known": 51,
+        "cash": 29,
+        "residence_known": 44,
+        "not_primary_residence": 22,
+        "company_buyers": 8
+      },
+      "Langlade": {
+        "sales": 26,
+        "financing_known": 26,
+        "cash": 7,
+        "residence_known": 25,
+        "not_primary_residence": 14,
+        "company_buyers": 1
+      },
+      "Taylor": {
+        "sales": 38,
+        "financing_known": 38,
+        "cash": 20,
+        "residence_known": 24,
+        "not_primary_residence": 11,
+        "company_buyers": 1
+      },
+      "Shawano": {
+        "sales": 52,
+        "financing_known": 52,
+        "cash": 23,
+        "residence_known": 46,
+        "not_primary_residence": 16,
+        "company_buyers": 1
+      },
+      "Portage": {
+        "sales": 85,
+        "financing_known": 85,
+        "cash": 26,
+        "residence_known": 78,
+        "not_primary_residence": 21,
+        "company_buyers": 10
+      }
+    },
+    "Commercial": {
+      "Region": {
+        "sales": 37,
+        "financing_known": 37,
+        "cash": 15,
+        "residence_known": 4,
+        "not_primary_residence": 3,
+        "company_buyers": 27
+      },
+      "Marathon": {
+        "sales": 14,
+        "financing_known": 14,
+        "cash": 4,
+        "residence_known": 1,
+        "not_primary_residence": 0,
+        "company_buyers": 10
+      },
+      "Lincoln": {
+        "sales": 3,
+        "financing_known": 3,
+        "cash": 2,
+        "residence_known": 0,
+        "not_primary_residence": 0,
+        "company_buyers": 3
+      },
+      "Langlade": {
+        "sales": 3,
+        "financing_known": 3,
+        "cash": 2,
+        "residence_known": 1,
+        "not_primary_residence": 1,
+        "company_buyers": 2
+      },
+      "Taylor": {
+        "sales": 3,
+        "financing_known": 3,
+        "cash": 3,
+        "residence_known": 0,
+        "not_primary_residence": 0,
+        "company_buyers": 2
+      },
+      "Shawano": {
+        "sales": 6,
+        "financing_known": 6,
+        "cash": 3,
+        "residence_known": 2,
+        "not_primary_residence": 2,
+        "company_buyers": 4
+      },
+      "Portage": {
+        "sales": 8,
+        "financing_known": 8,
+        "cash": 1,
+        "residence_known": 0,
+        "not_primary_residence": 0,
+        "company_buyers": 6
+      }
+    }
+  },
+  "transactions": [
     {
       "county": "Marathon",
       "document_number": "1948229",
@@ -30,22 +191,8 @@
       "grantor": "WILKOM A/K/A WILKUM, BONNIE",
       "grantee": "FULTON PROPERTY LLC",
       "sale_price": 250000,
-      "acres": 1.0
-    },
-    {
-      "county": "Marathon",
-      "document_number": "1947702",
-      "recorded_date": "2026-11-06",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Wausau, City of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Single family",
-      "address": "122 River Street",
-      "grantor": "DILLMAN, TRAVIS",
-      "grantee": "RAUH, JUSTIN L",
-      "sale_price": 155000,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Company"
     },
     {
       "county": "Marathon",
@@ -60,7 +207,8 @@
       "grantor": "ESTHER A. WENDORF REVOCABLE TRUST DATED OCTOBER 26, 2022",
       "grantee": "EUBANK, SCOTT",
       "sale_price": 176000,
-      "acres": 0.1
+      "acres": 0.1,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -75,7 +223,8 @@
       "grantor": "ROSS, HEISE",
       "grantee": "LOGAN THOMAS DALE, HEISE",
       "sale_price": 509000,
-      "acres": 39.0
+      "acres": 39.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -90,7 +239,8 @@
       "grantor": "SKABROUD, CAMERON P.",
       "grantee": "THOMPSON, ISAAC",
       "sale_price": 265000,
-      "acres": 0.4
+      "acres": 0.4,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -105,7 +255,8 @@
       "grantor": "PETERSON, JEREMY L. LEPAK A/K/A JEREMY",
       "grantee": "115 ETHEL STREET WAUSAU FAMILY TRUST",
       "sale_price": 217500,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Trust"
     },
     {
       "county": "Marathon",
@@ -120,7 +271,24 @@
       "grantor": "BUSCHE, DELMAR G.",
       "grantee": "BUSCHE, JENNIFER",
       "sale_price": 121800,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Marathon",
+      "document_number": "1949613",
+      "recorded_date": "2026-12-08",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Weston, Village of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "8407 Windsor Dr",
+      "grantor": "KOWALSKI, DENNIS J.",
+      "grantee": "BOLLER, RYAN",
+      "sale_price": 496000,
+      "acres": 0.72,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -135,7 +303,24 @@
       "grantor": "R. ROSS PLANT AND N. JUNE PLANT REVOCABLE TRUST DATED OCTOBER 15, 1996",
       "grantee": "MKS PROPERTIES, LLC",
       "sale_price": 295000,
-      "acres": 0.5
+      "acres": 0.5,
+      "buyer_type": "Company"
+    },
+    {
+      "county": "Marathon",
+      "document_number": "1949496",
+      "recorded_date": "2026-12-07",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Rib Mountain, Village of",
+      "property_type": "Land only",
+      "property_use": "Undeveloped land",
+      "address": "No Property Address",
+      "grantor": "WOODBURY CUSTOM HOMES LLC",
+      "grantee": "BHC LAND TRUST",
+      "sale_price": 99900,
+      "acres": 0.49,
+      "buyer_type": "Company"
     },
     {
       "county": "Marathon",
@@ -150,7 +335,8 @@
       "grantor": "RMCM PARTNERSHIP, LLC",
       "grantee": "MC CHIMNEY, LLC",
       "sale_price": 201740,
-      "acres": 9.16
+      "acres": 9.16,
+      "buyer_type": "Company"
     },
     {
       "county": "Marathon",
@@ -165,7 +351,8 @@
       "grantor": "GOETSCH, ROGER J. AND BEVERLY K.",
       "grantee": "VANDEN AVOND, VINCENT",
       "sale_price": 180000,
-      "acres": 0.5
+      "acres": 0.5,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -180,7 +367,8 @@
       "grantor": "BERG, CARLTON L.",
       "grantee": "KENNEL, JAMES",
       "sale_price": 272500,
-      "acres": 0.24
+      "acres": 0.24,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -195,7 +383,8 @@
       "grantor": "VIRCKS, LENISE M.",
       "grantee": "SCHAEFER, BRETT A.",
       "sale_price": 170000,
-      "acres": 0.27
+      "acres": 0.27,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -210,7 +399,8 @@
       "grantor": "RBW PROPERTIES LLC",
       "grantee": "ZIEGEL, JEFFREY & LORI",
       "sale_price": 394900,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -225,7 +415,8 @@
       "grantor": "MARTINO F/K/A ALISHA L. FISH, ALISHA L.",
       "grantee": "TSCHANZ, JOSIAH S.",
       "sale_price": 125000,
-      "acres": 5.05
+      "acres": 5.05,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -240,7 +431,8 @@
       "grantor": "OTALORA, MARIO",
       "grantee": "MINNIECHESKE, JAZMYN JADE",
       "sale_price": 35000,
-      "acres": 0.41
+      "acres": 0.41,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -255,7 +447,24 @@
       "grantor": "WYSOCKI, REBECCA",
       "grantee": "WEIX, JAY J.",
       "sale_price": 125000,
-      "acres": 8.45
+      "acres": 8.45,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Marathon",
+      "document_number": "1949632",
+      "recorded_date": "2026-12-09",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Wausau, City of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "4003 Troy St",
+      "grantor": "SCHNECK, GARY",
+      "grantee": "COATES MCNALLY, IAN WILLIAM",
+      "sale_price": 285000,
+      "acres": 0.38,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -270,7 +479,8 @@
       "grantor": "CHARLES F. STIEBER AND RITA J. STIEBER REVOCABLE TRUST DATED FEBRUARY 18, 1999",
       "grantee": "STIEBER, DONALD",
       "sale_price": 135569,
-      "acres": 19.37
+      "acres": 19.37,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -285,7 +495,8 @@
       "grantor": "BORCHARDT, REBEKKA",
       "grantee": "BUTT, FAROOQ AHMED",
       "sale_price": 95000,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -300,7 +511,8 @@
       "grantor": "GREENHECK FAN CORPORATION",
       "grantee": "VILLAGE OF WESTON",
       "sale_price": 53100,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Government"
     },
     {
       "county": "Marathon",
@@ -315,7 +527,8 @@
       "grantor": "SMITH, JONATHAN",
       "grantee": "XIONG, YOUA KOUA",
       "sale_price": 285000,
-      "acres": 0.33
+      "acres": 0.33,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -330,7 +543,8 @@
       "grantor": "RICHARD BENDER RENTALS, LLC",
       "grantee": "JH JUNCTION, LLC",
       "sale_price": 822500,
-      "acres": 1.22
+      "acres": 1.22,
+      "buyer_type": "Company"
     },
     {
       "county": "Marathon",
@@ -345,7 +559,8 @@
       "grantor": "MARY D. STAPLES SURVIVOR'S TRUST",
       "grantee": "EGGEBRECHT, THOMAS D.",
       "sale_price": 359000,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -360,7 +575,8 @@
       "grantor": "WISCONSIN ESTATE BUYERS, LLC",
       "grantee": "VANDERWOUDE, NEAL",
       "sale_price": 179900,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -375,7 +591,8 @@
       "grantor": "FLEMING, ERIK & PRISCILLA",
       "grantee": "LITERSKI, PATRICK",
       "sale_price": 335000,
-      "acres": 3.0
+      "acres": 3.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -390,7 +607,8 @@
       "grantor": "LADICK, DAVID",
       "grantee": "CEBULA, JACOB",
       "sale_price": 130000,
-      "acres": 3.38
+      "acres": 3.38,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -405,7 +623,8 @@
       "grantor": "DENYON HOMES,  INC.",
       "grantee": "SUDZ, BRADLEY",
       "sale_price": 376273,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -420,7 +639,8 @@
       "grantor": "WIRKUS, MATTHEW P AND JORDAN L",
       "grantee": "BEHNKE, HUNTER AND KAILEE",
       "sale_price": 330000,
-      "acres": 1.2
+      "acres": 1.2,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -435,7 +655,8 @@
       "grantor": "OLESON, THERESA M.",
       "grantee": "ABEDEER, KAREN",
       "sale_price": 240000,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -450,7 +671,8 @@
       "grantor": "LITERSKI, PATRICK",
       "grantee": "HUTCHISON, STEVE",
       "sale_price": 114000,
-      "acres": 0.16
+      "acres": 0.16,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -465,7 +687,8 @@
       "grantor": "SHELTON, FLOYD",
       "grantee": "GECHAS, TRAVIS AND TRICIA",
       "sale_price": 367500,
-      "acres": 0.4
+      "acres": 0.4,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -480,7 +703,8 @@
       "grantor": "RICHARD BENDER RENTALS, LLC",
       "grantee": "JH JUNCTION, LLC",
       "sale_price": 822500,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Company"
     },
     {
       "county": "Marathon",
@@ -495,7 +719,8 @@
       "grantor": "CODY, KEITH",
       "grantee": "SPAETH, TIMOTHY",
       "sale_price": 349900,
-      "acres": 0.9
+      "acres": 0.9,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -510,7 +735,8 @@
       "grantor": "HEARTLAND PROPERTIES 7, LLC",
       "grantee": "WELCOME HOME RENTALS, LLC",
       "sale_price": 145000,
-      "acres": 0.5
+      "acres": 0.5,
+      "buyer_type": "Company"
     },
     {
       "county": "Marathon",
@@ -525,7 +751,8 @@
       "grantor": "VILLAGE OF EDGAR",
       "grantee": "BAESEMAN, CARA",
       "sale_price": 5000,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -540,22 +767,8 @@
       "grantor": "JEFFREY AND CAROL MILLS TRUST AGREEMENT",
       "grantee": "MARTIN ROAD PROPERTIES, LLC",
       "sale_price": 749900,
-      "acres": 20.0
-    },
-    {
-      "county": "Marathon",
-      "document_number": "1947912",
-      "recorded_date": "2026-11-09",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Rothschild, Village of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Single family",
-      "address": "111 Schmidt Ave",
-      "grantor": "ARNDT, ADAM L.",
-      "grantee": "BATES, MADALYN C.",
-      "sale_price": 105000,
-      "acres": 0.22
+      "acres": 20.0,
+      "buyer_type": "Company"
     },
     {
       "county": "Marathon",
@@ -570,7 +783,8 @@
       "grantor": "JOHN EDWARD BOBINSKI AND TERESA ANN BOBINSKI REVOCABLE TRUST OF SEPTEMBER 30, 1998",
       "grantee": "VON SCHRADER, DEREK",
       "sale_price": 350000,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -585,7 +799,8 @@
       "grantor": "LOTTICE, VICTOR",
       "grantee": "SLI PROPERTIES LLC",
       "sale_price": 100000,
-      "acres": 0.1
+      "acres": 0.1,
+      "buyer_type": "Company"
     },
     {
       "county": "Marathon",
@@ -600,7 +815,8 @@
       "grantor": "YUSUF, ASIF",
       "grantee": "FRANCK, RACHAEL A.",
       "sale_price": 89293,
-      "acres": 8.34
+      "acres": 8.34,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -615,7 +831,8 @@
       "grantor": "ESTATE OF JEROME H. EBEL II",
       "grantee": "WEAR, LOGAN",
       "sale_price": 225000,
-      "acres": 0.01
+      "acres": 0.01,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -630,7 +847,8 @@
       "grantor": "BLACKHAWK INDUSTRIES PROPERTIES LLC",
       "grantee": "SHERFINSKI, TRAVIS S",
       "sale_price": 239900,
-      "acres": 1.08
+      "acres": 1.08,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -645,7 +863,8 @@
       "grantor": "QUALITY HOMEHEALTHCARE AND RESPITE LLC",
       "grantee": "IZATT, GABRIEL",
       "sale_price": 225000,
-      "acres": 0.3
+      "acres": 0.3,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -660,7 +879,8 @@
       "grantor": "CHARLES F. STIEBER AND RITA J. STIEBER REVOCABLE TRUST DATED FEBRUARY 18, 1999",
       "grantee": "DENNIS E. ELLIOTT AND CARLA R. ELLIOTT REVOCABLE TRUST DATED DECEMBER 26, 2018",
       "sale_price": 135597,
-      "acres": 19.37
+      "acres": 19.37,
+      "buyer_type": "Trust"
     },
     {
       "county": "Marathon",
@@ -675,7 +895,56 @@
       "grantor": "KLEUTSCH, JOSEPH R.",
       "grantee": "BASAK, DAYNA L.",
       "sale_price": 160000,
-      "acres": 0.35
+      "acres": 0.35,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Marathon",
+      "document_number": "1949597",
+      "recorded_date": "2026-12-08",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Wausau, City of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "221 N 6th Ave",
+      "grantor": "CHANG, STEPHANIE N.",
+      "grantee": "CHANG, NAOMI GOWZONG",
+      "sale_price": 181200,
+      "acres": 0.5,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Marathon",
+      "document_number": "1949743",
+      "recorded_date": "2026-12-10",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Wausau, Town of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "160791 County Road Z",
+      "grantor": "FRH - CTY RD Z LLC",
+      "grantee": "NINNEMANN, JOHN J.",
+      "sale_price": 247500,
+      "acres": 1.62,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Marathon",
+      "document_number": "1949603",
+      "recorded_date": "2026-12-08",
+      "document_type": "Land contract",
+      "conveyance_type": "Sale",
+      "municipality": "Mosinee, City of",
+      "property_type": "Buildings/improvements only",
+      "property_use": "Commercial",
+      "address": "611 3rd Street",
+      "grantor": "BESTE, CURTIS G. AND MARIA M.",
+      "grantee": "FICKEN FAMILY FUNERAL SERVICES, LLC",
+      "sale_price": 550000,
+      "acres": 0.0,
+      "buyer_type": "Company"
     },
     {
       "county": "Marathon",
@@ -690,7 +959,8 @@
       "grantor": "WICKERSHAM, GARY M.",
       "grantee": "VALISKA-WALKER, DANIEL AND MACK",
       "sale_price": 277000,
-      "acres": 0.4
+      "acres": 0.4,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -705,22 +975,8 @@
       "grantor": "RICHARD BENDER RENTALS, LLC",
       "grantee": "4601 CAMP PHILLIPS, LLC",
       "sale_price": 1008000,
-      "acres": 2.12
-    },
-    {
-      "county": "Marathon",
-      "document_number": "1947781",
-      "recorded_date": "2026-11-09",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Wausau, City of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Single family",
-      "address": "1311 Mcindoe Street",
-      "grantor": "WANLESS, AUSTN R.",
-      "grantee": "WALKER, DEMETRIUS D.",
-      "sale_price": 333333,
-      "acres": 0.25
+      "acres": 2.12,
+      "buyer_type": "Company"
     },
     {
       "county": "Marathon",
@@ -735,7 +991,8 @@
       "grantor": "ROSSI, THOMAS",
       "grantee": "WISCONSIN ESTATE BUYERS LLC",
       "sale_price": 140000,
-      "acres": 0.17
+      "acres": 0.17,
+      "buyer_type": "Company"
     },
     {
       "county": "Marathon",
@@ -750,7 +1007,8 @@
       "grantor": "DENYON HOMES, INC.",
       "grantee": "KOEHLER, STEVEN & PATTI",
       "sale_price": 298320,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -765,7 +1023,8 @@
       "grantor": "WELLE, BRYAN & PATRICIA",
       "grantee": "PAGEL, PAUL & HOLLY",
       "sale_price": 506000,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -780,22 +1039,8 @@
       "grantor": "COOPER, DAVID A.",
       "grantee": "HER, CHUE MONG",
       "sale_price": 449000,
-      "acres": 0.0
-    },
-    {
-      "county": "Marathon",
-      "document_number": "1948006",
-      "recorded_date": "2026-11-09",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Ringle, Town of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Single family",
-      "address": "220855 County Road J",
-      "grantor": "CHEEVER, DOUGLAS",
-      "grantee": "WIRKUS, MATTHEW P.",
-      "sale_price": 399900,
-      "acres": 5.0
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -810,7 +1055,8 @@
       "grantor": "WELLS, KYLE M.",
       "grantee": "HAAS, AARON",
       "sale_price": 45000,
-      "acres": 1.63
+      "acres": 1.63,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -825,7 +1071,8 @@
       "grantor": "MICHAEL A. GRAUMAN AND MEREDITH A. GRAUMAN FAMILY TRUST DATED JULY 12, 2011",
       "grantee": "BELISLE, JOHN W.",
       "sale_price": 185000,
-      "acres": 0.17
+      "acres": 0.17,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -840,7 +1087,8 @@
       "grantor": "WIEGERT, ROY F.",
       "grantee": "PAFF, ROBERTA",
       "sale_price": 87666,
-      "acres": 26.92
+      "acres": 26.92,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -855,7 +1103,8 @@
       "grantor": "GASKINS, RONALD E. AND ALEXANDRA M.",
       "grantee": "MURCHISON, JAMAR",
       "sale_price": 645000,
-      "acres": 0.92
+      "acres": 0.92,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -870,7 +1119,8 @@
       "grantor": "BLJ INCOME TRUST DATED DECEMBER 11, 2015",
       "grantee": "SULLIVAN, PRESLEY",
       "sale_price": 273350,
-      "acres": 0.1
+      "acres": 0.1,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -885,7 +1135,24 @@
       "grantor": "SOMMERS, JEFFERY C. AND MAJA A.",
       "grantee": "FONTI, JOSEPH V. AND KAREN A.",
       "sale_price": 1100000,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Marathon",
+      "document_number": "1949681",
+      "recorded_date": "2026-12-10",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Wausau, City of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "1106 N 5th Avenue",
+      "grantor": "SOUTH RUSSELL PROPERTY, LLC",
+      "grantee": "OLSON, MADYSON R.",
+      "sale_price": 177000,
+      "acres": 0.5,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -900,7 +1167,8 @@
       "grantor": "DENYON HOMES, INC.",
       "grantee": "ROHLOFF, GARY & LEA",
       "sale_price": 300000,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -915,22 +1183,8 @@
       "grantor": "PAR 5 DEVELOPMENT LLC",
       "grantee": "CHAGANI BROTHERS, LLC",
       "sale_price": 10501,
-      "acres": 2.96
-    },
-    {
-      "county": "Marathon",
-      "document_number": "1947906",
-      "recorded_date": "2026-11-09",
-      "document_type": "Trustee's deed",
-      "conveyance_type": "Sale",
-      "municipality": "Rib Mountain, Village of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Single family",
-      "address": "151611 Robin Lane",
-      "grantor": "AMY S. MATZKE REVOCABLE TRUST DATED MAY 1, 2010",
-      "grantee": "THEISEN, NATHANIEL",
-      "sale_price": 285000,
-      "acres": 0.5
+      "acres": 2.96,
+      "buyer_type": "Company"
     },
     {
       "county": "Marathon",
@@ -945,7 +1199,8 @@
       "grantor": "NISLEY, ELI E.",
       "grantee": "RPK PROPERTIES, LLC",
       "sale_price": 365000,
-      "acres": 47.88
+      "acres": 47.88,
+      "buyer_type": "Company"
     },
     {
       "county": "Marathon",
@@ -960,7 +1215,8 @@
       "grantor": "KE REAL ESTATE, LLC, A WISCONSIN LIMITED LIABILITY COMPANY",
       "grantee": "YANG, JAKE LONG",
       "sale_price": 37500,
-      "acres": 0.16
+      "acres": 0.16,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -975,7 +1231,8 @@
       "grantor": "BAARS, RANDY R.",
       "grantee": "MITTLESTEADT, SETH E.",
       "sale_price": 615000,
-      "acres": 3.38
+      "acres": 3.38,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -990,7 +1247,8 @@
       "grantor": "FRAHMANN, JORDAN M.",
       "grantee": "KOPECKY, JOHN, JR.",
       "sale_price": 26500,
-      "acres": 1.86
+      "acres": 1.86,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1005,7 +1263,8 @@
       "grantor": "DMS INCOME TRUST DATED JULY 18, 2017",
       "grantee": "LANGRECK, MATTHEW",
       "sale_price": 587500,
-      "acres": 40.1
+      "acres": 40.1,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1020,7 +1279,24 @@
       "grantor": "WAUSAU PROPERTY HOLDINGS, LLC",
       "grantee": "NSH 3107 WESTHILL DRIVE LLC",
       "sale_price": 6923350,
-      "acres": 6.29
+      "acres": 6.29,
+      "buyer_type": "Company"
+    },
+    {
+      "county": "Marathon",
+      "document_number": "1949739",
+      "recorded_date": "2026-12-10",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Ringle, Town of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "225685 Brushwood Drive",
+      "grantor": "SALZMAN, JAMES",
+      "grantee": "ABT, SETH",
+      "sale_price": 458000,
+      "acres": 1.22,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1035,7 +1311,8 @@
       "grantor": "SARENPA, BRIAN L.",
       "grantee": "ANTONIAK, ASHLEY M.",
       "sale_price": 190000,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1050,7 +1327,8 @@
       "grantor": "SARBACKER, TAMMY",
       "grantee": "COOGAN, ALEXANDER C.",
       "sale_price": 270000,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1065,22 +1343,8 @@
       "grantor": "BALLWEG-WAUSAU FACILITIES, LLC",
       "grantee": "ACTUAL CASH VALUE LLC",
       "sale_price": 30000,
-      "acres": 1.9
-    },
-    {
-      "county": "Marathon",
-      "document_number": "1947916",
-      "recorded_date": "2026-11-09",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Wausau, City of",
-      "property_type": "Land only",
-      "property_use": "Undeveloped land",
-      "address": "1401 W Thomas Street",
-      "grantor": "WEBKO REAL ESTATE, LLC",
-      "grantee": "RIBRIVERDEVELOPERS LLC",
-      "sale_price": 20000,
-      "acres": 0.09
+      "acres": 1.9,
+      "buyer_type": "Company"
     },
     {
       "county": "Marathon",
@@ -1095,37 +1359,24 @@
       "grantor": "FARRAND, MICHELLE ANNIE",
       "grantee": "GIERSZ, PAUL M",
       "sale_price": 312000,
-      "acres": 0.28
+      "acres": 0.28,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
-      "document_number": "1947918",
-      "recorded_date": "2026-11-09",
+      "document_number": "1949669",
+      "recorded_date": "2026-12-09",
       "document_type": "Warranty deed",
       "conveyance_type": "Sale",
-      "municipality": "Hamburg, Town of",
+      "municipality": "Mosinee, Town of",
       "property_type": "Land and buildings/improvements",
       "property_use": "Single family",
-      "address": "245941 Deer Creek Lane",
-      "grantor": "BAILEY, ERIC",
-      "grantee": "VOGEL, ANTHONY",
-      "sale_price": 235000,
-      "acres": 6.6
-    },
-    {
-      "county": "Marathon",
-      "document_number": "1947792",
-      "recorded_date": "2026-11-09",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Rib Mountain, Village of",
-      "property_type": "Land only",
-      "property_use": "Single family",
-      "address": "Vacant Land Dove Ave",
-      "grantor": "ROSE, TIMOTHY D.",
-      "grantee": "SLAKTOSKI, DAVID A. AND JEAN C.",
-      "sale_price": 50000,
-      "acres": 0.33
+      "address": "215511 Scout Rd",
+      "grantor": "SPRINGER, BRIAN AND MELISSA",
+      "grantee": "LAABS, JOHN F.",
+      "sale_price": 890810,
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1140,22 +1391,24 @@
       "grantor": "STEINFEST, TODD K",
       "grantee": "STRINGFIELD, JEFFREY S",
       "sale_price": 250000,
-      "acres": 0.44
+      "acres": 0.44,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
-      "document_number": "1948022",
-      "recorded_date": "2026-11-09",
+      "document_number": "1949493",
+      "recorded_date": "2026-12-07",
       "document_type": "Warranty deed",
       "conveyance_type": "Sale",
-      "municipality": "Marathon City, Village of",
+      "municipality": "Rib Mountain, Village of",
       "property_type": "Land and buildings/improvements",
-      "property_use": "Single family",
-      "address": "507 Oak St",
-      "grantor": "RH APARTMENT RENTALS, LLC F/K/A 507 OAK LLC",
-      "grantee": "FALCON VALLEY APARTMENTS LLC",
-      "sale_price": 313500,
-      "acres": 0.44
+      "property_use": "Multi-family",
+      "address": "152573-152575 Iris Lane",
+      "grantor": "BRUCK, JANET",
+      "grantee": "KUHN, SETH & MACY",
+      "sale_price": 360000,
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1170,7 +1423,8 @@
       "grantor": "JONES, JULEE L",
       "grantee": "JONES, GARRETT",
       "sale_price": 320000,
-      "acres": 2.88
+      "acres": 2.88,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1185,7 +1439,8 @@
       "grantor": "HUGHES, DONALD M",
       "grantee": "DEHLINGER, JAMIE D",
       "sale_price": 250000,
-      "acres": 5.4
+      "acres": 5.4,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1200,7 +1455,8 @@
       "grantor": "AJR SRG PROPERTIES LLC",
       "grantee": "RUSCH, KAITLYN",
       "sale_price": 230500,
-      "acres": 19.49
+      "acres": 19.49,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1215,7 +1471,8 @@
       "grantor": "BORNHEIMER REVOCABLE TRUST, DATED FEBRUARY 26, 2016",
       "grantee": "FREELAND, JON",
       "sale_price": 670000,
-      "acres": 0.01
+      "acres": 0.01,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1230,7 +1487,8 @@
       "grantor": "THE CANDACE SCHNEIDER REVOCABLE TRUST DATED SEPTEMBER 8, 2022",
       "grantee": "YANG, CAILLOU S",
       "sale_price": 265000,
-      "acres": 0.28
+      "acres": 0.28,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1245,7 +1503,8 @@
       "grantor": "STEFFEN, THOMAS J.",
       "grantee": "HEISER-ABEL, BOBBIE JO",
       "sale_price": 187500,
-      "acres": 0.17
+      "acres": 0.17,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1260,7 +1519,8 @@
       "grantor": "HEINRICH, HOWARD & ALICE",
       "grantee": "YANG, PETER & ZER",
       "sale_price": 420000,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1275,7 +1535,8 @@
       "grantor": "LOYKO, DAVID M. AND MELISSA A.",
       "grantee": "THE LOPEZ TRUST DATED FEBRUARY 13, 1992",
       "sale_price": 27500,
-      "acres": 0.54
+      "acres": 0.54,
+      "buyer_type": "Trust"
     },
     {
       "county": "Marathon",
@@ -1290,7 +1551,24 @@
       "grantor": "DREWEK, MABEL J.",
       "grantee": "KLAUS, LISA G.",
       "sale_price": 510000,
-      "acres": 0.5
+      "acres": 0.5,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Marathon",
+      "document_number": "1949725",
+      "recorded_date": "2026-12-10",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Rib Mountain, Village of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "223111 Woodsmoke Rd",
+      "grantor": "POPE, STEVEN",
+      "grantee": "MEYER, ISAAC G. AND EMILY M.",
+      "sale_price": 335000,
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1305,7 +1583,8 @@
       "grantor": "WICHLACZ, JEFFREY S.",
       "grantee": "STOFLET, NICHOLAS",
       "sale_price": 25100,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1320,7 +1599,8 @@
       "grantor": "OKRZESIK, JESSE AND FUA",
       "grantee": "MIKULA, LUKE A.",
       "sale_price": 275000,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1335,22 +1615,8 @@
       "grantor": "PATRICK A. ROCOLE AND KERRY A. ROCOLE REVOCABLE TRUST",
       "grantee": "THOMAS J. LELLA REVOCABLE TRUST DATED MARCH 4, 2025",
       "sale_price": 585000,
-      "acres": 0.62
-    },
-    {
-      "county": "Marathon",
-      "document_number": "1947758",
-      "recorded_date": "2026-11-06",
-      "document_type": "WDOT - Deed by corporation",
-      "conveyance_type": "Sale",
-      "municipality": "Schofield, City of",
-      "property_type": "Land only",
-      "property_use": "Manufacturing",
-      "address": "1111 Greenheck",
-      "grantor": "GREENHECK FAN CORPORATION, A WISCONSIN CORPORATION",
-      "grantee": "CITY OF SCHOFIELD",
-      "sale_price": 10866,
-      "acres": 0.0
+      "acres": 0.62,
+      "buyer_type": "Trust"
     },
     {
       "county": "Marathon",
@@ -1365,22 +1631,8 @@
       "grantor": "ORLOVSKY, MICHAEL A AND KATHERINE",
       "grantee": "GREEN TREE CONSTRUCTIONS INC.",
       "sale_price": 40000,
-      "acres": 0.5
-    },
-    {
-      "county": "Marathon",
-      "document_number": "1947757",
-      "recorded_date": "2026-11-06",
-      "document_type": "WDOT - Deed by corporation",
-      "conveyance_type": "Sale",
-      "municipality": "Schofield, City of",
-      "property_type": "Land only",
-      "property_use": "Manufacturing",
-      "address": "740 Ross Ave",
-      "grantor": "GREENHECK FAN CORPORATION, A WISCONSIN CORPORATION",
-      "grantee": "CITY OF SCHOFIELD",
-      "sale_price": 2533,
-      "acres": 0.0
+      "acres": 0.5,
+      "buyer_type": "Company"
     },
     {
       "county": "Marathon",
@@ -1395,7 +1647,8 @@
       "grantor": "MERRIAM ENTERPRISES, LLC",
       "grantee": "DILLEY, TERRELL A.",
       "sale_price": 156000,
-      "acres": 0.17
+      "acres": 0.17,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1410,7 +1663,8 @@
       "grantor": "MEDWETZ, CHRISTOPHER A.",
       "grantee": "MILLER, DAVID J.",
       "sale_price": 482500,
-      "acres": 0.46
+      "acres": 0.46,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1425,22 +1679,8 @@
       "grantor": "TOWNSEND, KADUM AND HEATHER",
       "grantee": "CHRISTOPHERSEN REVOCABLE TRUST DATED DECEMBER 12, 2016",
       "sale_price": 290000,
-      "acres": 1.0
-    },
-    {
-      "county": "Marathon",
-      "document_number": "1947769",
-      "recorded_date": "2026-11-06",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Wausau, Town of",
-      "property_type": "Land only",
-      "property_use": "Single family",
-      "address": "Vacant Land",
-      "grantor": "BEDWANIC, THOMAS J.",
-      "grantee": "HOERMAN, TRAVIS D. AND REBECCA A.",
-      "sale_price": 290000,
-      "acres": 38.5
+      "acres": 1.0,
+      "buyer_type": "Trust"
     },
     {
       "county": "Marathon",
@@ -1455,7 +1695,8 @@
       "grantor": "ZILISCH, CHANDLER N.",
       "grantee": "VOGDS, BETTY J.",
       "sale_price": 140000,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1470,7 +1711,8 @@
       "grantor": "WELLS, RONALD G.",
       "grantee": "ALLMANN, ZACHARY",
       "sale_price": 195000,
-      "acres": 30.1
+      "acres": 30.1,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1485,7 +1727,24 @@
       "grantor": "RICHARD BENDER RENTALS, LLC",
       "grantee": "WESTON INDUSTRIAL, LLC",
       "sale_price": 1992000,
-      "acres": 0.75
+      "acres": 0.75,
+      "buyer_type": "Company"
+    },
+    {
+      "county": "Marathon",
+      "document_number": "1949628",
+      "recorded_date": "2026-12-09",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Mosinee, City of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "904 8th St",
+      "grantor": "SIMONIS, HEATHER S",
+      "grantee": "WILKE, GAVIN R.",
+      "sale_price": 180000,
+      "acres": 0.5,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1500,22 +1759,24 @@
       "grantor": "BARGENDER, EDWARD H.",
       "grantee": "LINDNER, LUCAS",
       "sale_price": 240000,
-      "acres": 0.37
+      "acres": 0.37,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
-      "document_number": "1947908",
-      "recorded_date": "2026-11-09",
-      "document_type": "Trustee's deed",
+      "document_number": "1949494",
+      "recorded_date": "2026-12-07",
+      "document_type": "Warranty deed",
       "conveyance_type": "Sale",
-      "municipality": "Mosinee, Town of",
+      "municipality": "Rib Mountain, Village of",
       "property_type": "Land and buildings/improvements",
       "property_use": "Single family",
-      "address": "149431 Winchester Rd",
-      "grantor": "AKS INCOME TRUST DATE APRIL 9, 2025",
-      "grantee": "YOHR, DYLAN SCHILTZ & SAMANTHA",
-      "sale_price": 355000,
-      "acres": 0.5
+      "address": "No Property Address",
+      "grantor": "WOODBURY CUSTOM HOMES, LLC",
+      "grantee": "BHC LAND TRUST",
+      "sale_price": 119900,
+      "acres": 0.66,
+      "buyer_type": "Company"
     },
     {
       "county": "Marathon",
@@ -1530,7 +1791,8 @@
       "grantor": "YOUNG NAM KIM REVOCABLE TRUST DATED JUNE 23, 1999",
       "grantee": "KIM, SUNNY SIK",
       "sale_price": 104000,
-      "acres": 39.3
+      "acres": 39.3,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1545,7 +1807,24 @@
       "grantor": "LYNN FARMS, LLC",
       "grantee": "KOPS, BRADLEY",
       "sale_price": 1000,
-      "acres": 0.49
+      "acres": 0.49,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Marathon",
+      "document_number": "1949706",
+      "recorded_date": "2026-12-10",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Athens, Village of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "923 Five Kay Circle",
+      "grantor": "DECKER INVESTMENTS OF ATHENS, LLC",
+      "grantee": "THE MICHAEL J. BERAN AND CINTHIA S. BERAN REVOCABLE LIVING TRUST, DATED AUGUST 15, 2016",
+      "sale_price": 361300,
+      "acres": 0.34,
+      "buyer_type": "Trust"
     },
     {
       "county": "Marathon",
@@ -1560,22 +1839,40 @@
       "grantor": "BARRETT PROPERTIES LLC",
       "grantee": "LUSSE, DAVID B. AND ELEEN",
       "sale_price": 158000,
-      "acres": 0.3
+      "acres": 0.3,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
-      "document_number": "1947798",
-      "recorded_date": "2026-11-09",
+      "document_number": "1949538",
+      "recorded_date": "2026-12-07",
       "document_type": "Warranty deed",
       "conveyance_type": "Sale",
-      "municipality": "Wausau, City of",
+      "municipality": "Rib Mountain, Village of",
+      "property_type": "Buildings/improvements only",
+      "property_use": "Single family",
+      "address": "225021 Bleeding Heart Street",
+      "grantor": "LEFFEL, ROBERT J. AND TRACI K.",
+      "grantee": "BARKLEY, CALEB AND ASHLEE",
+      "sale_price": 352000,
+      "acres": 0.0,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Marathon",
+      "document_number": "1949668",
+      "recorded_date": "2026-12-09",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Wausau, Town of",
       "property_type": "Land and buildings/improvements",
       "property_use": "Single family",
-      "address": "618 Forest St",
-      "grantor": "MITCHELL, VINCENT",
-      "grantee": "MC CHIMNEY LLC",
-      "sale_price": 45000,
-      "acres": 0.08
+      "address": "232763 Wellborn Road",
+      "grantor": "LEPKOWICZ, MICHAEL W.",
+      "grantee": "232763 WELLBORN TRUST",
+      "sale_price": 77000,
+      "acres": 0.46,
+      "buyer_type": "Trust"
     },
     {
       "county": "Marathon",
@@ -1590,7 +1887,8 @@
       "grantor": "SOPA, JASON",
       "grantee": "MABRY, CHERYL",
       "sale_price": 145000,
-      "acres": 0.15
+      "acres": 0.15,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1605,7 +1903,24 @@
       "grantor": "STEPONIK TRUST DATED JANUARY 3, 2000 AS RESTATED AUGUST 3, 2021",
       "grantee": "WISCONSIN ESTATE BUYERS LLC",
       "sale_price": 55000,
-      "acres": 0.5
+      "acres": 0.5,
+      "buyer_type": "Company"
+    },
+    {
+      "county": "Marathon",
+      "document_number": "1949544",
+      "recorded_date": "2026-12-07",
+      "document_type": "Land contract",
+      "conveyance_type": "Sale",
+      "municipality": "Schofield, City of",
+      "property_type": "Condominium",
+      "property_use": "Single family",
+      "address": "320 Ross Ave Unit 7",
+      "grantor": "TOMCEK, LEONARD J.",
+      "grantee": "HUDDLE UP HOUSING LLC",
+      "sale_price": 90000,
+      "acres": 0.0,
+      "buyer_type": "Company"
     },
     {
       "county": "Marathon",
@@ -1620,7 +1935,8 @@
       "grantor": "HOFFMAN, CHEYENNE E.",
       "grantee": "HOFFMAN, THOMAS J. AND TEONNA M.",
       "sale_price": 230000,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1635,7 +1951,8 @@
       "grantor": "MORRIS, JOHN R.",
       "grantee": "FOCHS, BENJAMIN JAMES",
       "sale_price": 375000,
-      "acres": 13.31
+      "acres": 13.31,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1650,7 +1967,8 @@
       "grantor": "MIKULA, LUKE A.",
       "grantee": "WINTER, MADISON",
       "sale_price": 190000,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1665,7 +1983,8 @@
       "grantor": "MILLER, PHILIP S.",
       "grantee": "S&E ACRES LLC",
       "sale_price": 565000,
-      "acres": 4.77
+      "acres": 4.77,
+      "buyer_type": "Company"
     },
     {
       "county": "Marathon",
@@ -1680,22 +1999,8 @@
       "grantor": "GIERSZEWSKI, ROSS",
       "grantee": "WISTROM F/K/A DARIS, SHAINA",
       "sale_price": 14000,
-      "acres": 0.96
-    },
-    {
-      "county": "Marathon",
-      "document_number": "1947762",
-      "recorded_date": "2026-11-06",
-      "document_type": "WDOT - Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Schofield, City of",
-      "property_type": "Land only",
-      "property_use": "Single family",
-      "address": "1135 Pine St",
-      "grantor": "KUFALK, DAVID",
-      "grantee": "CITY OF SCHOFIELD",
-      "sale_price": 4564,
-      "acres": 0.0
+      "acres": 0.96,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1710,7 +2015,8 @@
       "grantor": "JOANN M. JOHNS IRREVOCABLE TRUST, DATED JULY 8, 2020",
       "grantee": "WICKERSHAM, GARY M.",
       "sale_price": 330000,
-      "acres": 0.3
+      "acres": 0.3,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1725,7 +2031,8 @@
       "grantor": "SANDRA K. KELCH TRUST DATED NOVEMBER 6, 2024",
       "grantee": "MAXI HOLDINGS WAUSAU LLC",
       "sale_price": 100000,
-      "acres": 0.17
+      "acres": 0.17,
+      "buyer_type": "Company"
     },
     {
       "county": "Marathon",
@@ -1740,7 +2047,8 @@
       "grantor": "KRESS, ALEX B.",
       "grantee": "BANGART, RICKY",
       "sale_price": 208000,
-      "acres": 40.0
+      "acres": 40.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1755,7 +2063,8 @@
       "grantor": "WENGER, CLINTON M.",
       "grantee": "WENGER, CLINTON D.",
       "sale_price": 565000,
-      "acres": 40.0
+      "acres": 40.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1770,7 +2079,8 @@
       "grantor": "SILVER HILL CAPITAL LLC F/K/A COMMUNITY LOAN SERVICING, LLC FKA BAYVIEW LOAN SERVICING, LLC",
       "grantee": "TAGER, LLC",
       "sale_price": 176000,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Company"
     },
     {
       "county": "Marathon",
@@ -1785,7 +2095,8 @@
       "grantor": "SMITH, KLINTON",
       "grantee": "LOPEZ TRUST U/A DATED FEBRUARY 13, 1992",
       "sale_price": 44500,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Trust"
     },
     {
       "county": "Marathon",
@@ -1800,7 +2111,8 @@
       "grantor": "BECKER, KEVIN AND LORRAINE K.",
       "grantee": "MCKEVETT, BRIDGETT",
       "sale_price": 650000,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1815,7 +2127,8 @@
       "grantor": "KLEMM, JAMES D.",
       "grantee": "KOCOUREK TRAILHEAD, INC.",
       "sale_price": 860500,
-      "acres": 0.33
+      "acres": 0.33,
+      "buyer_type": "Company"
     },
     {
       "county": "Marathon",
@@ -1830,7 +2143,8 @@
       "grantor": "CORRALES, SAUL",
       "grantee": "GCHURKEY63@GMAIL.COM",
       "sale_price": 32000,
-      "acres": 2.0
+      "acres": 2.0,
+      "buyer_type": "Company"
     },
     {
       "county": "Marathon",
@@ -1845,7 +2159,8 @@
       "grantor": "MARATHON COUNTY GOVERNMENT",
       "grantee": "HEISLER, RICHARD",
       "sale_price": 1500,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1860,7 +2175,8 @@
       "grantor": "KOEPKE, RICHARD L.",
       "grantee": "REASOR, SCOTT",
       "sale_price": 350000,
-      "acres": 0.51
+      "acres": 0.51,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1875,7 +2191,56 @@
       "grantor": "ZIEGEL, JEFFREY & LORI",
       "grantee": "YANG, SHENG",
       "sale_price": 345000,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Marathon",
+      "document_number": "1949540",
+      "recorded_date": "2026-12-07",
+      "document_type": "Land contract",
+      "conveyance_type": "Sale",
+      "municipality": "Brighton, Town of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Commercial",
+      "address": "218967 County Road F",
+      "grantor": "MONSTER HALL EVENTS LLC",
+      "grantee": "SPRING LAKE CAMPGROUND, LLC",
+      "sale_price": 240000,
+      "acres": 26.5,
+      "buyer_type": "Company"
+    },
+    {
+      "county": "Marathon",
+      "document_number": "1949479",
+      "recorded_date": "2026-12-07",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Wausau, Town of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "Vacant Land",
+      "grantor": "VANKAMPEN, AARON K.",
+      "grantee": "LIVINGSTON, JOSE M LIVINGSTON AND SHANNON M",
+      "sale_price": 288000,
+      "acres": 39.55,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Marathon",
+      "document_number": "1949680",
+      "recorded_date": "2026-12-10",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Halsey, Town of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "241417 Bungaloo Road",
+      "grantor": "MILLER, PHILIP S.",
+      "grantee": "HESS, JARED MARCUS",
+      "sale_price": 300000,
+      "acres": 10.22,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1890,7 +2255,8 @@
       "grantor": "YUSUF, ASIF",
       "grantee": "O'CONNELL, BRENNAN J. & NICOLE L.",
       "sale_price": 10707,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1905,7 +2271,8 @@
       "grantor": "MILLER, RICHARD A.",
       "grantee": "TIMOTHY AND FAITH RUTZEN REVOCABLE LIVING TRUST DATED OCTOBER 18, 2018",
       "sale_price": 30000,
-      "acres": 3.0
+      "acres": 3.0,
+      "buyer_type": "Trust"
     },
     {
       "county": "Marathon",
@@ -1920,7 +2287,8 @@
       "grantor": "RHODE, BENJAMIN J",
       "grantee": "SKABROUD, KAYLA M",
       "sale_price": 399900,
-      "acres": 0.37
+      "acres": 0.37,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1935,7 +2303,8 @@
       "grantor": "LAB INCOME TRUST",
       "grantee": "MICHALSEN PROPERTIES WI, LLC",
       "sale_price": 1550000,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Company"
     },
     {
       "county": "Marathon",
@@ -1950,7 +2319,8 @@
       "grantor": "HEISE, ROSS",
       "grantee": "KUCK, JEREMY",
       "sale_price": 240000,
-      "acres": 40.0
+      "acres": 40.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1965,7 +2335,8 @@
       "grantor": "WILLIAM E. FELLNER REVOCABLE TRUST",
       "grantee": "STALEY, JAMES",
       "sale_price": 149500,
-      "acres": 0.23
+      "acres": 0.23,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1980,7 +2351,8 @@
       "grantor": "HAVLISH, REBECCA K.",
       "grantee": "KLOTH, HEMME D.",
       "sale_price": 147000,
-      "acres": 0.11
+      "acres": 0.11,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -1995,7 +2367,8 @@
       "grantor": "HENKE, RICHARD G.",
       "grantee": "DIEDRICK, MALORIE",
       "sale_price": 320000,
-      "acres": 0.99
+      "acres": 0.99,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2010,7 +2383,8 @@
       "grantor": "THE ESTATE OF CHAD R. SEIVERT",
       "grantee": "MCCORD, TOBIN",
       "sale_price": 245000,
-      "acres": 0.4
+      "acres": 0.4,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2025,7 +2399,8 @@
       "grantor": "SERRANO, TERRI",
       "grantee": "ANDERSON, JACOB L.",
       "sale_price": 315000,
-      "acres": 0.35
+      "acres": 0.35,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2040,7 +2415,8 @@
       "grantor": "RICHARD BENDER RENTALS, LLC",
       "grantee": "ISLAND CITY POINT, LLC",
       "sale_price": 2500000,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Company"
     },
     {
       "county": "Marathon",
@@ -2055,22 +2431,8 @@
       "grantor": "WENDORF, MICHAEL L.",
       "grantee": "LANG, ZACHARY",
       "sale_price": 375000,
-      "acres": 0.35
-    },
-    {
-      "county": "Marathon",
-      "document_number": "1947760",
-      "recorded_date": "2026-11-06",
-      "document_type": "WDOT - Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Schofield, City of",
-      "property_type": "Land only",
-      "property_use": "Single family",
-      "address": "609 Ross Ave",
-      "grantor": "WOODWARD, LINDA",
-      "grantee": "CITY OF SCHOFIELD",
-      "sale_price": 11731,
-      "acres": 0.0
+      "acres": 0.35,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2085,7 +2447,8 @@
       "grantor": "WOKATSCH REVOCABLE TRUST DATED APRIL 29, 2015",
       "grantee": "WOKATSCH, KORY",
       "sale_price": 275000,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2100,7 +2463,8 @@
       "grantor": "TRUST AGREEMENT OF TOM & DEB OLSON DATED MAY 27, 2015",
       "grantee": "RIEGER, KELLY",
       "sale_price": 275000,
-      "acres": 0.38
+      "acres": 0.38,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2115,22 +2479,8 @@
       "grantor": "PILATH, GEORGE",
       "grantee": "LEWIN, DEREK",
       "sale_price": 466695,
-      "acres": 25.03
-    },
-    {
-      "county": "Marathon",
-      "document_number": "1947940",
-      "recorded_date": "2026-11-09",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Marshfield, City of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Single family",
-      "address": "3205 W Mcmillan Street",
-      "grantor": "HAWS, ROBERT",
-      "grantee": "HEEG, JARED",
-      "sale_price": 620000,
-      "acres": 1.0
+      "acres": 25.03,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2145,22 +2495,24 @@
       "grantor": "HEPTING, JEFFREY S",
       "grantee": "STEINER, AUSTIN J",
       "sale_price": 240000,
-      "acres": 0.25
+      "acres": 0.25,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
-      "document_number": "1947804",
-      "recorded_date": "2026-11-09",
+      "document_number": "1949497",
+      "recorded_date": "2026-12-07",
       "document_type": "Warranty deed",
       "conveyance_type": "Sale",
-      "municipality": "Rib Mountain, Village of",
-      "property_type": "Buildings/improvements only",
+      "municipality": "Wausau, City of",
+      "property_type": "Land and buildings/improvements",
       "property_use": "Single family",
-      "address": "150306 Robin Lane",
-      "grantor": "FLATH, JACOB D.",
-      "grantee": "GODFREY, SARAH",
-      "sale_price": 236000,
-      "acres": 0.0
+      "address": "907 Single Ave",
+      "grantor": "DRAGNET CMDDWD, INC",
+      "grantee": "GRR INCOME TRUST DATED NOVEMBER 23, 2016",
+      "sale_price": 174000,
+      "acres": 0.5,
+      "buyer_type": "Trust"
     },
     {
       "county": "Marathon",
@@ -2175,7 +2527,8 @@
       "grantor": "ARTHUR AND BONNIE GACKE TRUST DATED AUGUST 15, 2006",
       "grantee": "GACKE REVOCABLE TRUST DATED JUNE 21, 2007",
       "sale_price": 180000,
-      "acres": 38.36
+      "acres": 38.36,
+      "buyer_type": "Trust"
     },
     {
       "county": "Marathon",
@@ -2190,7 +2543,8 @@
       "grantor": "MICHAEL  THANKE",
       "grantee": "SCHULZ, BARBARA",
       "sale_price": 80500,
-      "acres": 0.25
+      "acres": 0.25,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2205,7 +2559,8 @@
       "grantor": "MCCRORY, CHARLES P",
       "grantee": "1916 BERLIK TRUST",
       "sale_price": 15000,
-      "acres": 0.25
+      "acres": 0.25,
+      "buyer_type": "Trust"
     },
     {
       "county": "Marathon",
@@ -2220,7 +2575,8 @@
       "grantor": "THE ALLEN D HENRICKS IRREVOCABLE TRUST DATED DECEMBER 28, 2018",
       "grantee": "SANCHEZ, PEDRO",
       "sale_price": 45000,
-      "acres": 19.24
+      "acres": 19.24,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2235,7 +2591,8 @@
       "grantor": "VANPROOYEN, CINDY L.",
       "grantee": "SCHAIRER FARMS, INC.",
       "sale_price": 565000,
-      "acres": 39.28
+      "acres": 39.28,
+      "buyer_type": "Company"
     },
     {
       "county": "Marathon",
@@ -2250,7 +2607,8 @@
       "grantor": "STRAW, MELISSA R",
       "grantee": "GREGORY, TRAVIS",
       "sale_price": 189100,
-      "acres": 6.83
+      "acres": 6.83,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2265,22 +2623,8 @@
       "grantor": "DRESCHER, MATT",
       "grantee": "DURANTE, DEREK",
       "sale_price": 539900,
-      "acres": 0.38
-    },
-    {
-      "county": "Marathon",
-      "document_number": "1947779",
-      "recorded_date": "2026-11-09",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Rib Mountain, Village of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Single family",
-      "address": "223103 Loganberry Ct",
-      "grantor": "WELLER, DEREK",
-      "grantee": "WANLESS, AUSTN R.",
-      "sale_price": 450000,
-      "acres": 1.1
+      "acres": 0.38,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2295,7 +2639,24 @@
       "grantor": "UTECHT, STEVE S.",
       "grantee": "REINDL, GAVEN",
       "sale_price": 185000,
-      "acres": 0.3
+      "acres": 0.3,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Marathon",
+      "document_number": "1949723",
+      "recorded_date": "2026-12-10",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Edgar, Village of",
+      "property_type": "Land only",
+      "property_use": "Other",
+      "address": "Wisconsin Avenue",
+      "grantor": "THURS, DAVID M.",
+      "grantee": "KOEHLER, LUKE R.",
+      "sale_price": 45000,
+      "acres": 2.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2310,7 +2671,8 @@
       "grantor": "WILDE, GAIL",
       "grantee": "SZYMANSKI, THOMAS J AND SHAUNA M",
       "sale_price": 246400,
-      "acres": 34.49
+      "acres": 34.49,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2325,7 +2687,8 @@
       "grantor": "ESKER, LOGAN",
       "grantee": "KLUETZ, KYLE",
       "sale_price": 289900,
-      "acres": 3.0
+      "acres": 3.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2340,22 +2703,8 @@
       "grantor": "KOPS, BRADLEY",
       "grantee": "LYNN FARMS, LLC",
       "sale_price": 1000,
-      "acres": 0.37
-    },
-    {
-      "county": "Marathon",
-      "document_number": "1948037",
-      "recorded_date": "2026-11-09",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Easton, Town of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Single family",
-      "address": "170332 County Road Z",
-      "grantor": "WOLFE DEN LLC",
-      "grantee": "HERNANDEZ, KRYSTLE REESE",
-      "sale_price": 232000,
-      "acres": 7.32
+      "acres": 0.37,
+      "buyer_type": "Company"
     },
     {
       "county": "Marathon",
@@ -2370,7 +2719,8 @@
       "grantor": "BRIDGE STREET MISSION, INC.",
       "grantee": "LEFFEL, ROBERT & TRACI",
       "sale_price": 549900,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2385,7 +2735,8 @@
       "grantor": "SIENICKI, JUSTIN M",
       "grantee": "NORTON, RICHARD",
       "sale_price": 335000,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2400,7 +2751,8 @@
       "grantor": "DALE D. HOWARD, AS TRUSTEE OF THE DALE D. HOWARD TRUST DATED SEPTEMBER 27, 2006",
       "grantee": "KEITH G. CHRISTIAN AND JENNIFER L. CHRISTIAN, AS TRUSTEES, OR THEIR SUCCESSOR(S), OF THE CHRISTIAN TRUST, DATED OCTOBER 24, 2023",
       "sale_price": 180000,
-      "acres": 16.97
+      "acres": 16.97,
+      "buyer_type": "Trust"
     },
     {
       "county": "Marathon",
@@ -2415,7 +2767,24 @@
       "grantor": "KUFAHL, THOMAS A.",
       "grantee": "LIND, TRENT JOSEPH",
       "sale_price": 99900,
-      "acres": 0.5
+      "acres": 0.5,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Marathon",
+      "document_number": "1949729",
+      "recorded_date": "2026-12-10",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Wausau, City of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "1106 Stark St",
+      "grantor": "NINNEMANN, JOHN J.",
+      "grantee": "KILCOYNE, KIRSTEN MARGARET",
+      "sale_price": 171500,
+      "acres": 0.17,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2430,7 +2799,8 @@
       "grantor": "NELSON, MICHAEL R.",
       "grantee": "WOLFE, MICHELE L.",
       "sale_price": 155000,
-      "acres": 0.5
+      "acres": 0.5,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2445,7 +2815,8 @@
       "grantor": "SMITH, DENNIS R.",
       "grantee": "KLEUTSCH, JOSEPH R.",
       "sale_price": 230000,
-      "acres": 0.33
+      "acres": 0.33,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2460,7 +2831,8 @@
       "grantor": "DALE D. HOWARD, AS TRUSTEE OF THE DALE D. HOWARD TRUST DATED SEPTEMBER 27, 2006",
       "grantee": "NIEWOLNY, JOSEPH",
       "sale_price": 130000,
-      "acres": 16.97
+      "acres": 16.97,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2475,22 +2847,8 @@
       "grantor": "THE NEAL A. KOEPKE AND ANNA K. KOEPKE REVOCABLE LIVING TRUST",
       "grantee": "BUNKELMAN, BRODIE",
       "sale_price": 304500,
-      "acres": 35.0
-    },
-    {
-      "county": "Marathon",
-      "document_number": "1947775",
-      "recorded_date": "2026-11-06",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Wausau, City of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Single family",
-      "address": "3816 Carl St",
-      "grantor": "BUDZYNSKI, OLIVIA",
-      "grantee": "ANDERSON, MITCHELL S.",
-      "sale_price": 160000,
-      "acres": 0.24
+      "acres": 35.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2505,7 +2863,8 @@
       "grantor": "RYBACKI, SHARON D.",
       "grantee": "LEE, BEU YANG AND JORDAN",
       "sale_price": 360000,
-      "acres": 0.5
+      "acres": 0.5,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2520,7 +2879,24 @@
       "grantor": "MAKI, JAMES",
       "grantee": "JLK TRUST DATED MAY 12, 2025",
       "sale_price": 58500,
-      "acres": 0.5
+      "acres": 0.5,
+      "buyer_type": "Trust"
+    },
+    {
+      "county": "Marathon",
+      "document_number": "1949582",
+      "recorded_date": "2026-12-08",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Kronenwetter, Village of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "2150 Forest Grove Avenue",
+      "grantor": "MEISTER JR., MICHAEL R.",
+      "grantee": "HAWLEY, DEREK R.",
+      "sale_price": 438500,
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2535,22 +2911,8 @@
       "grantor": "SCHILTZ, DYLAN",
       "grantee": "HANKS, SHANE",
       "sale_price": 185000,
-      "acres": 0.0
-    },
-    {
-      "county": "Marathon",
-      "document_number": "1947989",
-      "recorded_date": "2026-11-09",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Knowlton, Town of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Single family",
-      "address": "205477 Depot Road",
-      "grantor": "STEFANSKA GBUREK, BARBARA T.",
-      "grantee": "205477 DEPOT ROAD, LLC",
-      "sale_price": 300000,
-      "acres": 10.02
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2565,22 +2927,8 @@
       "grantor": "RICHARD BENDER RENTALS LLC",
       "grantee": "4603 CAMP PHILLIPS, LLC",
       "sale_price": 605000,
-      "acres": 0.0
-    },
-    {
-      "county": "Marathon",
-      "document_number": "1948003",
-      "recorded_date": "2026-11-09",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Wausau, Town of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Single family",
-      "address": "230331 Colonial Rd",
-      "grantor": "BRILL, JOHN",
-      "grantee": "DIEHL, JAMES",
-      "sale_price": 310000,
-      "acres": 2.02
+      "acres": 0.0,
+      "buyer_type": "Company"
     },
     {
       "county": "Marathon",
@@ -2595,7 +2943,8 @@
       "grantor": "FICKEN, NICHOLAS E. AND MEGAN R.",
       "grantee": "MESHAK, KENNETH R.",
       "sale_price": 223000,
-      "acres": 0.5
+      "acres": 0.5,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2610,7 +2959,8 @@
       "grantor": "WILSON, RONALD AND ANN",
       "grantee": "FORBES, MARCAL FARGAS AND CANDACE",
       "sale_price": 190000,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2625,7 +2975,24 @@
       "grantor": "R.R. BAARS LLC",
       "grantee": "MITTLESTEADT, SETH E.",
       "sale_price": 120000,
-      "acres": 0.46
+      "acres": 0.46,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Marathon",
+      "document_number": "1949548",
+      "recorded_date": "2026-12-07",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Rib Mountain, Village of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "No Property Address",
+      "grantor": "BPW DEVELOPMENT, LLC",
+      "grantee": "THE DAVID AND CARRIE EDMONDSON TRUST",
+      "sale_price": 94900,
+      "acres": 0.46,
+      "buyer_type": "Trust"
     },
     {
       "county": "Marathon",
@@ -2640,7 +3007,8 @@
       "grantor": "STASNEY, DAVID A. AND MICHELLE W.",
       "grantee": "POLLEY, SR., GEORGE C.",
       "sale_price": 50000,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2655,7 +3023,8 @@
       "grantor": "BASTMAN, TODD",
       "grantee": "HOCHSTETLER, DANIEL J.",
       "sale_price": 50000,
-      "acres": 10.0
+      "acres": 10.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2670,22 +3039,8 @@
       "grantor": "A. L. HANDCRAFTS, LLC",
       "grantee": "KILCOYNE, BENJAMIN",
       "sale_price": 239900,
-      "acres": 1.0
-    },
-    {
-      "county": "Marathon",
-      "document_number": "1947943",
-      "recorded_date": "2026-11-09",
-      "document_type": "Personal representative's deed",
-      "conveyance_type": "Sale",
-      "municipality": "Rothschild, Village of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Single family",
-      "address": "709 Jack St",
-      "grantor": "ESTATE OF LULU BELLE FLORY",
-      "grantee": "FRANK, MICHAEL & CHERYL MAY",
-      "sale_price": 150000,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2700,7 +3055,8 @@
       "grantor": "GIECHE, JACK M.",
       "grantee": "ROSSITER, TERRI",
       "sale_price": 281500,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2715,22 +3071,8 @@
       "grantor": "LAHTI, JILL",
       "grantee": "ERICKSON, MATTHEW L. AND NOEL T.",
       "sale_price": 280000,
-      "acres": 0.5
-    },
-    {
-      "county": "Marathon",
-      "document_number": "1947938",
-      "recorded_date": "2026-11-09",
-      "document_type": "Trustee's deed",
-      "conveyance_type": "Sale",
-      "municipality": "Mosinee, Town of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Single family",
-      "address": "148427 Smore Ln",
-      "grantor": "JBH INCOME TRUST DATED 12-14-2017",
-      "grantee": "YANZER, RONALD H.",
-      "sale_price": 550000,
-      "acres": 4.79
+      "acres": 0.5,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2745,7 +3087,8 @@
       "grantor": "LESZCZYNSKI, SYDNEY",
       "grantee": "ANDERSON, TRAE V.",
       "sale_price": 195000,
-      "acres": 0.5
+      "acres": 0.5,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2760,7 +3103,8 @@
       "grantor": "WELLS, JACOB DEWITT",
       "grantee": "SPETS, MATTHEW",
       "sale_price": 210000,
-      "acres": 20.0
+      "acres": 20.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2775,7 +3119,8 @@
       "grantor": "MARTIN W AND JUDITH H LAUB REVOCABLE TRUST DATED SEPTEMBER 9, 2026",
       "grantee": "PETERSEN, LORRAINE",
       "sale_price": 300000,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2790,7 +3135,8 @@
       "grantor": "YANG, KENG",
       "grantee": "SIMONSON, THOMAS",
       "sale_price": 105000,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2805,22 +3151,8 @@
       "grantor": "WCM INVESTMENTS, LLC",
       "grantee": "HAROLDSON, RICHARD A",
       "sale_price": 120000,
-      "acres": 0.34
-    },
-    {
-      "county": "Marathon",
-      "document_number": "1947765",
-      "recorded_date": "2026-11-06",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Brighton, Town of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Commercial",
-      "address": "100794 Kington Road",
-      "grantor": "OBERHOLTZER, MATTHEW",
-      "grantee": "TIMBER DRYING LLC",
-      "sale_price": 1020000,
-      "acres": 28.0
+      "acres": 0.34,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2835,7 +3167,8 @@
       "grantor": "TDW INCOME TRUST",
       "grantee": "MCCARTHY, DYLAN",
       "sale_price": 84000,
-      "acres": 6.0
+      "acres": 6.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2850,22 +3183,8 @@
       "grantor": "WYSOCKI, REBECCA",
       "grantee": "WEIX, DAMON S.",
       "sale_price": 130000,
-      "acres": 10.21
-    },
-    {
-      "county": "Marathon",
-      "document_number": "1947910",
-      "recorded_date": "2026-11-09",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Mosinee, City of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Single family",
-      "address": "708 7th Street",
-      "grantor": "KOPITZKE, GRANT",
-      "grantee": "WINTER, COLBY",
-      "sale_price": 230000,
-      "acres": 0.17
+      "acres": 10.21,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2880,7 +3199,8 @@
       "grantor": "WILSON, JESSICA L.",
       "grantee": "3 PT ACRES LLC",
       "sale_price": 75000,
-      "acres": 0.01
+      "acres": 0.01,
+      "buyer_type": "Company"
     },
     {
       "county": "Marathon",
@@ -2895,7 +3215,8 @@
       "grantor": "STREMER, ROGER V.",
       "grantee": "ICZKOWSKI, SABRINA M. AND RYAN A.",
       "sale_price": 452000,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2910,7 +3231,8 @@
       "grantor": "DURANTE, TRACY",
       "grantee": "WINTER, MARK S.",
       "sale_price": 335500,
-      "acres": 0.27
+      "acres": 0.27,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2925,7 +3247,24 @@
       "grantor": "LORRAINE E. MORAN TRUST",
       "grantee": "KOESTER, KEVIN G. AND MELISSA L.",
       "sale_price": 100000,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Marathon",
+      "document_number": "1949495",
+      "recorded_date": "2026-12-07",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Weston, Village of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "4302 River Bend Rd",
+      "grantor": "LEWITZKE, JUSTIN B. AND SAMMANTHA J.",
+      "grantee": "TOWLE, KEVIN AND SHEILA",
+      "sale_price": 795000,
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2940,7 +3279,8 @@
       "grantor": "BEILKE, DANIEL C.",
       "grantee": "DLJ INCOME TRUST",
       "sale_price": 499900,
-      "acres": 4.0
+      "acres": 4.0,
+      "buyer_type": "Trust"
     },
     {
       "county": "Marathon",
@@ -2955,7 +3295,8 @@
       "grantor": "GROPP, DUWAYNE R.",
       "grantee": "GROPP FARMS, INC.",
       "sale_price": 22600,
-      "acres": 9.0
+      "acres": 9.0,
+      "buyer_type": "Company"
     },
     {
       "county": "Marathon",
@@ -2970,7 +3311,8 @@
       "grantor": "BOHMAN, EVAN J",
       "grantee": "BADGER COUNTRY PROPERTY MANAGEMENT LLC",
       "sale_price": 235000,
-      "acres": 0.15
+      "acres": 0.15,
+      "buyer_type": "Company"
     },
     {
       "county": "Marathon",
@@ -2985,7 +3327,8 @@
       "grantor": "WILKOM A/K/A WILKUM, BONNIE",
       "grantee": "FILTR PROPERTIES LLC",
       "sale_price": 310000,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Company"
     },
     {
       "county": "Marathon",
@@ -3000,7 +3343,8 @@
       "grantor": "BURKHOLDER, EZRA",
       "grantee": "ETTER, LEVI A.",
       "sale_price": 18000,
-      "acres": 0.84
+      "acres": 0.84,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3015,7 +3359,8 @@
       "grantor": "GENESIS LAND COMPANY LLC",
       "grantee": "ROSE, CRAIG M",
       "sale_price": 380000,
-      "acres": 40.0
+      "acres": 40.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3030,7 +3375,8 @@
       "grantor": "GREATLAND WI LLC",
       "grantee": "VANDRE, PETER",
       "sale_price": 89000,
-      "acres": 33.0
+      "acres": 33.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3045,7 +3391,8 @@
       "grantor": "SCHMIDT, MARLENE BALSCHUN",
       "grantee": "KEMPF, CHRIS",
       "sale_price": 67000,
-      "acres": 7.5
+      "acres": 7.5,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3060,7 +3407,8 @@
       "grantor": "HULL, JERRY L. AND VERENA J.",
       "grantee": "SCHREIBER, SAXXON S. AND ASHLEY L.",
       "sale_price": 55000,
-      "acres": 0.49
+      "acres": 0.49,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3075,7 +3423,8 @@
       "grantor": "HORN, LAWRENCE J.",
       "grantee": "PARKER, LANCE",
       "sale_price": 307500,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3090,7 +3439,8 @@
       "grantor": "PATRICIA S. LEMKE, AS TRUSTEE OF THE PATRICIA S. LEMKE  LIVING TRUST, U/A DATED MARCH 5, 2007",
       "grantee": "CALHOUN, SYDNEY",
       "sale_price": 189000,
-      "acres": 0.2
+      "acres": 0.2,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3105,7 +3455,8 @@
       "grantor": "GISEL, ROBERT R.",
       "grantee": "J. ROBERTS REAL ESTATE, LLC",
       "sale_price": 60000,
-      "acres": 2.59
+      "acres": 2.59,
+      "buyer_type": "Company"
     },
     {
       "county": "Lincoln",
@@ -3120,7 +3471,8 @@
       "grantor": "MATTSON, BRAD",
       "grantee": "AV3 PROPERTIES LLC",
       "sale_price": 15000,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Company"
     },
     {
       "county": "Lincoln",
@@ -3135,7 +3487,8 @@
       "grantor": "LEMKE, JEANNIE",
       "grantee": "SODKE, ANN",
       "sale_price": 181028,
-      "acres": 0.84
+      "acres": 0.84,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3150,7 +3503,24 @@
       "grantor": "PINE POINTE RESORT AND CAMPGROUND LLC",
       "grantee": "WAMSLEY HOLDINGS LLC",
       "sale_price": 3100000,
-      "acres": 1.89
+      "acres": 1.89,
+      "buyer_type": "Company"
+    },
+    {
+      "county": "Lincoln",
+      "document_number": "585047",
+      "recorded_date": "2026-12-09",
+      "document_type": "Land contract",
+      "conveyance_type": "Sale",
+      "municipality": "King, Town of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "W4722 Cr D",
+      "grantor": "DMP INCOME TRUST DATED NOVEMBER 18, 2021",
+      "grantee": "BORCHARDT, BRETT MARLOW",
+      "sale_price": 279000,
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3165,7 +3535,8 @@
       "grantor": "J. ROBERTS REAL ESTATE, LLC",
       "grantee": "SOARING EAGLE CONSTRUCTION LLC",
       "sale_price": 60000,
-      "acres": 2.59
+      "acres": 2.59,
+      "buyer_type": "Company"
     },
     {
       "county": "Lincoln",
@@ -3180,7 +3551,8 @@
       "grantor": "BURKHARDT, BRENDA M",
       "grantee": "WYLES, JEREMY",
       "sale_price": 195000,
-      "acres": 0.1
+      "acres": 0.1,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3195,7 +3567,8 @@
       "grantor": "GENNRICH, RUSSELL",
       "grantee": "SCHOONE, JOSEPH",
       "sale_price": 40000,
-      "acres": 19.98
+      "acres": 19.98,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3210,7 +3583,8 @@
       "grantor": "KATHLEEN A. PERKINS TRUST DATED MARCH 28, 2013",
       "grantee": "THE MICHAEL & SUSAN ELLERMAN TRUST DATED DECEMBER 17, 2013",
       "sale_price": 153000,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Trust"
     },
     {
       "county": "Lincoln",
@@ -3225,7 +3599,8 @@
       "grantor": "SARAZIN, CARRIE L",
       "grantee": "SCHMIDT, ERIC",
       "sale_price": 288000,
-      "acres": 6.45
+      "acres": 6.45,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3240,22 +3615,8 @@
       "grantor": "DOERING, PHILIP J",
       "grantee": "DOERING, MITCHELL",
       "sale_price": 73000,
-      "acres": 1.0
-    },
-    {
-      "county": "Lincoln",
-      "document_number": "584425",
-      "recorded_date": "2026-11-06",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Skanawan, Town of",
-      "property_type": "Land only",
-      "property_use": "Single family",
-      "address": "Vacant Land On Cranefoot Lake Road",
-      "grantor": "LOKA AND SONS EXCAVATING LLC, A WISCONSIN LIMITED LIABILITY COMPANY",
-      "grantee": "SCHOOLEY, PETER",
-      "sale_price": 60000,
-      "acres": 40.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3270,7 +3631,8 @@
       "grantor": "SOUTH RUSSELL PROPERTY, LLC",
       "grantee": "DPW INCOME TRUST DATED FEBRUARY 10, 2026",
       "sale_price": 145000,
-      "acres": 5.2
+      "acres": 5.2,
+      "buyer_type": "Trust"
     },
     {
       "county": "Lincoln",
@@ -3285,7 +3647,8 @@
       "grantor": "WHISKEY RIVER LAND & TIMBER, LLC",
       "grantee": "RUPRECHT, THOMAS",
       "sale_price": 110000,
-      "acres": 40.0
+      "acres": 40.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3300,7 +3663,8 @@
       "grantor": "BLUE BADGER HOLDINGS LLC, A WISCONSIN LIMITED LIABILITY COMPANY",
       "grantee": "BASELT, MYA",
       "sale_price": 315000,
-      "acres": 4.55
+      "acres": 4.55,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3315,22 +3679,8 @@
       "grantor": "BARAL, YOLANDA",
       "grantee": "GADKE, KEITH A. AND KERRI J.",
       "sale_price": 489000,
-      "acres": 1.0
-    },
-    {
-      "county": "Lincoln",
-      "document_number": "584596",
-      "recorded_date": "2026-11-09",
-      "document_type": "Personal representative's deed",
-      "conveyance_type": "Sale",
-      "municipality": "Schley, Town of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Single family",
-      "address": "Vacant Land",
-      "grantor": "THE ESTATE OF ROBERT L. HODGSON",
-      "grantee": "POSTLER, PATRICK",
-      "sale_price": 62000,
-      "acres": 0.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3345,7 +3695,8 @@
       "grantor": "ROBERTS, JAMES M.",
       "grantee": "PINE POINTE RESORT AND CAMPGROUND, LLC",
       "sale_price": 400000,
-      "acres": 4.98
+      "acres": 4.98,
+      "buyer_type": "Company"
     },
     {
       "county": "Lincoln",
@@ -3360,7 +3711,8 @@
       "grantor": "SALTER, MICHELLE S.",
       "grantee": "THISTLE PROPERTIES, LLC",
       "sale_price": 115000,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Company"
     },
     {
       "county": "Lincoln",
@@ -3375,7 +3727,8 @@
       "grantor": "CARSTENSEN, ALLYSON",
       "grantee": "DEWAR, RYAN",
       "sale_price": 307000,
-      "acres": 5.56
+      "acres": 5.56,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3390,37 +3743,8 @@
       "grantor": "SNK HOLDINGS LLC",
       "grantee": "PINE POINTE RESORT AND CAMPGROUND LLC",
       "sale_price": 1800000,
-      "acres": 1.89
-    },
-    {
-      "county": "Lincoln",
-      "document_number": "584597",
-      "recorded_date": "2026-11-09",
-      "document_type": "Trustee's deed",
-      "conveyance_type": "Sale",
-      "municipality": "Schley, Town of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Single family",
-      "address": "W1921 County Road C",
-      "grantor": "THOMAS A. TEWES AND  MARILYN A. TEWES, TRUSTEES OF THE  THOMAS A. TEWES AND MARILYN A. TEWES REVOCABLE TRUST DATED MARCH 11, 2020.",
-      "grantee": "POSTLER, PATRICK",
-      "sale_price": 167900,
-      "acres": 0.0
-    },
-    {
-      "county": "Lincoln",
-      "document_number": "584567",
-      "recorded_date": "2026-11-09",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Bradley, Town of",
-      "property_type": "Land only",
-      "property_use": "Single family",
-      "address": "Vacant Land On Woodland Drive",
-      "grantor": "JBDM PROPERTIES, LLC",
-      "grantee": "CAPEK, JASON",
-      "sale_price": 45000,
-      "acres": 0.1
+      "acres": 1.89,
+      "buyer_type": "Company"
     },
     {
       "county": "Lincoln",
@@ -3435,22 +3759,8 @@
       "grantor": "STEIGERWALDT FAMILY INVESTMENTS LLC",
       "grantee": "BLUM, KIM",
       "sale_price": 65000,
-      "acres": 3.0
-    },
-    {
-      "county": "Lincoln",
-      "document_number": "584416",
-      "recorded_date": "2026-11-06",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Rock Falls, Town of",
-      "property_type": "Land only",
-      "property_use": "Single family",
-      "address": "Vacant Land On South End Road",
-      "grantor": "HANG, JAY",
-      "grantee": "KNIGHT, KRISTIN S.",
-      "sale_price": 240000,
-      "acres": 40.0
+      "acres": 3.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3465,7 +3775,8 @@
       "grantor": "DANIEL A. HANSON AND DIANE M. HANSON REVOCABLE TRUST DATED SEPTEMBER 25,2013",
       "grantee": "HANSON, MATTHEW D.",
       "sale_price": 240000,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3480,7 +3791,8 @@
       "grantor": "CLARK, GERALD",
       "grantee": "LEWIS, MICHAEL",
       "sale_price": 199900,
-      "acres": 47.4
+      "acres": 47.4,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3495,7 +3807,8 @@
       "grantor": "PERKINS, JEAN E.",
       "grantee": "THE MICHAEL & SUSAN ELLERMAN TRUST DATED DECEMBER 17, 2013",
       "sale_price": 153000,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Trust"
     },
     {
       "county": "Lincoln",
@@ -3510,7 +3823,8 @@
       "grantor": "ZIESEMER, ZACHARY T.",
       "grantee": "STERNHAGEN, ALEXANDER AND MEAH",
       "sale_price": 179000,
-      "acres": 0.3
+      "acres": 0.3,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3525,7 +3839,8 @@
       "grantor": "DANIEL J. CALHOUN ESTATE",
       "grantee": "MILLER, SARAH",
       "sale_price": 245000,
-      "acres": 0.1
+      "acres": 0.1,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3540,7 +3855,8 @@
       "grantor": "STEIGERWALDT FAMILY INVESTMENTS, LLC",
       "grantee": "HOFF, TOM",
       "sale_price": 71500,
-      "acres": 34.84
+      "acres": 34.84,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3555,7 +3871,8 @@
       "grantor": "FISHER, MARY M.",
       "grantee": "PAMPUCH, JUSTIN",
       "sale_price": 408000,
-      "acres": 3.1
+      "acres": 3.1,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3570,22 +3887,8 @@
       "grantor": "VANHOFFKO - THE RIVER, LLC",
       "grantee": "GEISS, RICHARD",
       "sale_price": 275000,
-      "acres": 0.0
-    },
-    {
-      "county": "Lincoln",
-      "document_number": "584572",
-      "recorded_date": "2026-11-09",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Russell, Town of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Single family",
-      "address": "W565 R and H Rd",
-      "grantor": "JBSF TRANSITION TRUST DATED OCTOBER 1, 2015",
-      "grantee": "BURNETT, ANDREW",
-      "sale_price": 290000,
-      "acres": 39.8
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3600,22 +3903,8 @@
       "grantor": "CLEVENGER, JOE",
       "grantee": "DLM PROPERTY MANAGEMENT LLC",
       "sale_price": 205000,
-      "acres": 0.1
-    },
-    {
-      "county": "Lincoln",
-      "document_number": "584428",
-      "recorded_date": "2026-11-06",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Merrill, Town of",
-      "property_type": "Land only",
-      "property_use": "Single family",
-      "address": "W4396 Russell Ct",
-      "grantor": "WATTS, MICHAEL",
-      "grantee": "FOSS, ANDREW W.",
-      "sale_price": 37500,
-      "acres": 2.7
+      "acres": 0.1,
+      "buyer_type": "Company"
     },
     {
       "county": "Lincoln",
@@ -3630,7 +3919,8 @@
       "grantor": "SYKES, MATTHEW",
       "grantee": "POWERS, KYLE",
       "sale_price": 360000,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3645,7 +3935,8 @@
       "grantor": "HOERNKE, JR., CHAD D.",
       "grantee": "STAFFORD, NICHOLAS",
       "sale_price": 205000,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3660,7 +3951,8 @@
       "grantor": "ESTATE OF WADE A. HELVEY",
       "grantee": "HELVEY, ROBIN J.",
       "sale_price": 72100,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3675,7 +3967,8 @@
       "grantor": "THE JAEGER FAMILY TRUST",
       "grantee": "OHEARN, PAYTON AND AVA",
       "sale_price": 185000,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3690,7 +3983,8 @@
       "grantor": "GROSHEK, ANDREW & JILLIAN",
       "grantee": "HOERNKE, CHAD & ALYSSA",
       "sale_price": 365000,
-      "acres": 2.42
+      "acres": 2.42,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3705,7 +3999,8 @@
       "grantor": "THE SUVAGIAN REVOCABLE TRUST DATED APRIL 3, 2019",
       "grantee": "OTTERHOLT, BLAIR D.",
       "sale_price": 210000,
-      "acres": 35.7
+      "acres": 35.7,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3720,7 +4015,24 @@
       "grantor": "SCHLISING, DONALD",
       "grantee": "DAIGLE, LEE",
       "sale_price": 29000,
-      "acres": 1.8
+      "acres": 1.8,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Lincoln",
+      "document_number": "585017",
+      "recorded_date": "2026-12-07",
+      "document_type": "Land contract",
+      "conveyance_type": "Sale",
+      "municipality": "Harrison, Town of",
+      "property_type": "Land only",
+      "property_use": "Single family",
+      "address": "Vacant Land Near Old County A Road",
+      "grantor": "S & J LAMER PROPERTIES LLC",
+      "grantee": "LAMER TIMBER, LLC",
+      "sale_price": 787746,
+      "acres": 40.0,
+      "buyer_type": "Company"
     },
     {
       "county": "Lincoln",
@@ -3735,7 +4047,24 @@
       "grantor": "PINE POINTE RESORT AND CAMPGROUND, LLC",
       "grantee": "WAMSLEY, BRIAN T.",
       "sale_price": 940000,
-      "acres": 4.98
+      "acres": 4.98,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Lincoln",
+      "document_number": "585049",
+      "recorded_date": "2026-12-09",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Rock Falls, Town of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "N6076 Gruening Ln",
+      "grantor": "PARAMORE, KENNY R.",
+      "grantee": "SCHMIDFRANZ, CHAD",
+      "sale_price": 535000,
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3750,7 +4079,8 @@
       "grantor": "SCHLISING, DONALD L.",
       "grantee": "DENRUYTER, BRYAN",
       "sale_price": 29000,
-      "acres": 6.78
+      "acres": 6.78,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3765,7 +4095,24 @@
       "grantor": "VANDEHEY, THOMAS",
       "grantee": "LAKE WATER LLC",
       "sale_price": 1000000,
-      "acres": 1.61
+      "acres": 1.61,
+      "buyer_type": "Company"
+    },
+    {
+      "county": "Lincoln",
+      "document_number": "585037",
+      "recorded_date": "2026-12-08",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Merrill, City of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Commercial",
+      "address": "2602 E Main St",
+      "grantor": "PTK INVESTMENTS LLC",
+      "grantee": "H&D EQUITIES CALIBER, LLC",
+      "sale_price": 1400000,
+      "acres": 1.2,
+      "buyer_type": "Company"
     },
     {
       "county": "Lincoln",
@@ -3780,7 +4127,8 @@
       "grantor": "CARLSON, ALEX",
       "grantee": "RJL INCOME TRUST DATED AUGUST 10, 2010",
       "sale_price": 126500,
-      "acres": 9.0
+      "acres": 9.0,
+      "buyer_type": "Trust"
     },
     {
       "county": "Lincoln",
@@ -3795,7 +4143,8 @@
       "grantor": "LAUF, DARLENE",
       "grantee": "SWAN, WILLIAM",
       "sale_price": 134500,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3810,22 +4159,56 @@
       "grantor": "IMM, DR. DAVID G",
       "grantee": "IMM, DR. ROBERT D",
       "sale_price": 200000,
-      "acres": 0.1
+      "acres": 0.1,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
-      "document_number": "584551",
-      "recorded_date": "2026-11-09",
+      "document_number": "585035",
+      "recorded_date": "2026-12-08",
       "document_type": "Warranty deed",
       "conveyance_type": "Sale",
-      "municipality": "Merrill, City of",
+      "municipality": "Tomahawk, City of",
       "property_type": "Land and buildings/improvements",
       "property_use": "Single family",
-      "address": "1501 River Street",
-      "grantor": "HOFFMAN, JAMES",
-      "grantee": "STEVENSON, MARY",
-      "sale_price": 40000,
-      "acres": 0.0
+      "address": "130 North 4th Street",
+      "grantor": "RYAN, THOMAS F.",
+      "grantee": "LEMKE, THOMAS E.",
+      "sale_price": 160000,
+      "acres": 0.1,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Lincoln",
+      "document_number": "585025",
+      "recorded_date": "2026-12-08",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Bradley, Town of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "N11341 Frontage Rd",
+      "grantor": "ANTHONY J. BORTZ SR. SURVIVOR'S TRUST, AND ANY AMENDMENTS THERETO",
+      "grantee": "LABELLE, DARYN",
+      "sale_price": 463000,
+      "acres": 0.1,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Lincoln",
+      "document_number": "585031",
+      "recorded_date": "2026-12-08",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Corning, Town of",
+      "property_type": "Land only",
+      "property_use": "Productive forest land",
+      "address": "Joe Snow Rd",
+      "grantor": "ELMER NATZKE, INC.",
+      "grantee": "LEE, ROBERT & KRISTIN",
+      "sale_price": 175500,
+      "acres": 40.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3840,7 +4223,8 @@
       "grantor": "GURCAY-MORRIS, DAVID",
       "grantee": "STEVENSON, GORDON L",
       "sale_price": 125000,
-      "acres": 14.7
+      "acres": 14.7,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3855,7 +4239,8 @@
       "grantor": "WINKER, MAC",
       "grantee": "WEBER, MATTHEW",
       "sale_price": 131400,
-      "acres": 20.0
+      "acres": 20.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3870,22 +4255,8 @@
       "grantor": "LAMER, JEFFRY A.",
       "grantee": "LAMER TIMBER, LLC",
       "sale_price": 62254,
-      "acres": 24.5
-    },
-    {
-      "county": "Lincoln",
-      "document_number": "584592",
-      "recorded_date": "2026-11-09",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "King, Town of",
-      "property_type": "Land only",
-      "property_use": "Other",
-      "address": "Town of King",
-      "grantor": "GEYER, ANNA MARIA",
-      "grantee": "MALM, DAVID L",
-      "sale_price": 190000,
-      "acres": 1.0
+      "acres": 24.5,
+      "buyer_type": "Company"
     },
     {
       "county": "Lincoln",
@@ -3900,22 +4271,8 @@
       "grantor": "RAINER HOLDINGS LLC A/K/A RAINIER HOLDINGS LLC",
       "grantee": "ALBE LLC",
       "sale_price": 65000,
-      "acres": 1.0
-    },
-    {
-      "county": "Lincoln",
-      "document_number": "584598",
-      "recorded_date": "2026-11-09",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Bradley, Town of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Single family",
-      "address": "N11777 Deer Lake Road",
-      "grantor": "SMITH, CHARLES R.",
-      "grantee": "BERG, ANDREW",
-      "sale_price": 625000,
-      "acres": 0.76
+      "acres": 1.0,
+      "buyer_type": "Company"
     },
     {
       "county": "Lincoln",
@@ -3930,7 +4287,8 @@
       "grantor": "NORTHERN STAYS VACATION RENTALS LLC",
       "grantee": "DEPIES, RYDER AND AMBER",
       "sale_price": 132500,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3945,7 +4303,8 @@
       "grantor": "SOARING EAGLE CONSTRUCTION LLC",
       "grantee": "WAMSLEY, BRIAN T.",
       "sale_price": 60000,
-      "acres": 2.59
+      "acres": 2.59,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3960,7 +4319,8 @@
       "grantor": "WHITED, WILLIAM AND MONTIQUE",
       "grantee": "HUMPHREY, BRANDON C.",
       "sale_price": 160000,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -3975,7 +4335,8 @@
       "grantor": "SOCKS, LUKE J",
       "grantee": "SOMO SHORES LLC, A WISCONSIN LIMITED LIABILITY COMPANY",
       "sale_price": 385000,
-      "acres": 0.31
+      "acres": 0.31,
+      "buyer_type": "Company"
     },
     {
       "county": "Lincoln",
@@ -3990,22 +4351,24 @@
       "grantor": "NORTHERN WISCONSIN INVESTMENTS LLC",
       "grantee": "ELLIOTT, LAWRENCE WESLEY",
       "sale_price": 157250,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
-      "document_number": "584378",
-      "recorded_date": "2026-11-06",
+      "document_number": "585027",
+      "recorded_date": "2026-12-08",
       "document_type": "Warranty deed",
       "conveyance_type": "Sale",
-      "municipality": "Merrill, City of",
+      "municipality": "Tomahawk, City of",
       "property_type": "Land and buildings/improvements",
-      "property_use": "Commercial",
-      "address": "Vacant Land",
-      "grantor": "B & D MOTORS, INC., A WISCONSIN CORPORATION",
-      "grantee": "WOLLER, BRETT E.",
-      "sale_price": 209900,
-      "acres": 1.0
+      "property_use": "Single family",
+      "address": "301 Esker Heights Dr",
+      "grantor": "POWERS, KYLE STEPHEN",
+      "grantee": "HOFF, KYLE",
+      "sale_price": 385000,
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Langlade",
@@ -4020,7 +4383,8 @@
       "grantor": "SCHEWE, JR, CHRISTOPHER J",
       "grantee": "WAGNER FAMILY TRUST DATED 12/30/2016",
       "sale_price": 175000,
-      "acres": 0.35
+      "acres": 0.35,
+      "buyer_type": "Trust"
     },
     {
       "county": "Langlade",
@@ -4035,7 +4399,24 @@
       "grantor": "MARQUARDT, ALLEN",
       "grantee": "LAUTZENHISER, SARAH",
       "sale_price": 166000,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Langlade",
+      "document_number": "483298",
+      "recorded_date": "2026-12-07",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Elcho, Town of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "N11949 Pratt Road",
+      "grantor": "HAYES, JOSHUA E.",
+      "grantee": "6 DEGREES LLC, A WISCONSIN LIMITED LIABILITY COMPANY",
+      "sale_price": 600000,
+      "acres": 0.1,
+      "buyer_type": "Company"
     },
     {
       "county": "Langlade",
@@ -4050,7 +4431,8 @@
       "grantor": "KOLPACK, JAMES",
       "grantee": "POLAND, CRAIG",
       "sale_price": 29000,
-      "acres": 0.93
+      "acres": 0.93,
+      "buyer_type": "Individual"
     },
     {
       "county": "Langlade",
@@ -4065,7 +4447,8 @@
       "grantor": "TRUST AGREEMENT OF KATHLEEN S. FLARIDA",
       "grantee": "DAHLBY, TIMOTHY",
       "sale_price": 387500,
-      "acres": 1.2
+      "acres": 1.2,
+      "buyer_type": "Individual"
     },
     {
       "county": "Langlade",
@@ -4080,7 +4463,8 @@
       "grantor": "MARQUARDT, JAMES B",
       "grantee": "SUNSET VIEW RENTALS, LLC",
       "sale_price": 250000,
-      "acres": 2.3
+      "acres": 2.3,
+      "buyer_type": "Company"
     },
     {
       "county": "Langlade",
@@ -4095,7 +4479,8 @@
       "grantor": "OLSEN-WAIS, KIMBERLY",
       "grantee": "PALUMBO, ANDREW",
       "sale_price": 515741,
-      "acres": 0.45
+      "acres": 0.45,
+      "buyer_type": "Individual"
     },
     {
       "county": "Langlade",
@@ -4110,7 +4495,24 @@
       "grantor": "BOJAR, RICHARD L",
       "grantee": "BOJAR, JOHN",
       "sale_price": 660000,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Langlade",
+      "document_number": "483307",
+      "recorded_date": "2026-12-07",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Wolf River, Town of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "W1376 Hannahs Ln",
+      "grantor": "OTT, MICHAEL D.",
+      "grantee": "WILLIAM F. MCCREEDY AND MELINDA H. MCCREEDY REVOCABLE TRUST",
+      "sale_price": 539900,
+      "acres": 0.64,
+      "buyer_type": "Trust"
     },
     {
       "county": "Langlade",
@@ -4125,7 +4527,8 @@
       "grantor": "RENTMEESTER, GRACE",
       "grantee": "BROTHERS, AMBER M.",
       "sale_price": 203000,
-      "acres": 0.34
+      "acres": 0.34,
+      "buyer_type": "Individual"
     },
     {
       "county": "Langlade",
@@ -4140,7 +4543,8 @@
       "grantor": "GUILE, RHONDA",
       "grantee": "MCADAMS, NICHOLAS W",
       "sale_price": 48000,
-      "acres": 0.17
+      "acres": 0.17,
+      "buyer_type": "Individual"
     },
     {
       "county": "Langlade",
@@ -4155,7 +4559,24 @@
       "grantor": "KIRSCH, JERI-LYNN M.",
       "grantee": "KORHONEN, KARISSA N.",
       "sale_price": 227000,
-      "acres": 0.29
+      "acres": 0.29,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Langlade",
+      "document_number": "483321",
+      "recorded_date": "2026-12-09",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Evergreen, Town of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "W5172 State Hwy 64",
+      "grantor": "HAMMOND, LACY JO",
+      "grantee": "SCHEWE, CHRISTOPHER J.",
+      "sale_price": 225000,
+      "acres": 1.3,
+      "buyer_type": "Individual"
     },
     {
       "county": "Langlade",
@@ -4170,7 +4591,8 @@
       "grantor": "WATERS, STEVEN R.",
       "grantee": "HEAVENLY ACRES SIX, LLC",
       "sale_price": 200000,
-      "acres": 40.0
+      "acres": 40.0,
+      "buyer_type": "Company"
     },
     {
       "county": "Langlade",
@@ -4185,22 +4607,8 @@
       "grantor": "SCHETTLE, JAMES W.",
       "grantee": "SCHAUFF, STEPHEN",
       "sale_price": 168000,
-      "acres": 40.0
-    },
-    {
-      "county": "Langlade",
-      "document_number": "483010",
-      "recorded_date": "2026-11-09",
-      "document_type": "Trustee's deed",
-      "conveyance_type": "Sale",
-      "municipality": "Antigo, City of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Single family",
-      "address": "227 Virginia St",
-      "grantor": "AUGUSTYN REVOCABLE TRUST DATED NOVEMBER 30, 2017, AS AMENDED",
-      "grantee": "SHAFEL, LISA M.",
-      "sale_price": 170000,
-      "acres": 0.32
+      "acres": 40.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Langlade",
@@ -4215,7 +4623,8 @@
       "grantor": "LAMERE, JENNIFER",
       "grantee": "BRUECKNER, LEAH",
       "sale_price": 494900,
-      "acres": 2.48
+      "acres": 2.48,
+      "buyer_type": "Individual"
     },
     {
       "county": "Langlade",
@@ -4230,7 +4639,8 @@
       "grantor": "DAVIDSON, BRITTANY R.",
       "grantee": "TROTTIER, BETTY",
       "sale_price": 319000,
-      "acres": 11.7
+      "acres": 11.7,
+      "buyer_type": "Individual"
     },
     {
       "county": "Langlade",
@@ -4245,22 +4655,8 @@
       "grantor": "BEULAH E. OATMAN",
       "grantee": "STEVENSON, TIMOTHY A.",
       "sale_price": 16000,
-      "acres": 0.17
-    },
-    {
-      "county": "Langlade",
-      "document_number": "483008",
-      "recorded_date": "2026-11-09",
-      "document_type": "Personal representative's deed",
-      "conveyance_type": "Sale",
-      "municipality": "Antigo, City of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Single family",
-      "address": "1223 Mendlik Ave",
-      "grantor": "JOHN M. FENNO",
-      "grantee": "REKLAU, ROBERT J.",
-      "sale_price": 150000,
-      "acres": 0.39
+      "acres": 0.17,
+      "buyer_type": "Individual"
     },
     {
       "county": "Langlade",
@@ -4275,7 +4671,8 @@
       "grantor": "DONOVAN F/K/A JARACZEWSKI, GINGER LEE",
       "grantee": "HENIADIS, KIM",
       "sale_price": 154000,
-      "acres": 0.1
+      "acres": 0.1,
+      "buyer_type": "Individual"
     },
     {
       "county": "Langlade",
@@ -4290,7 +4687,8 @@
       "grantor": "RODY, BRIAN J.",
       "grantee": "HEAVENLY ACRES SIX, LLC",
       "sale_price": 200000,
-      "acres": 40.0
+      "acres": 40.0,
+      "buyer_type": "Company"
     },
     {
       "county": "Langlade",
@@ -4305,7 +4703,8 @@
       "grantor": "WINNEN, GARY P.",
       "grantee": "CORNELIUS, DANE R.",
       "sale_price": 55000,
-      "acres": 0.14
+      "acres": 0.14,
+      "buyer_type": "Individual"
     },
     {
       "county": "Langlade",
@@ -4320,7 +4719,8 @@
       "grantor": "MARQUARDT, JAMES B",
       "grantee": "WOODVIEW COMMONS LLC",
       "sale_price": 30000,
-      "acres": 4.6
+      "acres": 4.6,
+      "buyer_type": "Company"
     },
     {
       "county": "Langlade",
@@ -4335,7 +4735,8 @@
       "grantor": "LESE, COREY",
       "grantee": "STATEZNY, LUCAS",
       "sale_price": 125000,
-      "acres": 0.1
+      "acres": 0.1,
+      "buyer_type": "Individual"
     },
     {
       "county": "Langlade",
@@ -4350,7 +4751,8 @@
       "grantor": "GABRIEL F/K/A MORROW, ELIZABETH A",
       "grantee": "GABRIEL, BEAU J",
       "sale_price": 222500,
-      "acres": 0.3
+      "acres": 0.3,
+      "buyer_type": "Individual"
     },
     {
       "county": "Langlade",
@@ -4365,7 +4767,24 @@
       "grantor": "GRAVES, DAN",
       "grantee": "TELLOCK, TODD",
       "sale_price": 48000,
-      "acres": 0.91
+      "acres": 0.91,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Langlade",
+      "document_number": "483316",
+      "recorded_date": "2026-12-08",
+      "document_type": "Land contract",
+      "conveyance_type": "Sale",
+      "municipality": "Antigo, City of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Commercial",
+      "address": "239 Superior Street",
+      "grantor": "BAHR PROPERTY LLC",
+      "grantee": "PAYANT PROPERTIES, LLC",
+      "sale_price": 255000,
+      "acres": 0.34,
+      "buyer_type": "Company"
     },
     {
       "county": "Langlade",
@@ -4380,22 +4799,8 @@
       "grantor": "SIEGEL, JASON",
       "grantee": "ENO, MEGAN",
       "sale_price": 80000,
-      "acres": 8.0
-    },
-    {
-      "county": "Langlade",
-      "document_number": "482939",
-      "recorded_date": "2026-11-06",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Norwood, Town of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Commercial",
-      "address": "N696 Cty S",
-      "grantor": "PESHTIGO NATIONAL BANK",
-      "grantee": "GKW RENTALS, LLC, A WISCONSIN LIMITED LIABILITY COMPANY",
-      "sale_price": 240500,
-      "acres": 2.6
+      "acres": 8.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Langlade",
@@ -4410,7 +4815,8 @@
       "grantor": "WALDVOGEL, PATRICK",
       "grantee": "WALDVOGEL, LARRY",
       "sale_price": 150000,
-      "acres": 20.0
+      "acres": 20.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Langlade",
@@ -4425,7 +4831,8 @@
       "grantor": "BLEU STEELE INVESTMENTS LLC",
       "grantee": "REDINGTON, JEFFREY",
       "sale_price": 170000,
-      "acres": 0.25
+      "acres": 0.25,
+      "buyer_type": "Individual"
     },
     {
       "county": "Langlade",
@@ -4440,7 +4847,8 @@
       "grantor": "RAYMOND J. GALUSKA AND ROSE M. DOLEZAL-GALUSKA REVOCABLE TRUST DATED NOVEMBER 20, 2023",
       "grantee": "BROCKMAN, RICHARD L.",
       "sale_price": 231000,
-      "acres": 2.68
+      "acres": 2.68,
+      "buyer_type": "Individual"
     },
     {
       "county": "Langlade",
@@ -4455,7 +4863,8 @@
       "grantor": "HIPKE, CRAIG",
       "grantee": "DREXLER, KURT LEE",
       "sale_price": 155000,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Langlade",
@@ -4470,7 +4879,8 @@
       "grantor": "SAGER, PAUL J",
       "grantee": "GOMPPER, MARGARET A",
       "sale_price": 99900,
-      "acres": 5.1
+      "acres": 5.1,
+      "buyer_type": "Individual"
     },
     {
       "county": "Langlade",
@@ -4485,7 +4895,24 @@
       "grantor": "RODY, DENNIS J.",
       "grantee": "HEAVENLY ACRES FIVE, LLC",
       "sale_price": 400000,
-      "acres": 40.0
+      "acres": 40.0,
+      "buyer_type": "Company"
+    },
+    {
+      "county": "Langlade",
+      "document_number": "483319",
+      "recorded_date": "2026-12-08",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Elcho, Town of",
+      "property_type": "Land only",
+      "property_use": "Single family",
+      "address": "N10940 Hunting River Road",
+      "grantor": "FOLLSTAD, GEORGE J.",
+      "grantee": "SANDERS, BRIAN",
+      "sale_price": 350000,
+      "acres": 30.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Langlade",
@@ -4500,7 +4927,8 @@
       "grantor": "LAWTON REVOCABLE TRUST",
       "grantee": "STATE OF WISCONSIN DEPARTMENT OF NATURAL RESOURCES",
       "sale_price": 483000,
-      "acres": 38.5
+      "acres": 38.5,
+      "buyer_type": "Government"
     },
     {
       "county": "Langlade",
@@ -4515,7 +4943,8 @@
       "grantor": "KROCHALK, DAVID M",
       "grantee": "PAHLOW, DOUGLAS M",
       "sale_price": 560000,
-      "acres": 0.5
+      "acres": 0.5,
+      "buyer_type": "Individual"
     },
     {
       "county": "Langlade",
@@ -4530,7 +4959,8 @@
       "grantor": "ST. JOHN'S CONGREGATION (LANGLADE COUNTY) & SS. MARY HYACINTH PARISH, CORP.",
       "grantee": "SHINNERS, MATTHEW",
       "sale_price": 75000,
-      "acres": 0.86
+      "acres": 0.86,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -4545,7 +4975,8 @@
       "grantor": "JENSEN, DONALD D.",
       "grantee": "RUSSELL & CASSANDRA JABLONSKY TRUST DATED APRIL 17, 2001",
       "sale_price": 385000,
-      "acres": 0.52
+      "acres": 0.52,
+      "buyer_type": "Trust"
     },
     {
       "county": "Taylor",
@@ -4560,7 +4991,8 @@
       "grantor": "TABER, TREVOR",
       "grantee": "CARILLON, KENDRA",
       "sale_price": 18087,
-      "acres": 10.69
+      "acres": 10.69,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -4575,7 +5007,8 @@
       "grantor": "GOWEY PROPERTIES, LLC",
       "grantee": "KRAUS, SPENCER CARL",
       "sale_price": 334000,
-      "acres": 0.32
+      "acres": 0.32,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -4590,7 +5023,8 @@
       "grantor": "HESS, LORAINE",
       "grantee": "EPSARO, JEFFREY",
       "sale_price": 45000,
-      "acres": 1.35
+      "acres": 1.35,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -4605,7 +5039,8 @@
       "grantor": "ESTATE OF SCOTT R. WILLIAMS, A/K/A SCOTT R. WILLIAMS",
       "grantee": "HIGGINS, DANE",
       "sale_price": 340000,
-      "acres": 20.0
+      "acres": 20.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -4620,7 +5055,8 @@
       "grantor": "JEREMY T PRESTON ESTATE",
       "grantee": "ROMANOWSKI, LAWRENCE P.",
       "sale_price": 423165,
-      "acres": 20.02
+      "acres": 20.02,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -4635,7 +5071,24 @@
       "grantor": "HANKE, LYNN",
       "grantee": "BRUSVEEN, MAXWELL K.",
       "sale_price": 18000,
-      "acres": 5.23
+      "acres": 5.23,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Taylor",
+      "document_number": "400595",
+      "recorded_date": "2026-12-08",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Browning, Town of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "W2879 State Highway 64",
+      "grantor": "FANNIE MAE A/K/A FEDERAL NATIONAL MORTGAGE ASSOCIATION",
+      "grantee": "JUNGBLUTH, JENNIFER ANN",
+      "sale_price": 170999,
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -4650,7 +5103,24 @@
       "grantor": "STRAMA, DALE J.",
       "grantee": "TITERA, GABRIEL L.",
       "sale_price": 200000,
-      "acres": 5.0
+      "acres": 5.0,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Taylor",
+      "document_number": "400578",
+      "recorded_date": "2026-12-07",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Rib Lake, Village of",
+      "property_type": "Land only",
+      "property_use": "Single family",
+      "address": "Vacant Land On State Highway 102",
+      "grantor": "COOK, JAMES E.",
+      "grantee": "VILLAGE OF RIB LAKE",
+      "sale_price": 18500,
+      "acres": 7.23,
+      "buyer_type": "Government"
     },
     {
       "county": "Taylor",
@@ -4665,7 +5135,8 @@
       "grantor": "ROBBINS, DANIEL A.",
       "grantee": "FRANKEWICZ, JOEL",
       "sale_price": 238000,
-      "acres": 24.12
+      "acres": 24.12,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -4680,7 +5151,8 @@
       "grantor": "KENYON-KRUEGER, MARY",
       "grantee": "MILLER, ANDY E.",
       "sale_price": 35000,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -4695,7 +5167,8 @@
       "grantor": "TABER, TREVOR ALLEN",
       "grantee": "WEBSTER, CHAD",
       "sale_price": 96000,
-      "acres": 13.18
+      "acres": 13.18,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -4710,7 +5183,8 @@
       "grantor": "HANKE, KEITH A.",
       "grantee": "STEEN, JENNA",
       "sale_price": 135000,
-      "acres": 0.17
+      "acres": 0.17,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -4725,7 +5199,24 @@
       "grantor": "BERGLUND F/K/A WENDY M. BALL, WENDY M.",
       "grantee": "MEYER, JENNIFER J.",
       "sale_price": 241000,
-      "acres": 0.28
+      "acres": 0.28,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Taylor",
+      "document_number": "400579",
+      "recorded_date": "2026-12-07",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Medford, City of",
+      "property_type": "Condominium",
+      "property_use": "Commercial",
+      "address": "190 Medford Plz",
+      "grantor": "LION MEDFORD, LLC",
+      "grantee": "FDIC 207 LLC",
+      "sale_price": 3000000,
+      "acres": 0.0,
+      "buyer_type": "Company"
     },
     {
       "county": "Taylor",
@@ -4740,7 +5231,8 @@
       "grantor": "DOHM, EDWARD A.",
       "grantee": "HARTL, CASEY M.",
       "sale_price": 354000,
-      "acres": 2.58
+      "acres": 2.58,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -4755,7 +5247,24 @@
       "grantor": "JEREMY T PRESTON ESTATE",
       "grantee": "ROMANOWSKI, CRYSTAL L.",
       "sale_price": 218585,
-      "acres": 40.0
+      "acres": 40.0,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Taylor",
+      "document_number": "400571",
+      "recorded_date": "2026-12-07",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Mckinley, Town of",
+      "property_type": "Land only",
+      "property_use": "Productive forest land",
+      "address": "Xx Souders Rd",
+      "grantor": "REISNER, JULE",
+      "grantee": "PETSKA, JR., WILFRED",
+      "sale_price": 100000,
+      "acres": 37.3,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -4770,7 +5279,24 @@
       "grantor": "HARTL, CASEY M.",
       "grantee": "JENSEN, ERIC R.",
       "sale_price": 580000,
-      "acres": 0.55
+      "acres": 0.55,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Taylor",
+      "document_number": "400600",
+      "recorded_date": "2026-12-09",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Medford, Town of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "W6074 Mulberry Lane",
+      "grantor": "SMITH, MARK CHARLES",
+      "grantee": "CANTU, ANITA C.",
+      "sale_price": 424900,
+      "acres": 2.57,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -4785,7 +5311,8 @@
       "grantor": "TABER, RORY, JR.",
       "grantee": "TABER, RORY, JR",
       "sale_price": 18087,
-      "acres": 12.44
+      "acres": 12.44,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -4800,7 +5327,8 @@
       "grantor": "TABER, RORY, JR.",
       "grantee": "TABER, RORY, JR.",
       "sale_price": 18087,
-      "acres": 40.43
+      "acres": 40.43,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -4815,7 +5343,8 @@
       "grantor": "TABER, TREVOR",
       "grantee": "TABER, RUSTY",
       "sale_price": 18087,
-      "acres": 31.97
+      "acres": 31.97,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -4830,7 +5359,8 @@
       "grantor": "DARNELL, NANCY E.",
       "grantee": "GINGERICH, FELTY",
       "sale_price": 265000,
-      "acres": 8.77
+      "acres": 8.77,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -4845,7 +5375,8 @@
       "grantor": "LARSEN, MELVIN M.",
       "grantee": "ENGEN, LON C.",
       "sale_price": 144900,
-      "acres": 39.84
+      "acres": 39.84,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -4860,22 +5391,8 @@
       "grantor": "SLATER JR., ARTHUR",
       "grantee": "BARNA, CHERYL",
       "sale_price": 560000,
-      "acres": 0.0
-    },
-    {
-      "county": "Taylor",
-      "document_number": "400167",
-      "recorded_date": "2026-11-06",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Medford, Town of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Single family",
-      "address": "W5866 Jolly Ave",
-      "grantor": "WIERONSKI, KAREN J.",
-      "grantee": "HEMMER, ADAM",
-      "sale_price": 285000,
-      "acres": 5.0
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -4890,7 +5407,8 @@
       "grantor": "HARBOR STATION, LLC",
       "grantee": "UNITED STATES POSTAL SERVICE",
       "sale_price": 408800,
-      "acres": 0.81
+      "acres": 0.81,
+      "buyer_type": "Government"
     },
     {
       "county": "Taylor",
@@ -4905,22 +5423,8 @@
       "grantor": "PONCEK, BONNIE M.",
       "grantee": "EASY CASH BUYER LLC",
       "sale_price": 72600,
-      "acres": 0.17
-    },
-    {
-      "county": "Taylor",
-      "document_number": "400177",
-      "recorded_date": "2026-11-06",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Hammel, Town of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Single family",
-      "address": "N4165 County Road E",
-      "grantor": "FROSCH, KAREN K.",
-      "grantee": "KALMON, BROCK A.",
-      "sale_price": 400000,
-      "acres": 40.0
+      "acres": 0.17,
+      "buyer_type": "Company"
     },
     {
       "county": "Taylor",
@@ -4935,7 +5439,8 @@
       "grantor": "CLOUGH, CALLENDER H.",
       "grantee": "GAUNT, LESTER J.",
       "sale_price": 199900,
-      "acres": 13.76
+      "acres": 13.76,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -4950,7 +5455,8 @@
       "grantor": "HARTZELL, SHANE",
       "grantee": "HARTWIG, JAMES A.",
       "sale_price": 350000,
-      "acres": 23.0
+      "acres": 23.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -4965,7 +5471,8 @@
       "grantor": "SCHROCK, CALVIN",
       "grantee": "WILLIAMS, HEATHER L.",
       "sale_price": 100000,
-      "acres": 39.22
+      "acres": 39.22,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -4980,7 +5487,8 @@
       "grantor": "TABER, RORY, JR.",
       "grantee": "LANDGRAF, RENEE",
       "sale_price": 18087,
-      "acres": 40.58
+      "acres": 40.58,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -4995,7 +5503,8 @@
       "grantor": "DEAN L. LANGE ESTATE",
       "grantee": "CLEMENT, CHANCE",
       "sale_price": 113000,
-      "acres": 0.18
+      "acres": 0.18,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -5010,7 +5519,40 @@
       "grantor": "LITTLE SISTER, LLC",
       "grantee": "VELMER, CONNER",
       "sale_price": 54393,
-      "acres": 0.11
+      "acres": 0.11,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Taylor",
+      "document_number": "400602",
+      "recorded_date": "2026-12-09",
+      "document_type": "Quit claim deed",
+      "conveyance_type": "Sale",
+      "municipality": "Lublin, Village of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Other",
+      "address": "N1194 Railroad St",
+      "grantor": "TAYLOR COUNTY",
+      "grantee": "JTM RENTAL PROPERTIES LLC",
+      "sale_price": 12000,
+      "acres": 0.34,
+      "buyer_type": "Company"
+    },
+    {
+      "county": "Taylor",
+      "document_number": "400575",
+      "recorded_date": "2026-12-07",
+      "document_type": "Land contract",
+      "conveyance_type": "Sale",
+      "municipality": "Mckinley, Town of",
+      "property_type": "Land only",
+      "property_use": "Undeveloped land",
+      "address": "Vacant Land Taber Dr",
+      "grantor": "TABER, RUSTY",
+      "grantee": "ACKERMAN, FAWN",
+      "sale_price": 61000,
+      "acres": 31.97,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -5025,7 +5567,8 @@
       "grantor": "TRIPPLER, TODD",
       "grantee": "BERGO, LUCAS",
       "sale_price": 180000,
-      "acres": 38.26
+      "acres": 38.26,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -5040,7 +5583,8 @@
       "grantor": "BUTERA, ANTHONY J.",
       "grantee": "THE LAKE FARM TRUST DATED APRIL 9, 2026",
       "sale_price": 165000,
-      "acres": 0.19
+      "acres": 0.19,
+      "buyer_type": "Trust"
     },
     {
       "county": "Taylor",
@@ -5055,7 +5599,8 @@
       "grantor": "MAHNER, NICODEMUS M.",
       "grantee": "HINKER, JONATHAN",
       "sale_price": 260000,
-      "acres": 4.1
+      "acres": 4.1,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -5070,7 +5615,8 @@
       "grantor": "TABER, TREVOR",
       "grantee": "ACKERMAN, FAWN",
       "sale_price": 18087,
-      "acres": 42.17
+      "acres": 42.17,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -5085,7 +5631,8 @@
       "grantor": "TRIPPLER, LEE T.",
       "grantee": "BERGO, LUCAS",
       "sale_price": 270000,
-      "acres": 40.69
+      "acres": 40.69,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -5100,7 +5647,8 @@
       "grantor": "DEMUTH, ALICE",
       "grantee": "CARLSON, JAMES J.",
       "sale_price": 57000,
-      "acres": 0.3
+      "acres": 0.3,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -5115,7 +5663,8 @@
       "grantor": "KEEFER, DARLA K. A/K/A DARLA K. KEFFER",
       "grantee": "HAACKENSON, AUDREE R.",
       "sale_price": 169900,
-      "acres": 0.33
+      "acres": 0.33,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -5130,7 +5679,40 @@
       "grantor": "RAU, BRADLEY J.",
       "grantee": "DUESING, KORYN",
       "sale_price": 232700,
-      "acres": 0.17
+      "acres": 0.17,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Taylor",
+      "document_number": "400573",
+      "recorded_date": "2026-12-07",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Mckinley, Town of",
+      "property_type": "Land only",
+      "property_use": "Productive forest land",
+      "address": "Xx Souders Rd",
+      "grantor": "REISNER, JULE",
+      "grantee": "SCHAFER, KODY",
+      "sale_price": 100000,
+      "acres": 37.01,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Taylor",
+      "document_number": "400599",
+      "recorded_date": "2026-12-09",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Hammel, Town of",
+      "property_type": "Land only",
+      "property_use": "Single family",
+      "address": "Vacant Land Near County Highway E",
+      "grantor": "PCM INCOME TRUST DATED MAY 14, 2015",
+      "grantee": "KALMON, RITA M.",
+      "sale_price": 10000,
+      "acres": 40.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -5145,7 +5727,8 @@
       "grantor": "WISCONSIN DEPARTMENT OF TRANSPORTATION",
       "grantee": "WHEELER & WHEELER, LLC",
       "sale_price": 11375,
-      "acres": 0.23
+      "acres": 0.23,
+      "buyer_type": "Company"
     },
     {
       "county": "Taylor",
@@ -5160,7 +5743,24 @@
       "grantor": "EPPERLY, SCOTT N.",
       "grantee": "DASSOW, WADE L.",
       "sale_price": 205000,
-      "acres": 0.96
+      "acres": 0.96,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Taylor",
+      "document_number": "400605",
+      "recorded_date": "2026-12-10",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Hammel, Town of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "W8680 Perkinstown Avenue",
+      "grantor": "MANN, WAYNE",
+      "grantee": "GEELEN, JEREMY",
+      "sale_price": 368000,
+      "acres": 6.03,
+      "buyer_type": "Individual"
     },
     {
       "county": "Taylor",
@@ -5175,7 +5775,24 @@
       "grantor": "SCHAEFER, JOHN",
       "grantee": "ZIPPRICH, DAVE",
       "sale_price": 144000,
-      "acres": 0.17
+      "acres": 0.17,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Shawano",
+      "document_number": "801937",
+      "recorded_date": "2026-12-07",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Mattoon, Village of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "127 4th St",
+      "grantor": "WELCH, ANDREW F",
+      "grantee": "LIS, SCOTT S",
+      "sale_price": 37500,
+      "acres": 0.5,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5190,7 +5807,8 @@
       "grantor": "BRODHAGEN, ROY A.",
       "grantee": "BRODHAGEN, PATRICK A.",
       "sale_price": 225000,
-      "acres": 11.8
+      "acres": 11.8,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5205,7 +5823,8 @@
       "grantor": "GUETHS, WARREN",
       "grantee": "GUETHS, VIRGIL",
       "sale_price": 180000,
-      "acres": 20.0
+      "acres": 20.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5220,22 +5839,24 @@
       "grantor": "JASON'S RIDGE LLC",
       "grantee": "PENSAUKEE LLC",
       "sale_price": 1050000,
-      "acres": 40.0
+      "acres": 40.0,
+      "buyer_type": "Company"
     },
     {
       "county": "Shawano",
-      "document_number": "801366",
-      "recorded_date": "2026-11-09",
-      "document_type": "Warranty deed",
+      "document_number": "802028",
+      "recorded_date": "2026-12-10",
+      "document_type": "Personal representative's deed",
       "conveyance_type": "Sale",
-      "municipality": "Washington, Town of",
+      "municipality": "Wescott, Town of",
       "property_type": "Land and buildings/improvements",
       "property_use": "Single family",
-      "address": "W4830 Hidden Pines Ln",
-      "grantor": "JJLZ INVESTMENTS LLC",
-      "grantee": "JENKINS, GLENN",
-      "sale_price": 250000,
-      "acres": 1.51
+      "address": "W6719 Curt Black Rd",
+      "grantor": "DONALD S. PAISER",
+      "grantee": "STEINBACH, JEFFREY",
+      "sale_price": 215000,
+      "acres": 3.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5250,7 +5871,8 @@
       "grantor": "PATRICIA M. ASCHENBRENER REVOCABLE TRUST",
       "grantee": "BAUMGARTNER, ROBERT",
       "sale_price": 347500,
-      "acres": 0.46
+      "acres": 0.46,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5265,7 +5887,8 @@
       "grantor": "LABREE, NATHAN",
       "grantee": "DETERT, BRADY L.",
       "sale_price": 350000,
-      "acres": 16.28
+      "acres": 16.28,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5280,7 +5903,8 @@
       "grantor": "STOCKBRIDGE-MUNSEE COMMUNITY",
       "grantee": "BESCH, ROBERT",
       "sale_price": 70310,
-      "acres": 2.27
+      "acres": 2.27,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5295,7 +5919,8 @@
       "grantor": "JOHNSON, ALLEN",
       "grantee": "KALLIES, NICOLE",
       "sale_price": 42300,
-      "acres": 1.09
+      "acres": 1.09,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5310,7 +5935,40 @@
       "grantor": "ARENZ, ALAN C",
       "grantee": "CURRAN, DOUGLAS J JR",
       "sale_price": 285000,
-      "acres": 1.44
+      "acres": 1.44,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Shawano",
+      "document_number": "802015",
+      "recorded_date": "2026-12-10",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Shawano, City of",
+      "property_type": "Buildings/improvements only",
+      "property_use": "Multi-family",
+      "address": "311 W. Division Street",
+      "grantor": "NIKOLAY PROPERTIES-DIVISION STREET LLC A/K/A NIKOLAY PROPERTIES-DIVISION ST LLC, A WISCONSIN LIMITED LIABILITY COMPANY",
+      "grantee": "REY REY PROPERTIES LLC, A WISCONSIN LIMITED LIABILITY COMPANY",
+      "sale_price": 90000,
+      "acres": 0.0,
+      "buyer_type": "Company"
+    },
+    {
+      "county": "Shawano",
+      "document_number": "801979",
+      "recorded_date": "2026-12-08",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Shawano, City of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "835 S Prospect St",
+      "grantor": "ANDERSON, BENJAMIN A.",
+      "grantee": "MULLINS, HAILEY",
+      "sale_price": 220000,
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5325,7 +5983,8 @@
       "grantor": "SORENSON, LORI A.",
       "grantee": "WESTPHAL, LUKE D.",
       "sale_price": 325000,
-      "acres": 0.27
+      "acres": 0.27,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5340,7 +5999,8 @@
       "grantor": "CROWE, CARINA A/K/A CARINA K. CROWE",
       "grantee": "KOELBL, JORYN J.",
       "sale_price": 192000,
-      "acres": 0.17
+      "acres": 0.17,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5355,22 +6015,24 @@
       "grantor": "RINDT, JODIE F.",
       "grantee": "GRUNEWALD, DUWAYNE & TAMMY",
       "sale_price": 115000,
-      "acres": 1.07
+      "acres": 1.07,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
-      "document_number": "801329",
-      "recorded_date": "2026-11-09",
+      "document_number": "801944",
+      "recorded_date": "2026-12-07",
       "document_type": "Warranty deed",
       "conveyance_type": "Sale",
-      "municipality": "Wescott, Town of",
-      "property_type": "Land and buildings/improvements",
+      "municipality": "Pella, Town of",
+      "property_type": "Land only",
       "property_use": "Single family",
-      "address": "N6450 Fox Ln",
-      "grantor": "DOBRATZ, TYLER M.",
-      "grantee": "DSAG WORLDWIDE LLC",
-      "sale_price": 935000,
-      "acres": 16.13
+      "address": "N4878 Hilgenberg Ct",
+      "grantor": "TORBECK, TIMOTHY",
+      "grantee": "LAUDE, JONATHAN A.",
+      "sale_price": 60000,
+      "acres": 5.4,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5385,7 +6047,8 @@
       "grantor": "ROLLING STONE ACRES LLC",
       "grantee": "PENSAUKEE LLC",
       "sale_price": 200000,
-      "acres": 40.0
+      "acres": 40.0,
+      "buyer_type": "Company"
     },
     {
       "county": "Shawano",
@@ -5400,7 +6063,8 @@
       "grantor": "DAVID AND KIMBERLY TIMM REVOCABLE TRUST DATED MARCH 28, 2024",
       "grantee": "TIMM, SARAH",
       "sale_price": 60000,
-      "acres": 1.35
+      "acres": 1.35,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5415,7 +6079,8 @@
       "grantor": "HOFFMAN, CRAIG",
       "grantee": "PAASCH, PATRICK K.",
       "sale_price": 215100,
-      "acres": 0.1
+      "acres": 0.1,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5430,7 +6095,24 @@
       "grantor": "TEMPLE, BRET R.",
       "grantee": "HOME CLOSING PROS LLC",
       "sale_price": 95000,
-      "acres": 0.5
+      "acres": 0.5,
+      "buyer_type": "Company"
+    },
+    {
+      "county": "Shawano",
+      "document_number": "801947",
+      "recorded_date": "2026-12-07",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Almon, Town of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "N8995 County Road D",
+      "grantor": "REXFORD, AARON",
+      "grantee": "RICKERT, NATALIE K.",
+      "sale_price": 50000,
+      "acres": 0.7,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5445,7 +6127,8 @@
       "grantor": "MILLER, JEREMY RYAN",
       "grantee": "WOMBLE, TANNER SCOTT",
       "sale_price": 324900,
-      "acres": 2.5
+      "acres": 2.5,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5460,7 +6143,40 @@
       "grantor": "JOHNSON, KAREN L.",
       "grantee": "DAVIS, ROBERT E.",
       "sale_price": 215000,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Shawano",
+      "document_number": "802008",
+      "recorded_date": "2026-12-09",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Gresham, Village of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "1246 Bartelt St",
+      "grantor": "KALLIN, MARY F/K/A MARY KUPSKY",
+      "grantee": "VANDEN ELZEN, PETER",
+      "sale_price": 100000,
+      "acres": 0.1,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Shawano",
+      "document_number": "802020",
+      "recorded_date": "2026-12-10",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Shawano, City of",
+      "property_type": "Buildings/improvements only",
+      "property_use": "Multi-family",
+      "address": "228 S. Washington Street",
+      "grantor": "NIKOLAY PROPERTIES - PARKVIEW LLC, A WISCONSIN LIMITED LIABILITY COMPANY",
+      "grantee": "REY REY PROPERTIES LLC, A WISCONSIN LIMITED LIABILITY COMPANY",
+      "sale_price": 135000,
+      "acres": 0.0,
+      "buyer_type": "Company"
     },
     {
       "county": "Shawano",
@@ -5475,7 +6191,8 @@
       "grantor": "HUNTINGTON PROPERTIES LLC",
       "grantee": "FRANK, JESSE AND ELIZABETH",
       "sale_price": 54000,
-      "acres": 2.49
+      "acres": 2.49,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5490,22 +6207,8 @@
       "grantor": "FELLOWSHIP CHURCH OF SHAWANO, INCORPORATED",
       "grantee": "WHITE PINES LODGE, LLC",
       "sale_price": 410000,
-      "acres": 1.37
-    },
-    {
-      "county": "Shawano",
-      "document_number": "801361",
-      "recorded_date": "2026-11-09",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Shawano, City of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Commercial",
-      "address": "117 E Green Bay St",
-      "grantor": "GENEX COOPERATIVE, INC.",
-      "grantee": "THE PINE COLLECTIVE II LLC",
-      "sale_price": 1400000,
-      "acres": 1.9
+      "acres": 1.37,
+      "buyer_type": "Company"
     },
     {
       "county": "Shawano",
@@ -5520,7 +6223,24 @@
       "grantor": "SCHNEIDER, JOHN G.",
       "grantee": "HIGHLINE, KIMBERLY A.",
       "sale_price": 179900,
-      "acres": 0.1
+      "acres": 0.1,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Shawano",
+      "document_number": "801971",
+      "recorded_date": "2026-12-08",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Pella, Town of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "N3898 County Road D",
+      "grantor": "SCHWENKE, DENNIS",
+      "grantee": "NOLAN, ALEXANDRA",
+      "sale_price": 186500,
+      "acres": 15.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5535,22 +6255,8 @@
       "grantor": "SKOG ON LONG LAKE LLC, A WISCONSIN LIMITED LIABLITY COMPANY F/K/A SKOG 8040 CL LLC, A WISCONSIN LIMITED LIABILITY COMPANY",
       "grantee": "D'AMICO, BRANDON MICHAEL",
       "sale_price": 510000,
-      "acres": 0.52
-    },
-    {
-      "county": "Shawano",
-      "document_number": "801353",
-      "recorded_date": "2026-11-09",
-      "document_type": "Trustee's deed",
-      "conveyance_type": "Sale",
-      "municipality": "Bartelme, Town of",
-      "property_type": "Land only",
-      "property_use": "Agricultural forest",
-      "address": "Vacant Land",
-      "grantor": "BONNIE R. SCHMIDT IRREVOCABLE SUB-TRUST DATED APRIL 27, 2026",
-      "grantee": "ROBERT J. BEYER AND GLORIA J. BEYER REVOCABLE SUB-TRUST U/A/D APRIL 13, 2009",
-      "sale_price": 875000,
-      "acres": 40.0
+      "acres": 0.52,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5565,22 +6271,8 @@
       "grantor": "NJU HOLDINGS USPS LLC",
       "grantee": "APIF - WISCONSIN, LLC",
       "sale_price": 175400,
-      "acres": 0.0
-    },
-    {
-      "county": "Shawano",
-      "document_number": "801294",
-      "recorded_date": "2026-11-06",
-      "document_type": "Personal representative's deed",
-      "conveyance_type": "Sale",
-      "municipality": "Birnamwood, Village of",
-      "property_type": "Buildings/improvements only",
-      "property_use": "Single family",
-      "address": "403 Forest Street",
-      "grantor": "DARLENE R. SLAGLE ESTATE",
-      "grantee": "BALL, MARCUS JOHN",
-      "sale_price": 196000,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Company"
     },
     {
       "county": "Shawano",
@@ -5595,22 +6287,8 @@
       "grantor": "HOFFMAN, TERRENCE L. A/K/A TERRENCE HOFFMAN",
       "grantee": "SELL, CHRISTINE",
       "sale_price": 330000,
-      "acres": 6.0
-    },
-    {
-      "county": "Shawano",
-      "document_number": "801311",
-      "recorded_date": "2026-11-09",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Fairbanks, Town of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Single family",
-      "address": "N4729 Highway 45",
-      "grantor": "ARNDT, WAYNE",
-      "grantee": "SIVERTSON, JAYDEN",
-      "sale_price": 177700,
-      "acres": 0.9
+      "acres": 6.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5625,22 +6303,8 @@
       "grantor": "BORNTREGER, ANNA",
       "grantee": "SCHROCK, LEROY",
       "sale_price": 60000,
-      "acres": 30.0
-    },
-    {
-      "county": "Shawano",
-      "document_number": "801359",
-      "recorded_date": "2026-11-09",
-      "document_type": "Trustee's deed",
-      "conveyance_type": "Sale",
-      "municipality": "Belle Plaine, Town of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Single family",
-      "address": "W8314 Rustic Drive",
-      "grantor": "DOUBLE D KRISTMAS PARADISE TRUST DATED NOVEMBER 21, 2019",
-      "grantee": "SAWALL, STEVEN ALLEN",
-      "sale_price": 485000,
-      "acres": 0.86
+      "acres": 30.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5655,7 +6319,8 @@
       "grantor": "YONKER, TAYLOR",
       "grantee": "CHOICE HOLDINGS LLC",
       "sale_price": 25000,
-      "acres": 0.3
+      "acres": 0.3,
+      "buyer_type": "Company"
     },
     {
       "county": "Shawano",
@@ -5670,7 +6335,8 @@
       "grantor": "FULLER HOMES LLC, A WISCONSIN LIMITED LIABILITY COMPANY",
       "grantee": "JOHNSON, CRUZ",
       "sale_price": 160000,
-      "acres": 0.4
+      "acres": 0.4,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5685,7 +6351,24 @@
       "grantor": "COYNE, GARY",
       "grantee": "VAN HANDEL, JEREMY",
       "sale_price": 327500,
-      "acres": 0.5
+      "acres": 0.5,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Shawano",
+      "document_number": "802037",
+      "recorded_date": "2026-12-10",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Bonduel, Village of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "204 E Legion St",
+      "grantor": "KENNEY, WILLIAM B.",
+      "grantee": "BOERST, AARON B.",
+      "sale_price": 235000,
+      "acres": 0.1,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5700,7 +6383,8 @@
       "grantor": "BOWERS, BRADLEY W.",
       "grantee": "MIELKE, MATTHEW J.",
       "sale_price": 17000,
-      "acres": 39.17
+      "acres": 39.17,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5715,7 +6399,8 @@
       "grantor": "KNITTER, RONALD",
       "grantee": "WOLFF, MICHAEL J.",
       "sale_price": 40000,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5730,7 +6415,8 @@
       "grantor": "HERSHBERGER, MARVIN",
       "grantee": "SCHNEIDER, DANIEL M",
       "sale_price": 571000,
-      "acres": 20.0
+      "acres": 20.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5745,7 +6431,8 @@
       "grantor": "STAEVEN, BRETT",
       "grantee": "BRAASCH, TYLER",
       "sale_price": 175800,
-      "acres": 0.1
+      "acres": 0.1,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5760,7 +6447,8 @@
       "grantor": "ABA STORAGE UNITS LLC",
       "grantee": "SWK PROPERTIES LLC",
       "sale_price": 995000,
-      "acres": 2.2
+      "acres": 2.2,
+      "buyer_type": "Company"
     },
     {
       "county": "Shawano",
@@ -5775,7 +6463,8 @@
       "grantor": "SCHMIDT, JAMIE",
       "grantee": "STOFFEL, NATHAN",
       "sale_price": 114000,
-      "acres": 34.9
+      "acres": 34.9,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5790,7 +6479,8 @@
       "grantor": "READY, ERIC W. & TINA M.",
       "grantee": "VERZOG, LLC",
       "sale_price": 58000,
-      "acres": 0.8
+      "acres": 0.8,
+      "buyer_type": "Company"
     },
     {
       "county": "Shawano",
@@ -5805,7 +6495,8 @@
       "grantor": "A&E RENTALS LLC, A WISCONSIN LIMITED LIABILITY COMPANY",
       "grantee": "WIEBE, ANDREW",
       "sale_price": 230000,
-      "acres": 0.1
+      "acres": 0.1,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5820,7 +6511,8 @@
       "grantor": "ROBERT H. AND CAROLE L. KURKIEWICZ LIVING TRUST DATED DECEMBER 16, 2020",
       "grantee": "POPP, CHRISTOPHER D.",
       "sale_price": 20000,
-      "acres": 0.1
+      "acres": 0.1,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5835,52 +6527,24 @@
       "grantor": "FRISCH, TAMMY J",
       "grantee": "MCDONALD, ALEX PATRICK",
       "sale_price": 200000,
-      "acres": 2.01
+      "acres": 2.01,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
-      "document_number": "801354",
-      "recorded_date": "2026-11-09",
+      "document_number": "801942",
+      "recorded_date": "2026-12-07",
       "document_type": "Warranty deed",
       "conveyance_type": "Sale",
-      "municipality": "Richmond, Town of",
-      "property_type": "Land only",
-      "property_use": "Undeveloped land",
-      "address": "W7803 Sycamore Rd",
-      "grantor": "WOHLER, RICHARD R.",
-      "grantee": "KEUSCHEL, RONALD L.",
-      "sale_price": 28500,
-      "acres": 0.5
-    },
-    {
-      "county": "Shawano",
-      "document_number": "801325",
-      "recorded_date": "2026-11-09",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Wescott, Town of",
+      "municipality": "Shawano, City of",
       "property_type": "Land only",
       "property_use": "Single family",
-      "address": "N6919 County Hh Rd",
-      "grantor": "KNUEPPEL, DAKOTA KNIGHT",
-      "grantee": "BEAMAN, CHARLES F.",
-      "sale_price": 97900,
-      "acres": 0.1
-    },
-    {
-      "county": "Shawano",
-      "document_number": "801313",
-      "recorded_date": "2026-11-09",
-      "document_type": "Trustee's deed",
-      "conveyance_type": "Sale",
-      "municipality": "Richmond, Town of",
-      "property_type": "Land only",
-      "property_use": "Agricultural",
-      "address": "Vacant Land",
-      "grantor": "ROBERT J. BEYER AND GLORIA J. BEYER REVOCABLE TRUST DATED APRIL 13, 2009",
-      "grantee": "KRUEGER, BRADLEY",
-      "sale_price": 700000,
-      "acres": 36.2
+      "address": "1506 E Lieg Ave",
+      "grantor": "CONRADT N/K/A VICTORIA E WEAVER, VICTORIA E.",
+      "grantee": "WALKER, GABRIELA",
+      "sale_price": 14000,
+      "acres": 0.1,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5895,7 +6559,8 @@
       "grantor": "MOELLER, KEN",
       "grantee": "TARLTON, KAYLA",
       "sale_price": 20000,
-      "acres": 5.56
+      "acres": 5.56,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5910,7 +6575,8 @@
       "grantor": "KIELMAN, LOIS",
       "grantee": "KNOWLES, EMILY",
       "sale_price": 76000,
-      "acres": 0.24
+      "acres": 0.24,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5925,7 +6591,8 @@
       "grantor": "JJFH PROPERTIES, LLC",
       "grantee": "PIRIE, CHRISTIAN A.",
       "sale_price": 145000,
-      "acres": 0.1
+      "acres": 0.1,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5940,7 +6607,8 @@
       "grantor": "JJLZ INVESTMENTS LLC",
       "grantee": "MALLIET, JAY",
       "sale_price": 270000,
-      "acres": 0.17
+      "acres": 0.17,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5955,7 +6623,8 @@
       "grantor": "WERNER, STEPHANIE L.",
       "grantee": "WILLNER, ALEX",
       "sale_price": 178000,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5970,7 +6639,8 @@
       "grantor": "MARQUARDT, GAIL",
       "grantee": "OLIVE, JARED T.",
       "sale_price": 225000,
-      "acres": 0.23
+      "acres": 0.23,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -5985,7 +6655,8 @@
       "grantor": "SPORISKY, LANA M.",
       "grantee": "SPORISKY, JAY A.",
       "sale_price": 200000,
-      "acres": 0.1
+      "acres": 0.1,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -6000,7 +6671,8 @@
       "grantor": "BEIMBORN, JONATHAN E",
       "grantee": "WILLIAM A. TATE AND LINDSAY K. TATE REVOCABLE TRUST DATED JUNE 7, 2024",
       "sale_price": 9000,
-      "acres": 0.53
+      "acres": 0.53,
+      "buyer_type": "Trust"
     },
     {
       "county": "Shawano",
@@ -6015,7 +6687,24 @@
       "grantor": "BONTRAGER, MARY K",
       "grantee": "BONTRAGER, JAMES A",
       "sale_price": 255000,
-      "acres": 0.6
+      "acres": 0.6,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Shawano",
+      "document_number": "801941",
+      "recorded_date": "2026-12-07",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Shawano, City of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "1506 E Lieg Ave",
+      "grantor": "CONRADT N/K/A VICTORIA E WEAVER, VICTORIA E.",
+      "grantee": "WALKER, GABRIELA",
+      "sale_price": 200900,
+      "acres": 0.5,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -6030,22 +6719,56 @@
       "grantor": "WITTLIEFF, DEBBIE L.",
       "grantee": "SCHMIDT, EBEN",
       "sale_price": 21000,
-      "acres": 2.0
+      "acres": 2.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
-      "document_number": "801357",
-      "recorded_date": "2026-11-09",
+      "document_number": "801922",
+      "recorded_date": "2026-12-07",
       "document_type": "Warranty deed",
       "conveyance_type": "Sale",
-      "municipality": "Bonduel, Village of",
+      "municipality": "Green Valley, Town of",
+      "property_type": "Land only",
+      "property_use": "Agricultural",
+      "address": "0 River Bend Lane",
+      "grantor": "SOPER, RICKY T.",
+      "grantee": "LANCE, BRIAN K.",
+      "sale_price": 16700,
+      "acres": 1.0,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Shawano",
+      "document_number": "801954",
+      "recorded_date": "2026-12-07",
+      "document_type": "WDOT - Award of damages by state of Wisconsin",
+      "conveyance_type": "Sale",
+      "municipality": "Shawano, City of",
+      "property_type": "Land only",
+      "property_use": "Single family",
+      "address": "225 W Green Bay Street",
+      "grantor": "WELCH, EVAN",
+      "grantee": "CITY OF SHAWANO",
+      "sale_price": 1900,
+      "acres": 0.2,
+      "buyer_type": "Government"
+    },
+    {
+      "county": "Shawano",
+      "document_number": "802006",
+      "recorded_date": "2026-12-09",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Shawano, City of",
       "property_type": "Land and buildings/improvements",
       "property_use": "Single family",
-      "address": "220 W Green Bay St",
-      "grantor": "LEWIS, RODNEY S.",
-      "grantee": "SEARS, SANDRA",
-      "sale_price": 160000,
-      "acres": 0.0
+      "address": "705 E Lieg Avenue",
+      "grantor": "WACHTEL, TERESA",
+      "grantee": "KETCHUM, BRANDON",
+      "sale_price": 179900,
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -6060,7 +6783,8 @@
       "grantor": "RIEMER, GREGORY D.",
       "grantee": "HOEFT, DAN",
       "sale_price": 330000,
-      "acres": 0.6
+      "acres": 0.6,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -6075,7 +6799,24 @@
       "grantor": "BRENDA L. KORAL LIVING TRUST DATED SEPTEMBER 3, 2026",
       "grantee": "PRINCE, TREVOR",
       "sale_price": 214000,
-      "acres": 2.0
+      "acres": 2.0,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Shawano",
+      "document_number": "801970",
+      "recorded_date": "2026-12-08",
+      "document_type": "Personal representative's deed",
+      "conveyance_type": "Sale",
+      "municipality": "Pella, Town of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "N3898 County Road D",
+      "grantor": "ELVERNA SCHWENKE ESTATE",
+      "grantee": "NOLAN, ALEXANDRA",
+      "sale_price": 186500,
+      "acres": 15.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -6090,7 +6831,8 @@
       "grantor": "BESSETTE, CARL",
       "grantee": "BESSETTE, APRYL",
       "sale_price": 20000,
-      "acres": 1.66
+      "acres": 1.66,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -6105,7 +6847,8 @@
       "grantor": "SEIDELER, RONALD",
       "grantee": "TOWN OF WASHINGTON",
       "sale_price": 6800,
-      "acres": 0.98
+      "acres": 0.98,
+      "buyer_type": "Government"
     },
     {
       "county": "Shawano",
@@ -6120,7 +6863,24 @@
       "grantor": "MUD LAKE OUTDOORS, LLC",
       "grantee": "LOWNEY, JOSEPH",
       "sale_price": 625000,
-      "acres": 1.4
+      "acres": 1.4,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Shawano",
+      "document_number": "802034",
+      "recorded_date": "2026-12-10",
+      "document_type": "Trustee's deed",
+      "conveyance_type": "Sale",
+      "municipality": "Wescott, Town of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "W5360 Glenwood Ct",
+      "grantor": "THE MICHAEL W. BAHR AND LORI J. BAHR FAMILY TRUST DATED DECEMBER 8, 2017",
+      "grantee": "DROUGAS, TODD H.",
+      "sale_price": 345000,
+      "acres": 6.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -6135,7 +6895,8 @@
       "grantor": "VOSTERS, AARON",
       "grantee": "LOWNEY, JOSEPH",
       "sale_price": 150000,
-      "acres": 17.6
+      "acres": 17.6,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -6150,7 +6911,8 @@
       "grantor": "HUBLEY, FREDERIC D.",
       "grantee": "WINKLER, DONN",
       "sale_price": 240000,
-      "acres": 20.0
+      "acres": 20.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -6165,22 +6927,24 @@
       "grantor": "ESTATE OF BEVERLY BERGNER",
       "grantee": "PETERMAN, REID R.",
       "sale_price": 100000,
-      "acres": 0.1
+      "acres": 0.1,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
-      "document_number": "801339",
-      "recorded_date": "2026-11-09",
-      "document_type": "Warranty deed",
+      "document_number": "801933",
+      "recorded_date": "2026-12-07",
+      "document_type": "Land contract",
       "conveyance_type": "Sale",
-      "municipality": "Washington, Town of",
+      "municipality": "Lessor, Town of",
       "property_type": "Land and buildings/improvements",
       "property_use": "Single family",
-      "address": "N4952 County Rd F",
-      "grantor": "THOMAS AND DEBORAH WOLF REVOCABLE TRUST",
-      "grantee": "STRASSBURG, ADAM L.",
-      "sale_price": 156250,
-      "acres": 3.5
+      "address": "W4655 Conservation Lane",
+      "grantor": "GARY L. HAWS FAMILY TRUST DATED JULY 19, 2017",
+      "grantee": "FOLKMAN, DANIEL",
+      "sale_price": 450000,
+      "acres": 3.32,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -6195,7 +6959,8 @@
       "grantor": "BECKN PROPERTIES LLC",
       "grantee": "ZARAGOZA, OMAR",
       "sale_price": 68000,
-      "acres": 2.0
+      "acres": 2.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Shawano",
@@ -6210,22 +6975,8 @@
       "grantor": "CROOK FAMILY TRUST",
       "grantee": "MERESS, DAVID M",
       "sale_price": 452000,
-      "acres": 0.4
-    },
-    {
-      "county": "Portage",
-      "document_number": "927607",
-      "recorded_date": "2026-11-09",
-      "document_type": "WDOT - Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Stevens Point, City of",
-      "property_type": "Land only",
-      "property_use": "Other",
-      "address": "641 Division St",
-      "grantor": "STANLEY-KNUESE INCORPORATED",
-      "grantee": "CITY OF STEVENS POINT",
-      "sale_price": 515000,
-      "acres": 0.58
+      "acres": 0.4,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6240,7 +6991,8 @@
       "grantor": "TIMBER RIDGE BUILDERS LLC",
       "grantee": "COLLINS, STEPHEN",
       "sale_price": 489828,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6255,7 +7007,8 @@
       "grantor": "HOLLAND, DONALD H.",
       "grantee": "WHITFORD, BRODERICK J.",
       "sale_price": 58000,
-      "acres": 2.11
+      "acres": 2.11,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6270,7 +7023,8 @@
       "grantor": "PEZEWSKI, NATHAN L.",
       "grantee": "SILVA JR., JOAO CASTRO",
       "sale_price": 360000,
-      "acres": 0.26
+      "acres": 0.26,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6285,7 +7039,8 @@
       "grantor": "POOLE, GREGORY",
       "grantee": "ALIMI, DRITON",
       "sale_price": 530900,
-      "acres": 1.17
+      "acres": 1.17,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6300,7 +7055,8 @@
       "grantor": "THE ESTATE OF STUART L. GEIGER",
       "grantee": "TRYLICK, ALEXANDER",
       "sale_price": 205000,
-      "acres": 6.2
+      "acres": 6.2,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6315,7 +7071,24 @@
       "grantor": "POIRIER, DANIEL",
       "grantee": "PRINCE, DAVE",
       "sale_price": 445000,
-      "acres": 0.38
+      "acres": 0.38,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Portage",
+      "document_number": "928472",
+      "recorded_date": "2026-12-10",
+      "document_type": "Land contract",
+      "conveyance_type": "Sale",
+      "municipality": "Plover, Town of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Commercial",
+      "address": "11345/11395 Johnson Ave",
+      "grantor": "RASMUSSEN, DONALD",
+      "grantee": "PLOVER PALLET PROPERTY LLC",
+      "sale_price": 1050000,
+      "acres": 9.64,
+      "buyer_type": "Company"
     },
     {
       "county": "Portage",
@@ -6330,7 +7103,24 @@
       "grantor": "KGN 11 INC., A WISCONSIN CORPORATION",
       "grantee": "SP159 LLC, A WISCONSIN LIMITED LIABILITY COMPANY",
       "sale_price": 2500000,
-      "acres": 1.2
+      "acres": 1.2,
+      "buyer_type": "Company"
+    },
+    {
+      "county": "Portage",
+      "document_number": "928465",
+      "recorded_date": "2026-12-10",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Plover, Village of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Commercial",
+      "address": "3750 Corporate Avenue",
+      "grantor": "SIS PLOVER, LLC",
+      "grantee": "EIGHTEEN ACRES, LLC",
+      "sale_price": 500000,
+      "acres": 0.54,
+      "buyer_type": "Company"
     },
     {
       "county": "Portage",
@@ -6345,7 +7135,8 @@
       "grantor": "GREEN, GEORGE L.",
       "grantee": "GOTTSCHALK, RAYMOND",
       "sale_price": 325000,
-      "acres": 0.46
+      "acres": 0.46,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6360,7 +7151,8 @@
       "grantor": "SNIADAJEWSKI, CHRISTOPHER T.",
       "grantee": "PETERS, CASEY SCOTT",
       "sale_price": 215000,
-      "acres": 0.15
+      "acres": 0.15,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6375,7 +7167,8 @@
       "grantor": "WEST, DONALD L.",
       "grantee": "ASCHENBRENNER, TERRIE A.",
       "sale_price": 123000,
-      "acres": 0.1
+      "acres": 0.1,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6390,7 +7183,8 @@
       "grantor": "GRUNDMAN, MARK J.",
       "grantee": "NACZEK, TAMMY",
       "sale_price": 375000,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6405,7 +7199,24 @@
       "grantor": "CHARLES, GLORIA",
       "grantee": "POIRIER, DANIEL",
       "sale_price": 471000,
-      "acres": 0.62
+      "acres": 0.62,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Portage",
+      "document_number": "928394",
+      "recorded_date": "2026-12-08",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Stevens Point, City of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "472 West Wilson Ave",
+      "grantor": "WALKER, EARL W.",
+      "grantee": "SAWALL PROPERTY INVESTMENTS LLC",
+      "sale_price": 75000,
+      "acres": 0.15,
+      "buyer_type": "Company"
     },
     {
       "county": "Portage",
@@ -6420,7 +7231,8 @@
       "grantor": "GUSSEL, PATRICIA ANN A/K/A PATRICIA A.",
       "grantee": "HARPER, JEREMIAH",
       "sale_price": 325000,
-      "acres": 39.57
+      "acres": 39.57,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6435,7 +7247,8 @@
       "grantor": "MENGEL, WILLIAM R.",
       "grantee": "TIMOTHY J. HANNON AND KAREN A. HANNON JOINT REVOCABLE TRUST DATED AUGUST 25, 2004",
       "sale_price": 260000,
-      "acres": 0.22
+      "acres": 0.22,
+      "buyer_type": "Trust"
     },
     {
       "county": "Portage",
@@ -6450,7 +7263,8 @@
       "grantor": "PAULSEN, DAVID E.",
       "grantee": "MARK  A. OLSON AND MAXEEN L. OLSON FAMILY REVOCABLE TRUST DATED OCTOBER 15 2024",
       "sale_price": 130000,
-      "acres": 0.34
+      "acres": 0.34,
+      "buyer_type": "Trust"
     },
     {
       "county": "Portage",
@@ -6465,7 +7279,8 @@
       "grantor": "PEHOSKI, MICHELE L.",
       "grantee": "DORN, JASON",
       "sale_price": 15000,
-      "acres": 14.96
+      "acres": 14.96,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6480,7 +7295,24 @@
       "grantor": "ONACZYNSKI A/K/A WALDEMAR A. ONACZYNSKI, VALDEMAR ANTHONY",
       "grantee": "KARST, SHAWN",
       "sale_price": 250000,
-      "acres": 9.0
+      "acres": 9.0,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Portage",
+      "document_number": "928405",
+      "recorded_date": "2026-12-08",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Stevens Point, City of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "1509 Reserve St",
+      "grantor": "MASLOWSKI, CHERYL J.",
+      "grantee": "HERMSEN, TAYLOR",
+      "sale_price": 230000,
+      "acres": 0.09,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6495,7 +7327,8 @@
       "grantor": "ZICK, LEON",
       "grantee": "KURSZEWSKI, SUSAN",
       "sale_price": 125000,
-      "acres": 98.48
+      "acres": 98.48,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6510,7 +7343,8 @@
       "grantor": "WALLACE, KENT",
       "grantee": "STANFORD, TROY",
       "sale_price": 297500,
-      "acres": 0.6
+      "acres": 0.6,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6525,7 +7359,8 @@
       "grantor": "WALTER, KAY C.",
       "grantee": "SCHMIDT, JORDAN M.",
       "sale_price": 212000,
-      "acres": 0.1
+      "acres": 0.1,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6540,22 +7375,8 @@
       "grantor": "GIVING GRATITUDE II, LLC",
       "grantee": "STANEKZAI, MOIN KHAN",
       "sale_price": 285000,
-      "acres": 0.35
-    },
-    {
-      "county": "Portage",
-      "document_number": "927682",
-      "recorded_date": "2026-11-09",
-      "document_type": "Quit claim deed",
-      "conveyance_type": "Sale",
-      "municipality": "Lanark, Town of",
-      "property_type": "Land only",
-      "property_use": "Single family",
-      "address": "7132 Pine Tree Drive",
-      "grantor": "PORTAGE COUNTY",
-      "grantee": "GABRIEL J. AUSTIN, BENEFICIARY OF TJM INVESTMENTS LLC",
-      "sale_price": 18800,
-      "acres": 1.43
+      "acres": 0.35,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6570,7 +7391,8 @@
       "grantor": "GRIESBACH, DIXIE",
       "grantee": "CLEMENTS, KRISTINE",
       "sale_price": 100000,
-      "acres": 3.0
+      "acres": 3.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6585,7 +7407,8 @@
       "grantor": "SHENEFIELD, RYAN",
       "grantee": "DOERRLER, ERIC A.",
       "sale_price": 240000,
-      "acres": 2.0
+      "acres": 2.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6600,7 +7423,8 @@
       "grantor": "MARIT P. MARKO REVOCABLE TRUST DATED MAY 9, 2016",
       "grantee": "EMC PROPERTY MANAGEMENT, LLC",
       "sale_price": 211000,
-      "acres": 0.22
+      "acres": 0.22,
+      "buyer_type": "Company"
     },
     {
       "county": "Portage",
@@ -6615,7 +7439,8 @@
       "grantor": "O'SULLIVAN, STEFANIE",
       "grantee": "MEIGHAN, RYAN P.",
       "sale_price": 100000,
-      "acres": 5.0
+      "acres": 5.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6630,7 +7455,8 @@
       "grantor": "TIMBER RIDGE ESTATES THIRD ADDITION, LLC",
       "grantee": "ROBERT AND LINDA BENTZ REVOCABLE LIVING TRUST",
       "sale_price": 55900,
-      "acres": 2.03
+      "acres": 2.03,
+      "buyer_type": "Trust"
     },
     {
       "county": "Portage",
@@ -6645,7 +7471,8 @@
       "grantor": "HAAS, JUDAH",
       "grantee": "NAG PROPERTIES LLC",
       "sale_price": 130000,
-      "acres": 0.17
+      "acres": 0.17,
+      "buyer_type": "Company"
     },
     {
       "county": "Portage",
@@ -6660,7 +7487,8 @@
       "grantor": "VANLERBERGHE, LISA",
       "grantee": "CARTUS FINANCIAL CORPORATION",
       "sale_price": 254900,
-      "acres": 0.55
+      "acres": 0.55,
+      "buyer_type": "Company"
     },
     {
       "county": "Portage",
@@ -6675,7 +7503,8 @@
       "grantor": "MEDDAUGH, GAGE",
       "grantee": "GRANDE, ALEXANDER",
       "sale_price": 169847,
-      "acres": 0.1
+      "acres": 0.1,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6690,7 +7519,8 @@
       "grantor": "SHEARD, SARAH",
       "grantee": "LEWIS, BENJAMIN ROBERT",
       "sale_price": 342400,
-      "acres": 0.16
+      "acres": 0.16,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6705,7 +7535,24 @@
       "grantor": "CLASSIC DEVELOPMENT CORP. OF PLOVER",
       "grantee": "COOPER, TIMOTHY",
       "sale_price": 142800,
-      "acres": 0.62
+      "acres": 0.62,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Portage",
+      "document_number": "928391",
+      "recorded_date": "2026-12-07",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Stevens Point, City of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "2933 Minnesota Ave",
+      "grantor": "GRABKO, JUSTIN J",
+      "grantee": "CARR, DARIUS",
+      "sale_price": 228000,
+      "acres": 0.18,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6720,7 +7567,8 @@
       "grantor": "MANOCK, MICHAEL K.",
       "grantee": "HELMRICK, ZACHARY RAY",
       "sale_price": 299900,
-      "acres": 4.8
+      "acres": 4.8,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6735,22 +7583,8 @@
       "grantor": "KUCKSDORF, LARRY",
       "grantee": "KURSZEWSKI, NOAH L.",
       "sale_price": 259700,
-      "acres": 0.36
-    },
-    {
-      "county": "Portage",
-      "document_number": "927594",
-      "recorded_date": "2026-11-06",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Stockton, Town of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Single family",
-      "address": "1912 North Lane",
-      "grantor": "ENDURE LLC",
-      "grantee": "GLODOSKI, ANDREW",
-      "sale_price": 249900,
-      "acres": 4.99
+      "acres": 0.36,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6765,22 +7599,8 @@
       "grantor": "GOSTOMSKI, RITA",
       "grantee": "ROHLINGER, JAMES",
       "sale_price": 345000,
-      "acres": 0.1
-    },
-    {
-      "county": "Portage",
-      "document_number": "927589",
-      "recorded_date": "2026-11-06",
-      "document_type": "Trustee's deed",
-      "conveyance_type": "Sale",
-      "municipality": "Dewey, Town of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Single family",
-      "address": "927 Bay View Dr",
-      "grantor": "RANDAL R. GERM AND LAURLYNN A. GERM REVOCABLE TRUST",
-      "grantee": "SHEARD, SARAH",
-      "sale_price": 404500,
-      "acres": 0.72
+      "acres": 0.1,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6795,7 +7615,8 @@
       "grantor": "FOEMMEL, DAVID A.",
       "grantee": "ARJ POINT LLC",
       "sale_price": 257000,
-      "acres": 0.25
+      "acres": 0.25,
+      "buyer_type": "Company"
     },
     {
       "county": "Portage",
@@ -6810,7 +7631,8 @@
       "grantor": "DROSKE, JOHN P.",
       "grantee": "STEINMETZ, JON E.",
       "sale_price": 450000,
-      "acres": 0.6
+      "acres": 0.6,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6825,7 +7647,8 @@
       "grantor": "BLENKER PROPERTIES, LLC",
       "grantee": "STRIZEL, DAN",
       "sale_price": 48900,
-      "acres": 3.35
+      "acres": 3.35,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6840,7 +7663,8 @@
       "grantor": "BALTZELL, BRENDA M.",
       "grantee": "BUBLA, TIMOTHY A.",
       "sale_price": 220000,
-      "acres": 0.7
+      "acres": 0.7,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6855,7 +7679,8 @@
       "grantor": "ANDRES, AMANDA BERNICE",
       "grantee": "HOFFMAN, CHEYENNE E",
       "sale_price": 400000,
-      "acres": 0.4
+      "acres": 0.4,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6870,7 +7695,8 @@
       "grantor": "ESTATE OF RACHEL J. ROSENTHAL N/K/A RACHEL J. PHILLIP",
       "grantee": "RICHMOND, AUSTIN R.",
       "sale_price": 195000,
-      "acres": 1.34
+      "acres": 1.34,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6885,7 +7711,8 @@
       "grantor": "POESCHEL, JOSEPH G.",
       "grantee": "STAIERT, BAILEY",
       "sale_price": 235000,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6900,7 +7727,8 @@
       "grantor": "JNT INVESTMENTS LLC",
       "grantee": "SNJ INVESTMENTS LLC",
       "sale_price": 2375000,
-      "acres": 7.59
+      "acres": 7.59,
+      "buyer_type": "Company"
     },
     {
       "county": "Portage",
@@ -6915,7 +7743,8 @@
       "grantor": "MARAMOO PROPERTY MANAGEMENT LLC",
       "grantee": "MICHAEL D. LENTZ REVOCABLE TRUST",
       "sale_price": 170000,
-      "acres": 0.15
+      "acres": 0.15,
+      "buyer_type": "Trust"
     },
     {
       "county": "Portage",
@@ -6930,7 +7759,8 @@
       "grantor": "LECKER JR., JAMES R.",
       "grantee": "HASS, PHILLIP J.",
       "sale_price": 275000,
-      "acres": 0.23
+      "acres": 0.23,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6945,7 +7775,8 @@
       "grantor": "RUSTIC WILLOW INVESTMENTS, LLC",
       "grantee": "VECHINSKI, TREVOR R.",
       "sale_price": 165000,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6960,7 +7791,8 @@
       "grantor": "CARTUS FINANCIAL CORPORATION",
       "grantee": "FABICH, MICHAEL",
       "sale_price": 254900,
-      "acres": 0.55
+      "acres": 0.55,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -6975,7 +7807,8 @@
       "grantor": "FARMING FOR THE FUTURE, INC.",
       "grantee": "SELF-STOR 2, LLC",
       "sale_price": 150000,
-      "acres": 4.5
+      "acres": 4.5,
+      "buyer_type": "Company"
     },
     {
       "county": "Portage",
@@ -6990,7 +7823,8 @@
       "grantor": "ENGUM, ROBIN W.",
       "grantee": "GOTT'S HAUS PROPERTIES, LLC",
       "sale_price": 305000,
-      "acres": 0.18
+      "acres": 0.18,
+      "buyer_type": "Company"
     },
     {
       "county": "Portage",
@@ -7005,7 +7839,24 @@
       "grantor": "STIFFY'S RENTALS, LLC",
       "grantee": "HEGER, MARCUS ALLEN",
       "sale_price": 200000,
-      "acres": 0.1
+      "acres": 0.1,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Portage",
+      "document_number": "928455",
+      "recorded_date": "2026-12-10",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Plover, Village of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "4532 Moreland Rd",
+      "grantor": "DENYON HOMES, INC.",
+      "grantee": "TIKALSKY, BRADY",
+      "sale_price": 427770,
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -7020,22 +7871,8 @@
       "grantor": "HENKE, JAMES A",
       "grantee": "STATE OF WISCONSIN DEPARTMENT OF NATURAL RESOURCES",
       "sale_price": 61000,
-      "acres": 8.13
-    },
-    {
-      "county": "Portage",
-      "document_number": "927604",
-      "recorded_date": "2026-11-09",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Stevens Point, City of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Single family",
-      "address": "2324 Clark Street",
-      "grantor": "LYNCH, ANDREW",
-      "grantee": "SAN DHA PROPERTIES LLC",
-      "sale_price": 240000,
-      "acres": 0.26
+      "acres": 8.13,
+      "buyer_type": "Government"
     },
     {
       "county": "Portage",
@@ -7050,7 +7887,8 @@
       "grantor": "KAWLESKI, BRANDON E",
       "grantee": "WALLACE, SCOTT",
       "sale_price": 271000,
-      "acres": 0.2
+      "acres": 0.2,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -7065,7 +7903,8 @@
       "grantor": "JOHN P. YETTER ESTATE",
       "grantee": "HARSHBARGER II, MICHAEL L.",
       "sale_price": 350000,
-      "acres": 0.1
+      "acres": 0.1,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -7080,7 +7919,8 @@
       "grantor": "QUADE, NICHOLAS",
       "grantee": "MISH, CARRIE",
       "sale_price": 62000,
-      "acres": 0.2
+      "acres": 0.2,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -7095,22 +7935,8 @@
       "grantor": "ARNOLD, PATRICK",
       "grantee": "KLUCK, KENDRA",
       "sale_price": 330000,
-      "acres": 0.86
-    },
-    {
-      "county": "Portage",
-      "document_number": "927673",
-      "recorded_date": "2026-11-09",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Plover, Village of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Single family",
-      "address": "3455 Ravenswood Way",
-      "grantor": "TIMBER RIDGE BUILDERS, LLC",
-      "grantee": "DANCZYK, REBECCA",
-      "sale_price": 554807,
-      "acres": 1.0
+      "acres": 0.86,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -7125,7 +7951,8 @@
       "grantor": "GOSH, MACKENZIE R.",
       "grantee": "TAYLOR, JASON",
       "sale_price": 182000,
-      "acres": 0.35
+      "acres": 0.35,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -7140,7 +7967,8 @@
       "grantor": "OBGARTEL, JASON B.",
       "grantee": "PENAFIEL, GUILLERMO P.",
       "sale_price": 70000,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -7155,7 +7983,8 @@
       "grantor": "NACZEK, TAMMY",
       "grantee": "STILES, APRIL",
       "sale_price": 450000,
-      "acres": 27.27
+      "acres": 27.27,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -7170,7 +7999,8 @@
       "grantor": "PRIYA PROPERTIES LLC",
       "grantee": "RICHARD JAMES FERRARI AND KRISTINE DIANE FERRARI REVOCABLE LIVING TRUST",
       "sale_price": 1273000,
-      "acres": 1.35
+      "acres": 1.35,
+      "buyer_type": "Trust"
     },
     {
       "county": "Portage",
@@ -7185,7 +8015,8 @@
       "grantor": "MITCHELL, SHAWNA",
       "grantee": "AUCHTUNG, JANE L.",
       "sale_price": 377500,
-      "acres": 0.7
+      "acres": 0.7,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -7200,7 +8031,8 @@
       "grantor": "BURRESS, MICHAEL",
       "grantee": "FALCON CREEK LLC",
       "sale_price": 260000,
-      "acres": 0.53
+      "acres": 0.53,
+      "buyer_type": "Company"
     },
     {
       "county": "Portage",
@@ -7215,7 +8047,8 @@
       "grantor": "ROST, MARK",
       "grantee": "O'NEIL, MARK A",
       "sale_price": 1000,
-      "acres": 0.06
+      "acres": 0.06,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -7230,7 +8063,8 @@
       "grantor": "KILAWEE, PATRICIA A.",
       "grantee": "STRUBLE, WYAT",
       "sale_price": 267500,
-      "acres": 0.36
+      "acres": 0.36,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -7245,7 +8079,8 @@
       "grantor": "SCHESVOLD, JAMES",
       "grantee": "K2RE, LLC",
       "sale_price": 250000,
-      "acres": 0.58
+      "acres": 0.58,
+      "buyer_type": "Company"
     },
     {
       "county": "Portage",
@@ -7260,7 +8095,8 @@
       "grantor": "MINTON, GERALD E.",
       "grantee": "DAVIS, JOHN B.",
       "sale_price": 330000,
-      "acres": 14.0
+      "acres": 14.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -7275,7 +8111,8 @@
       "grantor": "SCHUELKE, TODD R.",
       "grantee": "SHEAR PROPERTIES LLC",
       "sale_price": 140000,
-      "acres": 1.65
+      "acres": 1.65,
+      "buyer_type": "Company"
     },
     {
       "county": "Portage",
@@ -7290,7 +8127,8 @@
       "grantor": "ESTATE OF BRADLEY S. NELSON",
       "grantee": "BUSS, NOAH G.",
       "sale_price": 199900,
-      "acres": 0.36
+      "acres": 0.36,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -7305,7 +8143,8 @@
       "grantor": "PEARSON, COLE S.",
       "grantee": "BACKLUND, ERIK",
       "sale_price": 340000,
-      "acres": 1.74
+      "acres": 1.74,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -7320,7 +8159,8 @@
       "grantor": "ALMANZA, ANTHONY I.",
       "grantee": "CARTER, KELLY L.",
       "sale_price": 302500,
-      "acres": 0.1
+      "acres": 0.1,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -7335,7 +8175,8 @@
       "grantor": "BARBARA A. ZAGRZEBSKI REVOCABLE LIVING TRUST DATED FEBRUARY 6, 2026",
       "grantee": "EAS HORIZONS LLC",
       "sale_price": 1240000,
-      "acres": 1.63
+      "acres": 1.63,
+      "buyer_type": "Company"
     },
     {
       "county": "Portage",
@@ -7350,7 +8191,8 @@
       "grantor": "JACK R. KAWLESKI ESTATE",
       "grantee": "ZARECKI, DAKOTA L.",
       "sale_price": 237500,
-      "acres": 5.84
+      "acres": 5.84,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -7365,7 +8207,8 @@
       "grantor": "WILKINSON, KURT",
       "grantee": "SEEHAFER, RANDY",
       "sale_price": 259900,
-      "acres": 0.2
+      "acres": 0.2,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -7380,7 +8223,8 @@
       "grantor": "HALVERSON, ANDREW",
       "grantee": "SCHWANTES, REGAN",
       "sale_price": 515000,
-      "acres": 0.53
+      "acres": 0.53,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -7395,7 +8239,8 @@
       "grantor": "PAWELSKI, JUSTINE",
       "grantee": "SCHELVAN, TRENT",
       "sale_price": 251000,
-      "acres": 31.3
+      "acres": 31.3,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -7410,7 +8255,8 @@
       "grantor": "POLLEY, ALICE E",
       "grantee": "ONACZYNSKI, VALDEMAR",
       "sale_price": 235000,
-      "acres": 2.0
+      "acres": 2.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -7425,7 +8271,8 @@
       "grantor": "DORFF, KELLEN",
       "grantee": "JOSHUA J. WINTER  REVOCABLE TRUST DATED JULY 10, 2024",
       "sale_price": 493000,
-      "acres": 1.18
+      "acres": 1.18,
+      "buyer_type": "Trust"
     },
     {
       "county": "Portage",
@@ -7440,22 +8287,8 @@
       "grantor": "DENYON HOMES, INC.",
       "grantee": "ZIMMERMAN, JAMES",
       "sale_price": 424282,
-      "acres": 1.0
-    },
-    {
-      "county": "Portage",
-      "document_number": "927683",
-      "recorded_date": "2026-11-09",
-      "document_type": "Quit claim deed",
-      "conveyance_type": "Sale",
-      "municipality": "Stevens Point, City of",
-      "property_type": "Land only",
-      "property_use": "Single family",
-      "address": "0 County Road HH",
-      "grantor": "PORTAGE COUNTY",
-      "grantee": "CHACIN, ALFONSO",
-      "sale_price": 4300,
-      "acres": 0.6
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -7470,7 +8303,24 @@
       "grantor": "HACKWORTH, MARY JO",
       "grantee": "LIGMAN, PETER P.",
       "sale_price": 200000,
-      "acres": 0.53
+      "acres": 0.53,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Portage",
+      "document_number": "928382",
+      "recorded_date": "2026-12-07",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Sharon, Town of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "Lot 2 Merryland Dr",
+      "grantor": "DE KAY, JERRY",
+      "grantee": "ROBEY, KALEB B.",
+      "sale_price": 150000,
+      "acres": 9.8,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -7485,7 +8335,8 @@
       "grantor": "WILLIAMS, TODD M.",
       "grantee": "PLASKI, NICCOLE A.",
       "sale_price": 630000,
-      "acres": 0.5
+      "acres": 0.5,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -7500,7 +8351,8 @@
       "grantor": "CRASS JR., LONNY L.",
       "grantee": "GRAHAM KENT PHARR AND JEAN MARIE PHARR, TRUSTEES OF THE PHARR FAMILY LIVING TRUST DATED MARCH 28, 2025, AND ANY AMENDMENTS THERETO",
       "sale_price": 505000,
-      "acres": 4.74
+      "acres": 4.74,
+      "buyer_type": "Trust"
     },
     {
       "county": "Portage",
@@ -7515,22 +8367,8 @@
       "grantor": "YRIOS, CHRISTINE",
       "grantee": "PASCAVIS, HAILEY",
       "sale_price": 270000,
-      "acres": 0.0
-    },
-    {
-      "county": "Portage",
-      "document_number": "927602",
-      "recorded_date": "2026-11-06",
-      "document_type": "Warranty deed",
-      "conveyance_type": "Sale",
-      "municipality": "Hull, Town of",
-      "property_type": "Land and buildings/improvements",
-      "property_use": "Single family",
-      "address": "5555 Jordan Road",
-      "grantor": "VIAENE RENTAL PROPERTIES, LLC",
-      "grantee": "LEMANCZYK, CALEB C.",
-      "sale_price": 220000,
-      "acres": 2.25
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -7545,7 +8383,8 @@
       "grantor": "DENYON HOMES, INC.",
       "grantee": "CHOJNOWSKI, ROBERT",
       "sale_price": 293000,
-      "acres": 1.0
+      "acres": 1.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -7560,7 +8399,8 @@
       "grantor": "INTELLIRENT, LLC",
       "grantee": "ANCHOR APARTMENTS, LLC",
       "sale_price": 248000,
-      "acres": 0.22
+      "acres": 0.22,
+      "buyer_type": "Company"
     },
     {
       "county": "Portage",
@@ -7575,7 +8415,8 @@
       "grantor": "BRUCKBAUER, JAKEN",
       "grantee": "SCHUG, NORBERT",
       "sale_price": 300000,
-      "acres": 0.6
+      "acres": 0.6,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -7590,7 +8431,8 @@
       "grantor": "FECHTER, LARRY R",
       "grantee": "BRADLEY D. JACKSON AND SUSAN A. SCHADEWALD REVOCABLE TRUST OF 2023",
       "sale_price": 740000,
-      "acres": 9.0
+      "acres": 9.0,
+      "buyer_type": "Trust"
     },
     {
       "county": "Portage",
@@ -7605,7 +8447,24 @@
       "grantor": "TOWD POINT MORTGAGE TRUST 2015-5, U.S. BANK NATIONAL ASSOCIATION AS INDENTURE TRUSTEE",
       "grantee": "BRILLOWSKI, RYAN",
       "sale_price": 60000,
-      "acres": 0.0
+      "acres": 0.0,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Portage",
+      "document_number": "928416",
+      "recorded_date": "2026-12-09",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Amherst, Town of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "4311 Chokecherry Lane",
+      "grantor": "SPIERINGS, MURIEL J.",
+      "grantee": "PEPLINSKI, BENJAMIN E.",
+      "sale_price": 431000,
+      "acres": 2.29,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -7620,7 +8479,8 @@
       "grantor": "MARTIN, JANET",
       "grantee": "BEMBENEK, STEPHANIE M.",
       "sale_price": 450000,
-      "acres": 1.28
+      "acres": 1.28,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -7635,7 +8495,24 @@
       "grantor": "NANCY W. SCHROEDER, NANCY L. SCHROEDER A/K/A",
       "grantee": "BUSHOR, DANIEL J.",
       "sale_price": 325000,
-      "acres": 0.54
+      "acres": 0.54,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Portage",
+      "document_number": "928363",
+      "recorded_date": "2026-12-07",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Plover, Village of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "3641 Haga Drive",
+      "grantor": "RICE, CATHERINE",
+      "grantee": "THOMSEN, JASON",
+      "sale_price": 130000,
+      "acres": 0.21,
+      "buyer_type": "Individual"
     },
     {
       "county": "Portage",
@@ -7650,7 +8527,8 @@
       "grantor": "OWENS, SALLY",
       "grantee": "BLUE HORSESHOE PROPERTIES, LLC",
       "sale_price": 212500,
-      "acres": 0.13
+      "acres": 0.13,
+      "buyer_type": "Company"
     },
     {
       "county": "Portage",
@@ -7665,7 +8543,8 @@
       "grantor": "DANCZYK, REBECCA",
       "grantee": "ADAMSKI, JOSEPH",
       "sale_price": 310000,
-      "acres": 0.37
+      "acres": 0.37,
+      "buyer_type": "Individual"
     }
   ]
 }

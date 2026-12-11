@@ -1,0 +1,66 @@
+{
+  "generated_on": "2026-12-10",
+  "week_start": "2026-12-04",
+  "week_end": "2026-12-10",
+  "sales": 94,
+  "total_volume": 28412975,
+  "median_home_price": 230000,
+  "home_sales": 73,
+  "by_county": {
+    "Marathon": 27,
+    "Lincoln": 10,
+    "Langlade": 5,
+    "Taylor": 12,
+    "Shawano": 18,
+    "Portage": 22
+  },
+  "most_active_community": {
+    "municipality": "Shawano, City of",
+    "county": "Shawano",
+    "sales": 7
+  },
+  "top_sales": [
+    {
+      "address": "190 Medford Plz",
+      "municipality": "Medford, City of",
+      "county": "Taylor",
+      "property_use": "Commercial",
+      "sale_price": 3000000,
+      "recorded_date": "2026-12-07"
+    },
+    {
+      "address": "2602 E Main St",
+      "municipality": "Merrill, City of",
+      "county": "Lincoln",
+      "property_use": "Commercial",
+      "sale_price": 1400000,
+      "recorded_date": "2026-12-08"
+    },
+    {
+      "address": "11345/11395 Johnson Ave",
+      "municipality": "Plover, Town of",
+      "county": "Portage",
+      "property_use": "Commercial",
+      "sale_price": 1050000,
+      "recorded_date": "2026-12-10"
+    },
+    {
+      "address": "215511 Scout Rd",
+      "municipality": "Mosinee, Town of",
+      "county": "Marathon",
+      "property_use": "Single family",
+      "sale_price": 890810,
+      "recorded_date": "2026-12-09"
+    },
+    {
+      "address": "4302 River Bend Rd",
+      "municipality": "Weston, Village of",
+      "county": "Marathon",
+      "property_use": "Single family",
+      "sale_price": 795000,
+      "recorded_date": "2026-12-07"
+    }
+  ],
+  "text": "94 property sales totaling $28,412,975 were recorded across the six-county region Dec 4-10. The median single-family home sold for $230,000. The largest sale was $3,000,000 for 190 Medford Plz in Medford.",
+  "url": "https://wausaupilotandreview.com/property-transactions/"
+}

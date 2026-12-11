@@ -11,6 +11,9 @@ import LoadWhenVisible from "./components/LoadWhenVisible.jsx";
 import { weekStartISO, weekLabel, prettyDate } from "./lib/format.js";
 import { matchesUse, historyGroup } from "./lib/use.js";
 import { trailingYear } from "./lib/history.js";
+import { readUrlState, writeUrlState } from "./lib/urlState.js";
+import { downloadCsv } from "./lib/csv.js";
+import MarketMix from "./components/MarketMix.jsx";
 
 // The Leaflet map is the heaviest dependency and sits below the fold, so it's
 // code-split: the initial bundle excludes Leaflet and the map chunk streams in
@@ -29,6 +32,7 @@ const EMPTY_FILTERS = {
   county: "",
   municipality: "",
   propertyType: "",
+  buyerType: "",
   minPrice: 0,
   query: "",
 };
@@ -42,14 +46,20 @@ const TABS = [
   { id: "market", label: "Market trends" },
   { id: "map", label: "Map" },
 ];
+const TAB_IDS = TABS.map((t) => t.id);
 
 export default function App() {
   const [feed, setFeed] = useState(null);
   const [error, setError] = useState(false);
   const [history, setHistory] = useState(null);
-  const [filters, setFilters] = useState(EMPTY_FILTERS);
-  const [sort, setSort] = useState(DEFAULT_SORT);
-  const [tab, setTab] = useState("sales");
+  // Initial view comes from the URL hash (a shared link), then stays mirrored there.
+  const [initial] = useState(() => readUrlState(EMPTY_FILTERS, DEFAULT_SORT, TAB_IDS));
+  const [filters, setFilters] = useState(initial.filters);
+  const [sort, setSort] = useState(initial.sort);
+  const [tab, setTab] = useState(initial.tab);
+  useEffect(() => {
+    writeUrlState({ filters, sort, tab }, EMPTY_FILTERS, DEFAULT_SORT, TAB_IDS);
+  }, [filters, sort, tab]);
 
   useEffect(() => {
     fetch(`${import.meta.env.BASE_URL}transactions.json`)
@@ -91,6 +101,7 @@ export default function App() {
         .map((s) => ({ value: s, label: weekLabel(s) })),
       counties: [...new Set(all.map((r) => r.county))].sort(),
       propertyTypes: [...new Set(all.map((r) => r.property_type))].sort(),
+      buyerTypes: [...new Set(all.map((r) => r.buyer_type).filter(Boolean))].sort(),
     }),
     [all]
   );
@@ -113,6 +124,7 @@ export default function App() {
         matchesUse(r, filters.use) &&
         (!filters.week || weekStartISO(r.recorded_date) === filters.week) &&
         (!filters.propertyType || r.property_type === filters.propertyType) &&
+        (!filters.buyerType || r.buyer_type === filters.buyerType) &&
         r.sale_price >= filters.minPrice &&
         (!q ||
           r.address.toLowerCase().includes(q) ||
@@ -120,7 +132,7 @@ export default function App() {
           r.grantor.toLowerCase().includes(q) ||
           r.grantee.toLowerCase().includes(q))
     );
-  }, [all, filters.use, filters.week, filters.propertyType, filters.minPrice, filters.query]);
+  }, [all, filters.use, filters.week, filters.propertyType, filters.buyerType, filters.minPrice, filters.query]);
 
   const filteredNoMuni = useMemo(
     () => (filters.county ? base.filter((r) => r.county === filters.county) : base),
@@ -254,6 +266,7 @@ export default function App() {
             onReset={() => setFilters(EMPTY_FILTERS)}
             resultCount={filtered.length}
             totalCount={all.length}
+            onDownload={() => downloadCsv(filtered, `wpr-property-sales-${feed.generated_on}.csv`)}
           />
           <TransactionTable records={filtered} sort={sort} onSort={onSort} />
           <SponsorBanner label="Sponsored by" />
@@ -264,6 +277,12 @@ export default function App() {
         <div role="tabpanel" id="panel-market" aria-labelledby="tab-market">
           <BiggestDeals records={all} selectedCounty={filters.county} use={filters.use} />
           <SponsorBanner label="Sponsored by" />
+          <MarketMix
+            mix={feed.market_mix?.[historyGroup(filters.use)]?.[filters.county || "Region"]}
+            records={filtered}
+            scopeName={filters.county ? `${filters.county} County` : "6-County Region"}
+            use={filters.use}
+          />
           <LoadWhenVisible minHeight={860} label="Loading the 12-month trend…">
             <PriceHistoryChart history={history} useGroup={historyGroup(filters.use)} use={filters.use} />
           </LoadWhenVisible>

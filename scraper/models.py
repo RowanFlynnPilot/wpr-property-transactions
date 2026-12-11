@@ -30,6 +30,11 @@ class Transaction:
     grantee: str
     sale_price: int           # whole dollars; 0 is valid (non-sale transfer)
     acres: float
+    # Used for the buyer-type label and the aggregate market mix (scraper/summary.py).
+    # `financed` and `primary_residence` are NEVER published per record.
+    grantee_type: str = ""                  # DOR "Grantee Type", e.g. "Limited liability company"
+    financed: bool | None = None            # DOR "Has Financing?"; None = not stated
+    primary_residence: bool | None = None   # DOR "Primary Residence of Grantee?"
 
     def __post_init__(self) -> None:
         if not self.county or not self.municipality:
@@ -60,9 +65,10 @@ class PublishedRecord:
     grantee: str              # buyer name
     sale_price: int
     acres: float
+    buyer_type: str = ""      # Individual / Company / Trust / Government / Other
 
 
-def write_json(records: list, out_path: Path, *, generated_on: date) -> None:
+def write_json(records: list, out_path: Path, *, generated_on: date, extra: dict | None = None) -> None:
     """Write the static feed from any list of dataclass records. Single output
     mechanism, no backup file."""
     if not records:
@@ -73,6 +79,7 @@ def write_json(records: list, out_path: Path, *, generated_on: date) -> None:
     payload = {
         "generated_on": generated_on.isoformat(),
         "count": len(records),
+        **(extra or {}),
         "transactions": [asdict(r) for r in records],
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)

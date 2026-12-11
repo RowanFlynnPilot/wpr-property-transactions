@@ -4,6 +4,7 @@ report, parse it, collect, and write the static feed.
     python -m scraper.scrape
 """
 
+import json
 import tempfile
 from datetime import date, timedelta
 from pathlib import Path
@@ -11,7 +12,8 @@ from pathlib import Path
 from . import config
 from .models import write_json
 from .parse import parse_csv
-from .policy import apply_policy
+from .policy import apply_policy, publishable
+from .summary import market_mix, weekly_summary
 from .tap import download_report
 
 
@@ -32,7 +34,11 @@ def run() -> None:
     published = apply_policy(raw)
     print(f"{len(raw)} returns -> {len(published)} published "
           f"(sales >= ${config.MIN_SALE_PRICE})")
-    write_json(published, config.OUTPUT_PATH, generated_on=today)
+    eligible = publishable(raw)
+    write_json(published, config.OUTPUT_PATH, generated_on=today,
+               extra={"market_mix": market_mix(eligible)})
+    config.WEEKLY_SUMMARY_PATH.write_text(
+        json.dumps(weekly_summary(eligible, generated_on=today), indent=2), encoding="utf-8")
     print(f"Wrote {len(published)} transactions to {config.OUTPUT_PATH}")
 
 

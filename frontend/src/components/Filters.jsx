@@ -1,10 +1,22 @@
+import { useState } from "react";
 import { muniLabel } from "../lib/format.js";
 import { USE_OPTIONS } from "../lib/use.js";
 
 // Controlled filter bar. Owns no state itself — App holds the filter object and
 // the derived option lists, so the table, charts, and map all react together.
-export default function Filters({ options, filters, onChange, onReset, resultCount, totalCount }) {
+export default function Filters({ options, filters, onChange, onReset, resultCount, totalCount, onDownload }) {
   const set = (patch) => onChange({ ...filters, ...patch });
+  const [copied, setCopied] = useState(false);
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Embedded frames are often denied clipboard access; show the link to copy.
+      window.prompt("Copy this link:", window.location.href);
+    }
+  };
 
   return (
     <section className="filters" aria-label="Filter transactions">
@@ -99,6 +111,24 @@ export default function Filters({ options, filters, onChange, onReset, resultCou
         </select>
       </div>
 
+      {options.buyerTypes.length > 0 && (
+        <div className="filter-field">
+          <label htmlFor="f-buyer">Buyer</label>
+          <select
+            id="f-buyer"
+            value={filters.buyerType}
+            onChange={(e) => set({ buyerType: e.target.value })}
+          >
+            <option value="">Anyone</option>
+            {options.buyerTypes.map((b) => (
+              <option key={b} value={b}>
+                {b}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+
       <div className="filter-field">
         <label htmlFor="f-min">Min price</label>
         <select
@@ -120,6 +150,12 @@ export default function Filters({ options, filters, onChange, onReset, resultCou
         </span>
         <button type="button" className="filter-reset" onClick={onReset}>
           Reset
+        </button>
+        <button type="button" className="filter-reset" onClick={copyLink}>
+          {copied ? "Link copied" : "Copy link to this view"}
+        </button>
+        <button type="button" className="filter-reset" onClick={onDownload}>
+          Download CSV
         </button>
       </div>
     </section>

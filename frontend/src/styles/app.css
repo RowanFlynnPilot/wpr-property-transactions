@@ -1682,3 +1682,52 @@ h2 {
     font-size: 0.92rem;
   }
 }
+
+/* --- How property was bought (market mix) -------------------------------- */
+.mix {
+  margin: 1.5rem 0;
+}
+.mix-scope {
+  margin: 0.25rem 0 0.9rem;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: #666;
+}
+.mix-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem;
+}
+.mix-tile {
+  background: #fff;
+  border: 1px solid var(--wpr-rule);
+  border-top: 3px solid var(--wpr-teal);
+  box-shadow: var(--shadow);
+  padding: 0.9rem 1rem;
+}
+.mix-value {
+  font-family: var(--font-data);
+  font-weight: 600;
+  font-size: 1.7rem;
+  color: var(--wpr-teal);
+}
+.mix-label {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-top: 0.15rem;
+}
+.mix-basis {
+  font-size: 0.74rem;
+  color: #777;
+  margin-top: 0.3rem;
+}
+.mix-foot {
+  font-size: 0.78rem;
+  color: #777;
+  margin: 0.8rem 0 0;
+  max-width: 70ch;
+}
+.filter-meta {
+  flex-wrap: wrap;
+}

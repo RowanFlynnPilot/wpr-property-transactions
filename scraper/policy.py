@@ -121,6 +121,26 @@ def _is_publishable(t: Transaction) -> bool:
     )
 
 
+def buyer_type(grantee_type: str) -> str:
+    """Collapse DOR's "Grantee Type" into a reader-facing buyer category."""
+    g = grantee_type.lower()
+    if g == "individual":
+        return "Individual"
+    if "trust" in g:
+        return "Trust"
+    if any(w in g for w in ("company", "corporation", "partnership")):
+        return "Company"
+    if any(w in g for w in ("municipality", "county", "state", "federal", "government", "school", "tribe")):
+        return "Government"
+    return "Other"
+
+
+def publishable(transactions: list[Transaction]) -> list[Transaction]:
+    """The raw transactions that pass the publish policy — for aggregates that need
+    fields the public record does not carry (scraper/summary.py)."""
+    return [t for t in transactions if _is_publishable(t)]
+
+
 def apply_policy(transactions: list[Transaction]) -> list[PublishedRecord]:
     return [
         PublishedRecord(
@@ -137,6 +157,7 @@ def apply_policy(transactions: list[Transaction]) -> list[PublishedRecord]:
             grantee=t.grantee,
             sale_price=t.sale_price,
             acres=t.acres,
+            buyer_type=buyer_type(t.grantee_type),
         )
         for t in transactions
         if _is_publishable(t)
