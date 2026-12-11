@@ -1,11 +1,11 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import TrendScrubber from "./TrendScrubber.jsx";
 import Sparkline from "./Sparkline.jsx";
-import { money, moneyCompact, monthLong, monthName, pctChange, fmtPct, muniLabel, shortMuni } from "../lib/format.js";
+import { money, moneyCompact, monthLong, monthName, fmtPct, muniLabel, shortMuni } from "../lib/format.js";
 import { matchesUse } from "../lib/use.js";
 import { useCountUp } from "../lib/useCountUp.js";
 import { TEAL, TEAL_BRIGHT, AMBER } from "../lib/palette.js";
-import { latestCompleteIndex, yoyChange } from "../lib/history.js";
+import { latestCompleteIndex, yoyChange, momChange } from "../lib/history.js";
 
 // The pop-out charts are the only part of the hero that needs recharts; load
 // them when a card is expanded rather than with the page.
@@ -178,7 +178,6 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
       last,
       prior: history.prior?.series[useGroup]?.[geoKey] ?? [],
       medianNow: med[last],
-      mom: pctChange(med[last], med[last - 1]),
       // True year over year: the same month one year earlier.
       yoy: yoyChange(history, useGroup, geoKey, last),
       totalSales: cnt.reduce((a, b) => a + (b || 0), 0),
@@ -250,7 +249,7 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
   const m = medAt ?? stats.last;
   const mMed = stats.med[m];
   const mYoy = mMed == null ? null : yoyChange(history, useGroup, geoKey, m);
-  const mMom = m > 0 ? pctChange(mMed, stats.med[m - 1]) : null;
+  const mMom = mMed == null ? null : momChange(history, useGroup, geoKey, m);
 
   return (
     <section className="kpi" aria-label="Market summary">
@@ -276,12 +275,17 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
                 </span>
               )}
               {mYoy == null && mMed != null && (
-                <span className="kpi-chip quiet">Too few sales to compare with a year earlier</span>
+                <span className="kpi-chip quiet">
+                  Too few sales to compare with {mMom == null ? "earlier months" : "a year earlier"}
+                </span>
               )}
               {mMom != null && (
                 <span className="kpi-chip quiet">
                   {mMom >= 0 ? "▲" : "▼"} {fmtPct(mMom).replace(/[+−-]/, "")} vs. prior month
                 </span>
+              )}
+              {mMom == null && mYoy != null && m > 0 && (
+                <span className="kpi-chip quiet">Too few sales to compare with prior month</span>
               )}
             </div>
             <p className="kpi-lead-note">

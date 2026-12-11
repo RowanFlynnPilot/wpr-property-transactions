@@ -56,7 +56,7 @@ export function trailingYear(raw, span = 12) {
 // be shown. A median of a few dozen sales swings 40-50% on its own (Langlade and
 // Taylor did), so the comparison needs MIN_YOY_SALES in BOTH months. One rule
 // for every place a year-over-year figure appears: lead card, county tiles,
-// share image.
+// share image. momChange applies the same floor to this month vs. the one before.
 export const MIN_YOY_SALES = 50;
 export function yoyChange(history, group, geo, i) {
   if (i < 0) return null;
@@ -64,4 +64,10 @@ export function yoyChange(history, group, geo, i) {
   const before = history.prior?.counts[group]?.[geo]?.[i] ?? 0;
   if (Math.min(now, before) < MIN_YOY_SALES) return null;
   return pctChange(history.series[group][geo][i], history.prior.series[group][geo][i]);
+}
+export function momChange(history, group, geo, i) {
+  if (i < 1) return null;
+  const counts = history.counts[group]?.[geo] ?? [];
+  if (Math.min(counts[i] ?? 0, counts[i - 1] ?? 0) < MIN_YOY_SALES) return null;
+  return pctChange(history.series[group][geo][i], history.series[group][geo][i - 1]);
 }
