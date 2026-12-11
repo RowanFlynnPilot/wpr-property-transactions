@@ -2592,3 +2592,66 @@ h2 {
     gap: 0.4rem;
   }
 }
+
+/* --- Vacant sponsor slot: "Sponsorship available" ------------------------- */
+.sponsor-upsell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.9rem 2rem;
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  background: #fff;
+  border: 1.5px dashed #b9b9b4;
+  border-top: 3px solid var(--wpr-teal);
+}
+.su-copy {
+  flex: 1 1 18rem;
+}
+.su-eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--wpr-teal-dark);
+}
+.su-line {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+  line-height: 1.3;
+  color: var(--wpr-ink, #111);
+}
+.su-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+.su-btn {
+  display: inline-flex;
+  gap: 0.45rem;
+  padding: 0.55rem 1.1rem;
+  background: #111;
+  color: #fff;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: background 0.15s ease;
+}
+.su-btn:hover,
+.su-btn:focus-visible {
+  background: var(--wpr-teal-dark);
+  color: #fff;
+}
+.su-email {
+  font-family: var(--font-data);
+  font-size: 0.7rem;
+  color: #666;
+  overflow-wrap: anywhere;
+}

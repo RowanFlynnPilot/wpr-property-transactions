@@ -308,7 +308,7 @@ export default function App() {
             onSelect={(day) => setFilters((f) => ({ ...f, day, week: "" }))}
           />
           <TransactionTable records={filtered} sort={sort} onSort={onSort} />
-          <SponsorBanner label="Sponsored by" />
+          <SponsorBanner label="Sponsored by" upsell />
         </div>
       )}
 
@@ -316,7 +316,7 @@ export default function App() {
         <div role="tabpanel" id="panel-market" aria-labelledby="tab-market">
           <PriceFall records={all} selectedCounty={filters.county} use={filters.use} />
           <BiggestDeals records={all} selectedCounty={filters.county} use={filters.use} />
-          <SponsorBanner label="Sponsored by" />
+          <SponsorBanner label="Sponsored by" upsell />
           <MarketMix
             mix={feed.market_mix?.[historyGroup(filters.use)]?.[filters.county || "Region"]}
             records={filtered}

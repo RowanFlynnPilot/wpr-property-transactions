@@ -1,10 +1,44 @@
-import { SPONSOR } from "../lib/sponsor.js";
+import { useState } from "react";
+import { SPONSOR, SPONSOR_CONTACT } from "../lib/sponsor.js";
+
+// Shown in a vacant slot: tells a prospect the placement exists and how to ask.
+// Dashed, so it reads as a space waiting to be filled.
+function SponsorUpsell() {
+  const [copied, setCopied] = useState(false);
+  const subject = encodeURIComponent("Sponsoring the Property Transactions page");
+  // A desktop with no mail app does nothing on a mailto: link, so the address is
+  // also copied (where the browser allows it; an embedded frame may refuse).
+  const copy = () =>
+    navigator.clipboard
+      ?.writeText(SPONSOR_CONTACT)
+      .then(() => setCopied(true))
+      .catch(() => {});
+  return (
+    <aside className="sponsor-upsell" aria-label="Sponsorship available">
+      <div className="su-copy">
+        <span className="su-eyebrow">Sponsorship available</span>
+        <p className="su-line">Your business here, beside every property sale recorded in six central Wisconsin counties.</p>
+      </div>
+      <div className="su-action">
+        <a className="su-btn" href={`mailto:${SPONSOR_CONTACT}?subject=${subject}`} onClick={copy}>
+          Book this placement <span aria-hidden="true">→</span>
+        </a>
+        <span className="su-email" aria-live="polite">
+          {copied ? "✓ Address copied" : SPONSOR_CONTACT}
+        </span>
+      </div>
+    </aside>
+  );
+}
 
 // Full-width sponsor banner card — placed at structural breakpoints (top, above
 // the charts, above the table) for prominent, ad-style presence. Links to the
 // sponsor. No-op without a sponsor.
-export default function SponsorBanner({ label = "Presented by", cta = "Learn More" }) {
-  if (!SPONSOR.name) return null;
+// `upsell`: with no sponsor, show the "Sponsorship available" card instead of
+// nothing. Only the in-tab positions pass it, so a reader sees one at a time and
+// the top of the page stays clear.
+export default function SponsorBanner({ label = "Presented by", cta = "Learn More", upsell = false }) {
+  if (!SPONSOR.name) return upsell ? <SponsorUpsell /> : null;
 
   const inner = (
     <>
@@ -30,7 +64,7 @@ export default function SponsorBanner({ label = "Presented by", cta = "Learn Mor
       className="sponsor-banner"
       href={SPONSOR.url}
       target="_blank"
-      rel="noopener noreferrer"
+      rel="noopener noreferrer sponsored"
       aria-label={`${label} ${SPONSOR.name}`}
     >
       {inner}

@@ -298,6 +298,11 @@ Matched to wausaupilotandreview.com (2026-07-04 brand pass):
   the paper's red `#dd3333` (typewriter roundel) is reserved for small editorial
   accents so data viz never reads alarmist. JS-side chart colors live in ONE
   place: `frontend/src/lib/palette.js`; CSS colors in `styles/tokens.css`.
+- **Sponsor slot:** one config, `lib/sponsor.js`. With `SPONSOR.name` empty (vacant
+  since 2026-10) the two in-tab banner positions show a dashed "Sponsorship
+  available" card that mails `SPONSOR_CONTACT`; the top-of-page position and the
+  Biggest Deals tag render nothing, so the list is not pushed down. Setting a name
+  swaps every surface back to the sponsor. Paid links carry `rel="sponsored"`.
 - **Logo:** wordmark + typewriter roundel embedded as base64 (`lib/wpr-logo.js`)
   to avoid hotlink failures; both render in the shared Masthead and ShareCard.
 - Chart-led and map-led (Leaflet). Map bubbles: size = sale count, fill = median
