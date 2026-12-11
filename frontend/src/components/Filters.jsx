@@ -8,6 +8,17 @@ export default function Filters({ options, filters, onChange, onReset, resultCou
 
   return (
     <section className="filters" aria-label="Filter transactions">
+      <div className="filter-field filter-search">
+        <label htmlFor="f-q">Find an address, buyer or seller</label>
+        <input
+          id="f-q"
+          type="search"
+          placeholder="e.g. Grand Ave, Wausau, a name…"
+          value={filters.query}
+          onChange={(e) => set({ query: e.target.value })}
+        />
+      </div>
+
       <div className="filter-field">
         <label htmlFor="f-use">Property use</label>
         <select
@@ -101,17 +112,6 @@ export default function Filters({ options, filters, onChange, onReset, resultCou
             </option>
           ))}
         </select>
-      </div>
-
-      <div className="filter-field filter-search">
-        <label htmlFor="f-q">Search address or party</label>
-        <input
-          id="f-q"
-          type="search"
-          placeholder="e.g. Grand Ave, Wausau, a name…"
-          value={filters.query}
-          onChange={(e) => set({ query: e.target.value })}
-        />
       </div>
 
       <div className="filter-meta">

@@ -5,7 +5,10 @@
 export default function ChartDataTable({ caption, columns, rows }) {
   if (!rows?.length) return null;
   return (
-    <table className="sr-only">
+    // The wrapper carries sr-only, not the table: a <table> ignores a 1px height
+    // and overflow clipping, so it kept its full height and stretched the page.
+    <div className="sr-only">
+    <table>
       <caption>{caption}</caption>
       <thead>
         <tr>
@@ -32,5 +35,6 @@ export default function ChartDataTable({ caption, columns, rows }) {
         ))}
       </tbody>
     </table>
+    </div>
   );
 }

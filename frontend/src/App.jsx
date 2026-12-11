@@ -10,6 +10,7 @@ import BookmarkButton from "./components/BookmarkButton.jsx";
 import LoadWhenVisible from "./components/LoadWhenVisible.jsx";
 import { weekStartISO, weekLabel, prettyDate } from "./lib/format.js";
 import { matchesUse, historyGroup } from "./lib/use.js";
+import { trailingYear } from "./lib/history.js";
 
 // The Leaflet map is the heaviest dependency and sits below the fold, so it's
 // code-split: the initial bundle excludes Leaflet and the map chunk streams in
@@ -33,12 +34,22 @@ const EMPTY_FILTERS = {
 };
 const DEFAULT_SORT = { key: "sale_price", dir: "desc" };
 
+// The page is tabbed so the sales list — what most readers come for — sits right
+// under the headline numbers. On the WordPress page the tool is shown in a short
+// scrolling frame; as one long page the list was ~15 screens down inside it.
+const TABS = [
+  { id: "sales", label: "Sales" },
+  { id: "market", label: "Market trends" },
+  { id: "map", label: "Map" },
+];
+
 export default function App() {
   const [feed, setFeed] = useState(null);
   const [error, setError] = useState(false);
   const [history, setHistory] = useState(null);
   const [filters, setFilters] = useState(EMPTY_FILTERS);
   const [sort, setSort] = useState(DEFAULT_SORT);
+  const [tab, setTab] = useState("sales");
 
   useEffect(() => {
     fetch(`${import.meta.env.BASE_URL}transactions.json`)
@@ -51,7 +62,7 @@ export default function App() {
     // Price history is optional — the page works without it (graceful null).
     fetch(`${import.meta.env.BASE_URL}price_history.json`)
       .then((r) => (r.ok ? r.json() : null))
-      .then(setHistory)
+      .then((raw) => setHistory(trailingYear(raw)))
       .catch(() => setHistory(null));
   }, []);
 
@@ -140,14 +151,13 @@ export default function App() {
         : { ...f, county: c, municipality: "" }
     );
 
-  // Click a map bubble to focus the dashboard on that community (county +
-  // municipality); click the already-selected one again to clear the community.
-  const selectMapPoint = (county, muni) =>
-    setFilters((f) =>
-      f.county === county && f.municipality === muni
-        ? { ...f, municipality: "" }
-        : { ...f, county, municipality: muni }
-    );
+  // Click a map bubble to see that community's sales: filter to it and jump to
+  // the Sales tab. Clicking the already-selected one clears the community.
+  const selectMapPoint = (county, muni) => {
+    const clearing = filters.county === county && filters.municipality === muni;
+    setFilters((f) => (clearing ? { ...f, municipality: "" } : { ...f, county, municipality: muni }));
+    if (!clearing) setTab("sales");
+  };
 
   const selectedKey =
     filters.county && filters.municipality
@@ -197,8 +207,8 @@ export default function App() {
             Real estate sales recorded across Marathon, Lincoln, Langlade, Taylor,
             Shawano, and Portage counties, Wisconsin over the past month — property
             address, seller, buyer, and sale price. Source: Wisconsin Department of
-            Revenue Real Estate Transfer Returns. Use the filters to focus on a county,
-            community, or week.
+            Revenue Real Estate Transfer Returns. Search for an address or a name, or
+            filter by county, community, or week.
           </p>
           {/* Surface how current the feed is. Without this a failed scrape is
               invisible — the page keeps serving the last good data and looks fine. */}
@@ -218,54 +228,83 @@ export default function App() {
         use={filters.use}
         useGroup={historyGroup(filters.use)}
       />
-      <BiggestDeals records={all} selectedCounty={filters.county} use={filters.use} />
-      <SponsorBanner label="Sponsored by" />
-      <LoadWhenVisible minHeight={860} label="Loading the 12-month trend…">
-        <PriceHistoryChart history={history} useGroup={historyGroup(filters.use)} use={filters.use} />
-      </LoadWhenVisible>
-      <LoadWhenVisible minHeight={700} label="Loading charts…">
-      <PriceCharts
-        records={filtered}
-        communityRecords={filteredNoMuni}
-        countyRecords={base}
-        selected={filters.municipality}
-        selectedCounty={filters.county}
-        onSelectCounty={selectCounty}
-      />
-      </LoadWhenVisible>
-      <LoadWhenVisible minHeight={700} label="Loading market breakdown…">
-      <MarketBreakdown
-        records={filtered}
-        history={history}
-        useGroup={historyGroup(filters.use)}
-        use={filters.use}
-      />
-      </LoadWhenVisible>
-      <ShareCard
-        history={history}
-        selectedCounty={filters.county}
-        useGroup={historyGroup(filters.use)}
-        use={filters.use}
-      />
-      <LoadWhenVisible minHeight={500} label="Loading map…">
-        <MunicipalityMap
-          records={filteredNoMuni}
-          selectedKey={selectedKey}
-          onSelect={selectMapPoint}
-        />
-      </LoadWhenVisible>
+      <div className="tabs" role="tablist" aria-label="Sections">
+        {TABS.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            id={`tab-${t.id}`}
+            aria-selected={tab === t.id}
+            aria-controls={`panel-${t.id}`}
+            className={tab === t.id ? "tab active" : "tab"}
+            onClick={() => setTab(t.id)}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
 
-      <SponsorBanner label="Sponsored by" />
-      <h2>All transactions</h2>
-      <Filters
-        options={{ ...options, municipalities }}
-        filters={filters}
-        onChange={setFilters}
-        onReset={() => setFilters(EMPTY_FILTERS)}
-        resultCount={filtered.length}
-        totalCount={all.length}
-      />
-      <TransactionTable records={filtered} sort={sort} onSort={onSort} />
+      {tab === "sales" && (
+        <div role="tabpanel" id="panel-sales" aria-labelledby="tab-sales">
+          <Filters
+            options={{ ...options, municipalities }}
+            filters={filters}
+            onChange={setFilters}
+            onReset={() => setFilters(EMPTY_FILTERS)}
+            resultCount={filtered.length}
+            totalCount={all.length}
+          />
+          <TransactionTable records={filtered} sort={sort} onSort={onSort} />
+          <SponsorBanner label="Sponsored by" />
+        </div>
+      )}
+
+      {tab === "market" && (
+        <div role="tabpanel" id="panel-market" aria-labelledby="tab-market">
+          <BiggestDeals records={all} selectedCounty={filters.county} use={filters.use} />
+          <SponsorBanner label="Sponsored by" />
+          <LoadWhenVisible minHeight={860} label="Loading the 12-month trend…">
+            <PriceHistoryChart history={history} useGroup={historyGroup(filters.use)} use={filters.use} />
+          </LoadWhenVisible>
+          <LoadWhenVisible minHeight={700} label="Loading charts…">
+            <PriceCharts
+              records={filtered}
+              communityRecords={filteredNoMuni}
+              countyRecords={base}
+              selected={filters.municipality}
+              selectedCounty={filters.county}
+              onSelectCounty={selectCounty}
+            />
+          </LoadWhenVisible>
+          <LoadWhenVisible minHeight={700} label="Loading market breakdown…">
+            <MarketBreakdown
+              records={filtered}
+              history={history}
+              useGroup={historyGroup(filters.use)}
+              use={filters.use}
+            />
+          </LoadWhenVisible>
+          <ShareCard
+            history={history}
+            selectedCounty={filters.county}
+            useGroup={historyGroup(filters.use)}
+            use={filters.use}
+          />
+        </div>
+      )}
+
+      {tab === "map" && (
+        <div role="tabpanel" id="panel-map" aria-labelledby="tab-map">
+          <LoadWhenVisible minHeight={500} label="Loading map…">
+            <MunicipalityMap
+              records={filteredNoMuni}
+              selectedKey={selectedKey}
+              onSelect={selectMapPoint}
+            />
+          </LoadWhenVisible>
+        </div>
+      )}
 
       <footer className="colophon">
         Recorded transfers reflect a lag of days to weeks between sale, recording, and

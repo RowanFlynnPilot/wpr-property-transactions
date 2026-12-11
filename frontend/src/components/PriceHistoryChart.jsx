@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import {
-  AreaChart,
+  ComposedChart,
   Area,
+  Line,
   XAxis,
   YAxis,
   Tooltip,
@@ -16,7 +17,8 @@ function HistoryTooltip({ active, payload, label, countyName }) {
   if (!active || !payload?.length) return null;
   const overall = payload.find((p) => p.dataKey === "Overall")?.value;
   const county = payload.find((p) => p.dataKey === countyName)?.value;
-  const count = payload.find((p) => p.dataKey === "count")?.value;
+  const count = payload[0]?.payload?.count;
+  const prior = payload[0]?.payload?.prior;
   const diff = county != null && overall != null ? county - overall : null;
   return (
     <div className="history-tip">
@@ -25,6 +27,12 @@ function HistoryTooltip({ active, payload, label, countyName }) {
         <span className="tip-swatch" style={{ background: TEAL }} />
         Region overall<b>{overall == null ? "—" : money(overall)}</b>
       </div>
+      {prior != null && (
+        <div className="history-tip-row">
+          <span className="tip-swatch" style={{ background: "#8a8a86" }} />
+          Region, a year earlier<b>{money(prior)}</b>
+        </div>
+      )}
       <div className="history-tip-row">
         <span className="tip-swatch" style={{ background: AMBER }} />
         {countyName}<b>{county == null ? "—" : money(county)}</b>
@@ -63,6 +71,7 @@ export default function PriceHistoryChart({ history, useGroup = "All", use = "Ov
       key: mo,
       month: monthShort(mo),
       Overall: s.Region?.[i] ?? null,
+      prior: history.prior?.series[useGroup]?.Region?.[i] ?? null,
       [county]: s[county]?.[i] ?? null,
       count: c[county]?.[i] ?? 0,
     }));
@@ -71,7 +80,7 @@ export default function PriceHistoryChart({ history, useGroup = "All", use = "Ov
   // Non-zero, padded Y domain (rounded to $20k) so the trend fills the panel
   // instead of hugging the top — these are medians, clearly dollar-labeled.
   const domain = useMemo(() => {
-    const vals = data.flatMap((d) => [d.Overall, d[county]]).filter((v) => v != null);
+    const vals = data.flatMap((d) => [d.Overall, d.prior, d[county]]).filter((v) => v != null);
     if (!vals.length) return [0, "auto"];
     const lo = Math.floor(Math.min(...vals) / 20000) * 20000;
     const hi = Math.ceil(Math.max(...vals) / 20000) * 20000;
@@ -86,6 +95,7 @@ export default function PriceHistoryChart({ history, useGroup = "All", use = "Ov
         label: monthLong(d.key),
         partial: idx === data.length - 1, // newest (last) row = current, still-accruing month
         overall: d.Overall,
+        prior: d.prior,
         county: d[county],
         diff: d[county] != null && d.Overall != null ? d[county] - d.Overall : null,
       })),
@@ -114,7 +124,7 @@ export default function PriceHistoryChart({ history, useGroup = "All", use = "Ov
           from screen readers rather than duplicated. */}
       <div className="history-chart" aria-hidden="true">
         <ResponsiveContainer width="100%" height="100%">
-          <AreaChart data={data} margin={{ left: 8, right: 16, top: 8 }}>
+          <ComposedChart data={data} margin={{ left: 8, right: 16, top: 8 }}>
             <defs>
               <linearGradient id="gradOverall" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor={TEAL} stopOpacity={0.16} />
@@ -160,17 +170,30 @@ export default function PriceHistoryChart({ history, useGroup = "All", use = "Ov
               connectNulls
               isAnimationActive={false}
             />
-          </AreaChart>
+            <Line
+              type="monotone"
+              dataKey="prior"
+              name="Region, a year earlier"
+              stroke="#8a8a86"
+              strokeWidth={1.5}
+              strokeDasharray="5 4"
+              dot={false}
+              activeDot={false}
+              connectNulls
+              isAnimationActive={false}
+            />
+          </ComposedChart>
         </ResponsiveContainer>
       </div>
 
       <div className="table-wrap">
         <table className="history-table">
-          <caption className="sr-only">Monthly median sale price, region overall and {county}</caption>
+          <caption className="sr-only">Monthly median sale price: region overall, region a year earlier, and {county}</caption>
           <thead>
             <tr>
               <th>Month</th>
               <th className="num">Region overall</th>
+              <th className="num">A year earlier</th>
               <th className="num">{county}</th>
               <th className="num">Difference</th>
             </tr>
@@ -183,6 +206,7 @@ export default function PriceHistoryChart({ history, useGroup = "All", use = "Ov
                   {r.partial && <span className="partial-tag"> · partial</span>}
                 </td>
                 <td className="num mono">{r.overall == null ? "—" : money(r.overall)}</td>
+                <td className="num mono">{r.prior == null ? "—" : money(r.prior)}</td>
                 <td className="num mono">{r.county == null ? "—" : money(r.county)}</td>
                 <td className={`num mono diff ${r.diff == null ? "" : r.diff >= 0 ? "pos" : "neg"}`}>
                   {signedMoney(r.diff)}
@@ -194,8 +218,9 @@ export default function PriceHistoryChart({ history, useGroup = "All", use = "Ov
       </div>
 
       <p className="history-foot">
-        Median sale price of genuine sales ≥ $1,000, by month recorded. “Difference”
-        is the county’s median minus the region-wide median. The most recent month is
+        Median sale price of genuine sales ≥ $1,000, by month recorded. “A year earlier”
+        is the region’s median for the same month one year before. “Difference” is
+        the county’s median minus the region-wide median. The most recent month is
         still accruing recordings.
       </p>
     </section>

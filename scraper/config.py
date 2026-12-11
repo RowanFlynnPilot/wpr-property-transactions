@@ -33,6 +33,11 @@ OUTPUT_PATH = Path(__file__).resolve().parent.parent / "data" / "transactions.js
 # recordings settle) plus any month missing from the committed series; the first
 # run backfills all HISTORY_MONTHS.
 HISTORY_MONTHS = 12
+# The price-history artifact keeps a second year so the frontend can show a true
+# year-over-year change (same month last year) instead of comparing against the
+# first month of a 12-month window, which mostly measures the season. The muni
+# artifact stays at HISTORY_MONTHS: wpr-finance-tools reads it as a trailing year.
+PRICE_HISTORY_MONTHS = 24
 HISTORY_REFRESH_MONTHS = 2
 HISTORY_OUTPUT_PATH = Path(__file__).resolve().parent.parent / "data" / "price_history.json"
 

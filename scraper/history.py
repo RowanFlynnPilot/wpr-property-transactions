@@ -1,4 +1,5 @@
-"""Build the rolling 12-month aggregates from monthly (county, month) pulls.
+"""Build the rolling monthly aggregates from (county, month) pulls: 24 months of
+price history (so year-over-year is real) and a trailing 12 for the muni artifact.
 
 Two artifacts, one pull path:
 
@@ -167,13 +168,14 @@ def _load_existing_muni() -> dict:
 
 def build() -> None:
     today = date.today()
-    months = _month_keys(today, config.HISTORY_MONTHS)
+    months = _month_keys(today, config.PRICE_HISTORY_MONTHS)
+    muni_months = months[-config.HISTORY_MONTHS:]
     existing = _load_existing()
     existing_muni = _load_existing_muni()
     refresh = (
         set(months[-config.HISTORY_REFRESH_MONTHS:])
         | {m for m in months if m not in existing}
-        | {m for m in months if m not in existing_muni}
+        | {m for m in muni_months if m not in existing_muni}
     )
 
     print(f"History window {months[0]}..{months[-1]}; "
@@ -212,16 +214,16 @@ def build() -> None:
     print(f"Wrote {len(months)}-month history ({len(USE_GROUPS)} use groups) to "
           f"{config.HISTORY_OUTPUT_PATH}")
 
-    monthly_prices = {m: (fresh_muni.get(m) or existing_muni.get(m) or {}) for m in months}
+    monthly_prices = {m: (fresh_muni.get(m) or existing_muni.get(m) or {}) for m in muni_months}
     muni_payload = {
         "generated_on": today.isoformat(),
         "use_group": "Single family",
-        "months": months,
+        "months": muni_months,
         "note": ("Per-municipality single-family sale prices by month (prices only) and "
                  "trailing-window medians. Counts are published with every median; "
                  "consumers apply their own sample-size threshold. The final month is "
                  "in progress until it closes."),
-        "municipalities": muni_median_rows(months, monthly_prices),
+        "municipalities": muni_median_rows(muni_months, monthly_prices),
         "monthly_prices": monthly_prices,
     }
     config.MUNI_MEDIANS_OUTPUT_PATH.write_text(

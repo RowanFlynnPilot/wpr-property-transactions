@@ -117,11 +117,8 @@ export default function KpiHero({ history, records, selectedCounty, use = "Overa
       cnt,
       medianNow: med[last],
       mom: pctChange(med[last], med[last - 1]),
-      // Change since the first month in the window. That is 10-11 months back,
-      // not a true year, so the copy names the month rather than claiming "YoY".
-      sinceChange: pctChange(med[last], med[0]),
-      sinceLabel: monthLong(months[0]),
-      sinceShort: `${monthName(months[0])} '${months[0].slice(2, 4)}`,
+      // True year over year: the same month one year earlier.
+      yoy: pctChange(med[last], history.prior?.series[useGroup]?.[geoKey]?.[last]),
       totalSales: cnt.reduce((a, b) => a + (b || 0), 0),
       latestLabel: monthLong(months[last]),
     };
@@ -190,11 +187,11 @@ export default function KpiHero({ history, records, selectedCounty, use = "Overa
   if (!stats) return null;
 
   const trend =
-    stats.sinceChange == null
-      ? ""
-      : `${scopeName}'s ${useWord}median sale price is ${stats.sinceChange >= 0 ? "up" : "down"} ${fmtPct(
-          stats.sinceChange
-        ).replace(/[+−-]/, "")} since ${stats.sinceLabel} — ${money(stats.medianNow)} in ${stats.latestLabel}.`;
+    stats.yoy == null
+      ? `${scopeName}'s ${useWord}median sale price was ${money(stats.medianNow)} in ${stats.latestLabel}.`
+      : `${scopeName}'s ${useWord}median sale price is ${stats.yoy >= 0 ? "up" : "down"} ${fmtPct(
+          stats.yoy
+        ).replace(/[+−-]/, "")} from a year earlier — ${money(stats.medianNow)} in ${stats.latestLabel}.`;
 
   const topCommunity = communities[0];
 
@@ -219,9 +216,9 @@ export default function KpiHero({ history, records, selectedCounty, use = "Overa
                 <Delta value={stats.mom} /> <span className="kpi-sub">MoM</span>
               </span>
             )}
-            {stats.sinceChange != null && (
+            {stats.yoy != null && (
               <span className="kpi-deltawrap">
-                <Delta value={stats.sinceChange} /> <span className="kpi-sub">since {stats.sinceShort}</span>
+                <Delta value={stats.yoy} /> <span className="kpi-sub">YoY</span>
               </span>
             )}
           </div>

@@ -17,3 +17,33 @@ export function latestCompleteIndex(months, series, today = new Date()) {
   }
   return -1;
 }
+
+// price_history.json carries 24 months so a month can be compared with the same
+// month a year earlier. Everything on the page still shows a trailing year, so
+// this reshapes the file into that year (months/series/counts, as before) plus
+// `prior`: the same series twelve months earlier, index-aligned (null where the
+// file does not reach back that far).
+export function trailingYear(raw, span = 12) {
+  if (!raw) return null;
+  const n = raw.months.length;
+  const start = Math.max(0, n - span);
+  const cut = (byGroup, from, to) =>
+    Object.fromEntries(
+      Object.entries(byGroup).map(([g, geos]) => [
+        g,
+        Object.fromEntries(
+          Object.entries(geos).map(([k, vals]) => [
+            k,
+            Array.from({ length: to - from }, (_, i) => (from + i >= 0 ? vals[from + i] ?? null : null)),
+          ])
+        ),
+      ])
+    );
+  return {
+    ...raw,
+    months: raw.months.slice(start),
+    series: cut(raw.series, start, n),
+    counts: cut(raw.counts, start, n),
+    prior: { series: cut(raw.series, start - span, n - span) },
+  };
+}

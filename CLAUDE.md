@@ -223,7 +223,9 @@ wpr-property-transactions/
 │   └── history.py            # rolling 12-mo aggregates from monthly pulls (both files below)
 ├── data/
 │   ├── transactions.json     # static 30-day feed, committed, read by frontend
-│   ├── price_history.json    # 12-mo medians+counts (All/Residential/Commercial x county)
+│   ├── price_history.json    # 24-mo medians+counts (All/Residential/Commercial x county);
+│   │                         #   the frontend shows the trailing 12 and uses the earlier 12
+│   │                         #   for true year-over-year (lib/history.js:trailingYear)
 │   └── muni_medians.json     # per-municipality single-family 12-mo medians + counts
 │                             #   (+ per-month price lists — prices only — so trailing
 │                             #   medians recompute from raw prices; consumed by
@@ -283,6 +285,11 @@ Matched to wausaupilotandreview.com (2026-07-04 brand pass):
 - **Logo:** wordmark + typewriter roundel embedded as base64 (`lib/wpr-logo.js`)
   to avoid hotlink failures; both render in the shared Masthead and ShareCard.
 - Chart-led and map-led (Leaflet).
+- **Tabbed layout (2026-12-10):** headline + KPI cards, then tabs — **Sales**
+  (search, filters, the transaction list; the default), **Market trends** (biggest
+  deals, charts, share image), **Map**. The live WordPress embed is a 1,200px
+  scrolling frame in a ~570-750px column, so as one long page the list sat ~15
+  screens down. Keep the list one scroll from the top; new sections go in a tab.
 - **Load budget:** the first paint ships only the app + React (~85 KB gz). recharts,
   Leaflet and html-to-image are reached only through lazy imports — chart sections
   and the map via `LoadWhenVisible`, KPI pop-outs via `KpiDetailChart`, image export

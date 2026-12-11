@@ -1635,3 +1635,50 @@ h2 {
   width: 100%;
   height: 100%;
 }
+
+/* --- Section tabs --------------------------------------------------------- */
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin: 1.75rem 0 1.25rem;
+  border-bottom: 2px solid var(--wpr-ink);
+}
+.tab {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  padding: 0.6rem 1.1rem;
+  background: var(--wpr-tint);
+  color: #555;
+  border: 1px solid var(--wpr-rule);
+  border-bottom: none;
+  cursor: pointer;
+}
+.tab:hover {
+  color: var(--wpr-ink);
+}
+.tab.active {
+  background: var(--wpr-ink);
+  border-color: var(--wpr-ink);
+  color: #fff;
+}
+.tab:focus-visible {
+  outline: 2px solid var(--wpr-teal);
+  outline-offset: 2px;
+}
+/* The search box leads the filter bar on its own full-width row. */
+.filters .filter-search {
+  flex: 1 1 100%;
+}
+.filters .filter-search input {
+  font-size: 1rem;
+  padding: 0.6rem 0.7rem;
+}
+@media (max-width: 480px) {
+  .tab {
+    flex: 1;
+    padding: 0.6rem 0.4rem;
+    font-size: 0.92rem;
+  }
+}

@@ -26,8 +26,7 @@ export default function ShareCard({ history, selectedCounty, useGroup = "All", u
       useWord: use === "Overall" ? "" : `${use.toLowerCase()} `,
       med,
       medianNow: med[last],
-      yoy: pctChange(med[last], med[0]),
-      since: monthLong(history.months[0]),
+      yoy: pctChange(med[last], history.prior?.series[useGroup]?.[geoKey]?.[last]),
       month: monthLong(history.months[last]),
       slug: `${(use === "Overall" ? "all" : use.toLowerCase())}-${(selectedCounty || "region").toLowerCase()}`,
     };
@@ -82,8 +81,13 @@ export default function ShareCard({ history, selectedCounty, useGroup = "All", u
         <div className="share-month">{data.month}</div>
         <div className="share-median">{money(data.medianNow)}</div>
         <div className="share-sublabel">
-          {data.useWord}median sale price ·{" "}
-          <span className={data.yoy >= 0 ? "up" : "down"}>{fmtPct(data.yoy)} since {data.since}</span>
+          {data.useWord}median sale price
+          {data.yoy != null && (
+            <>
+              {" · "}
+              <span className={data.yoy >= 0 ? "up" : "down"}>{fmtPct(data.yoy)} year over year</span>
+            </>
+          )}
         </div>
         <div className="share-spark">
           <Sparkline values={data.med} color={TEAL} width={420} height={60} />
