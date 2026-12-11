@@ -114,7 +114,7 @@ function CashRing({ mix }) {
   );
 }
 
-const MIN_COUNTY_SALES = 25;
+const MIN_COUNTY_SALES = 50;
 
 // One tile per county: latest complete month's median, the change on a year
 // earlier, and the 12-month line. Clicking a tile scopes the whole tool to it.
