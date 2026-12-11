@@ -2,9 +2,9 @@ import { useRef, useState, useMemo } from "react";
 import Sparkline from "./Sparkline.jsx";
 import { WPR_LOGO, WPR_MARK } from "../lib/wpr-logo.js";
 import { SPONSOR } from "../lib/sponsor.js";
-import { money, fmtPct, monthLong, pctChange } from "../lib/format.js";
+import { money, fmtPct, monthLong } from "../lib/format.js";
 import { TEAL } from "../lib/palette.js";
-import { latestCompleteIndex } from "../lib/history.js";
+import { latestCompleteIndex, yoyChange } from "../lib/history.js";
 
 // A co-branded, downloadable headline card — the "share image". Built from the
 // same history data; carries the WPR wordmark and the sponsor slot, so every share
@@ -26,7 +26,7 @@ export default function ShareCard({ history, selectedCounty, useGroup = "All", u
       useWord: use === "Overall" ? "" : `${use.toLowerCase()} `,
       med,
       medianNow: med[last],
-      yoy: pctChange(med[last], history.prior?.series[useGroup]?.[geoKey]?.[last]),
+      yoy: yoyChange(history, useGroup, geoKey, last),
       month: monthLong(history.months[last]),
       slug: `${(use === "Overall" ? "all" : use.toLowerCase())}-${(selectedCounty || "region").toLowerCase()}`,
     };

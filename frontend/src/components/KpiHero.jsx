@@ -5,7 +5,7 @@ import { money, moneyCompact, monthLong, monthName, pctChange, fmtPct, muniLabel
 import { matchesUse } from "../lib/use.js";
 import { useCountUp } from "../lib/useCountUp.js";
 import { TEAL, TEAL_BRIGHT, AMBER } from "../lib/palette.js";
-import { latestCompleteIndex } from "../lib/history.js";
+import { latestCompleteIndex, yoyChange } from "../lib/history.js";
 
 // The pop-out charts are the only part of the hero that needs recharts; load
 // them when a card is expanded rather than with the page.
@@ -114,8 +114,6 @@ function CashRing({ mix }) {
   );
 }
 
-const MIN_COUNTY_SALES = 50;
-
 // One tile per county: latest complete month's median, the change on a year
 // earlier, and the 12-month line. Clicking a tile scopes the whole tool to it.
 function CountyStrip({ history, useGroup, selected, onSelect }) {
@@ -124,18 +122,11 @@ function CountyStrip({ history, useGroup, selected, onSelect }) {
     .map((county) => {
       const med = history.series[useGroup][county];
       const last = latestCompleteIndex(history.months, med);
-      const sales = last < 0 ? 0 : history.counts[useGroup][county][last] ?? 0;
-      const salesBefore = last < 0 ? 0 : history.prior?.counts[useGroup]?.[county]?.[last] ?? 0;
-      // A median of a dozen sales swings 40-50% on its own; only compare months
-      // that both rest on a real sample.
-      const thin = Math.min(sales, salesBefore) < MIN_COUNTY_SALES;
       return {
         county,
         med,
-        sales,
-        thin,
         value: last < 0 ? null : med[last],
-        yoy: last < 0 || thin ? null : pctChange(med[last], history.prior?.series[useGroup]?.[county]?.[last]),
+        yoy: yoyChange(history, useGroup, county, last),
       };
     });
   if (!tiles.length) return null;
@@ -189,7 +180,7 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
       medianNow: med[last],
       mom: pctChange(med[last], med[last - 1]),
       // True year over year: the same month one year earlier.
-      yoy: pctChange(med[last], history.prior?.series[useGroup]?.[geoKey]?.[last]),
+      yoy: yoyChange(history, useGroup, geoKey, last),
       totalSales: cnt.reduce((a, b) => a + (b || 0), 0),
       latestLabel: monthLong(months[last]),
     };
@@ -258,7 +249,7 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
   // complete month.
   const m = medAt ?? stats.last;
   const mMed = stats.med[m];
-  const mYoy = pctChange(mMed, stats.prior[m]);
+  const mYoy = mMed == null ? null : yoyChange(history, useGroup, geoKey, m);
   const mMom = m > 0 ? pctChange(mMed, stats.med[m - 1]) : null;
 
   return (
@@ -283,6 +274,9 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
                 <span className={`kpi-chip ${mYoy >= 0 ? "up" : "down"}`}>
                   {mYoy >= 0 ? "▲" : "▼"} {fmtPct(mYoy).replace(/[+−-]/, "")} vs. a year earlier
                 </span>
+              )}
+              {mYoy == null && mMed != null && (
+                <span className="kpi-chip quiet">Too few sales to compare with a year earlier</span>
               )}
               {mMom != null && (
                 <span className="kpi-chip quiet">

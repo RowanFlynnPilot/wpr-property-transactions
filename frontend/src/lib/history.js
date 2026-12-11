@@ -1,4 +1,5 @@
 // Helpers for reading the rolling 12-month history series.
+import { pctChange } from "./format.js";
 
 // Index of the most recent COMPLETE month that has a median — the month every
 // headline reports.
@@ -49,4 +50,18 @@ export function trailingYear(raw, span = 12) {
       counts: cut(raw.counts, start - span, n - span),
     },
   };
+}
+
+// Year-over-year change in the median for month `i`, or null when it should not
+// be shown. A median of a few dozen sales swings 40-50% on its own (Langlade and
+// Taylor did), so the comparison needs MIN_YOY_SALES in BOTH months. One rule
+// for every place a year-over-year figure appears: lead card, county tiles,
+// share image.
+export const MIN_YOY_SALES = 50;
+export function yoyChange(history, group, geo, i) {
+  if (i < 0) return null;
+  const now = history.counts[group]?.[geo]?.[i] ?? 0;
+  const before = history.prior?.counts[group]?.[geo]?.[i] ?? 0;
+  if (Math.min(now, before) < MIN_YOY_SALES) return null;
+  return pctChange(history.series[group][geo][i], history.prior.series[group][geo][i]);
 }
