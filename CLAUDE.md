@@ -303,6 +303,11 @@ Matched to wausaupilotandreview.com (2026-07-04 brand pass):
   available" card that mails `SPONSOR_CONTACT`; the top-of-page position and the
   Biggest Deals tag render nothing, so the list is not pushed down. Setting a name
   swaps every surface back to the sponsor. Paid links carry `rel="sponsored"`.
+- **Analytics:** opt-in, cookieless Plausible (`lib/analytics.js`), same setup as
+  `wpr-badgers-hockey`. **Off** until `ANALYTICS.domain` is set — no script loads
+  and nothing is recorded. Events already wired: Tab, County, Day, Copy Link,
+  Download CSV, Bookmark, Share Image, Sponsor Inquiry {slot}, Sponsor Click
+  {placement}. Never send search text or a typed price as an event property.
 - **Logo:** wordmark + typewriter roundel embedded as base64 (`lib/wpr-logo.js`)
   to avoid hotlink failures; both render in the shared Masthead and ShareCard.
 - Chart-led and map-led (Leaflet). Map bubbles: size = sale count, fill = median

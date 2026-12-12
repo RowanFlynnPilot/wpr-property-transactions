@@ -16,6 +16,7 @@ import { matchesUse, historyGroup } from "./lib/use.js";
 import { trailingYear } from "./lib/history.js";
 import { readUrlState, writeUrlState } from "./lib/urlState.js";
 import { downloadCsv } from "./lib/csv.js";
+import { track } from "./lib/analytics.js";
 import MarketMix from "./components/MarketMix.jsx";
 
 // The Leaflet map is the heaviest dependency and sits below the fold, so it's
@@ -185,12 +186,14 @@ export default function App() {
 
   // Click a county bar to focus on that county (clears any community); click the
   // selected one again to clear.
-  const selectCounty = (c) =>
+  const selectCounty = (c) => {
+    if (filters.county !== c) track("County", { county: c });
     setFilters((f) =>
       f.county === c
         ? { ...f, county: "", municipality: "" }
         : { ...f, county: c, municipality: "" }
     );
+  };
 
   // Click a map bubble to see that community's sales: filter to it and jump to
   // the Sales tab. Clicking the already-selected one clears the community.
@@ -238,7 +241,7 @@ export default function App() {
     <>
       <Masthead />
       <main className="page">
-        <SponsorBanner />
+        <SponsorBanner slot="top" />
         <header className="masthead">
           <div className="masthead-top">
             <h1>Property Transactions</h1>
@@ -281,7 +284,10 @@ export default function App() {
             aria-selected={tab === t.id}
             aria-controls={`panel-${t.id}`}
             className={tab === t.id ? "tab active" : "tab"}
-            onClick={() => setTab(t.id)}
+            onClick={() => {
+              track("Tab", { tab: t.id });
+              setTab(t.id);
+            }}
           >
             {t.label}
           </button>
@@ -298,17 +304,23 @@ export default function App() {
             onReset={() => setFilters(EMPTY_FILTERS)}
             resultCount={filtered.length}
             totalCount={all.length}
-            onDownload={() => downloadCsv(filtered, `wpr-property-sales-${feed.generated_on}.csv`)}
+            onDownload={() => {
+              track("Download CSV");
+              downloadCsv(filtered, `wpr-property-sales-${feed.generated_on}.csv`);
+            }}
           />
           <DayStrip
             records={undated}
             from={firstRecorded}
             to={latestRecorded}
             selected={filters.day}
-            onSelect={(day) => setFilters((f) => ({ ...f, day, week: "" }))}
+            onSelect={(day) => {
+              if (day) track("Day");
+              setFilters((f) => ({ ...f, day, week: "" }));
+            }}
           />
           <TransactionTable records={filtered} sort={sort} onSort={onSort} />
-          <SponsorBanner label="Sponsored by" upsell />
+          <SponsorBanner label="Sponsored by" upsell slot="sales" />
         </div>
       )}
 
@@ -316,7 +328,7 @@ export default function App() {
         <div role="tabpanel" id="panel-market" aria-labelledby="tab-market">
           <PriceFall records={all} selectedCounty={filters.county} use={filters.use} />
           <BiggestDeals records={all} selectedCounty={filters.county} use={filters.use} />
-          <SponsorBanner label="Sponsored by" upsell />
+          <SponsorBanner label="Sponsored by" upsell slot="market" />
           <MarketMix
             mix={feed.market_mix?.[historyGroup(filters.use)]?.[filters.county || "Region"]}
             records={filtered}

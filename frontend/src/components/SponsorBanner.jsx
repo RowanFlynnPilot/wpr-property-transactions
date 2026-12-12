@@ -1,18 +1,21 @@
 import { useState } from "react";
 import { SPONSOR, SPONSOR_CONTACT } from "../lib/sponsor.js";
+import { track } from "../lib/analytics.js";
 
 // Shown in a vacant slot: tells a prospect the placement exists and how to ask.
 // Dashed, so it reads as a space waiting to be filled.
-function SponsorUpsell() {
+function SponsorUpsell({ slot }) {
   const [copied, setCopied] = useState(false);
   const subject = encodeURIComponent("Sponsoring the Property Transactions page");
   // A desktop with no mail app does nothing on a mailto: link, so the address is
   // also copied (where the browser allows it; an embedded frame may refuse).
-  const copy = () =>
+  const copy = () => {
+    track("Sponsor Inquiry", { slot });
     navigator.clipboard
       ?.writeText(SPONSOR_CONTACT)
       .then(() => setCopied(true))
       .catch(() => {});
+  };
   return (
     <aside className="sponsor-upsell" aria-label="Sponsorship available">
       <div className="su-copy">
@@ -37,8 +40,8 @@ function SponsorUpsell() {
 // `upsell`: with no sponsor, show the "Sponsorship available" card instead of
 // nothing. Only the in-tab positions pass it, so a reader sees one at a time and
 // the top of the page stays clear.
-export default function SponsorBanner({ label = "Presented by", cta = "Learn More", upsell = false }) {
-  if (!SPONSOR.name) return upsell ? <SponsorUpsell /> : null;
+export default function SponsorBanner({ label = "Presented by", cta = "Learn More", upsell = false, slot }) {
+  if (!SPONSOR.name) return upsell ? <SponsorUpsell slot={slot} /> : null;
 
   const inner = (
     <>
@@ -65,6 +68,7 @@ export default function SponsorBanner({ label = "Presented by", cta = "Learn Mor
       href={SPONSOR.url}
       target="_blank"
       rel="noopener noreferrer sponsored"
+      onClick={() => track("Sponsor Click", { placement: slot })}
       aria-label={`${label} ${SPONSOR.name}`}
     >
       {inner}

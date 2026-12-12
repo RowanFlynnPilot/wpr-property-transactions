@@ -4,6 +4,7 @@ import { WPR_LOGO, WPR_MARK } from "../lib/wpr-logo.js";
 import { SPONSOR } from "../lib/sponsor.js";
 import { money, fmtPct, monthLong } from "../lib/format.js";
 import { TEAL } from "../lib/palette.js";
+import { track } from "../lib/analytics.js";
 import { latestCompleteIndex, yoyChange } from "../lib/history.js";
 
 // A co-branded, downloadable headline card — the "share image". Built from the
@@ -36,6 +37,7 @@ export default function ShareCard({ history, selectedCounty, useGroup = "All", u
 
   const download = async () => {
     if (!ref.current) return;
+    track("Share Image");
     setBusy(true);
     try {
       // skipFonts: the page's web fonts are already loaded, so the rasterized

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { track } from "../lib/analytics.js";
 
 // Browsers don't allow a page to add a bookmark programmatically, so this button
 // pops device-specific instructions instead. In the WordPress embed, the keyboard
@@ -37,7 +38,10 @@ export default function BookmarkButton() {
   const toggle = () =>
     setOpen((o) => {
       const next = !o;
-      if (next) setMsg(instructions());
+      if (next) {
+        setMsg(instructions());
+        track("Bookmark");
+      }
       return next;
     });
 

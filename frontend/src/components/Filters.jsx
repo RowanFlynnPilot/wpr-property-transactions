@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { track } from "../lib/analytics.js";
 import { muniLabel } from "../lib/format.js";
 import { USE_OPTIONS } from "../lib/use.js";
 
@@ -8,6 +9,7 @@ export default function Filters({ options, filters, onChange, onReset, resultCou
   const set = (patch) => onChange({ ...filters, ...patch });
   const [copied, setCopied] = useState(false);
   const copyLink = async () => {
+    track("Copy Link");
     try {
       await navigator.clipboard.writeText(window.location.href);
       setCopied(true);
