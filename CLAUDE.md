@@ -303,11 +303,14 @@ Matched to wausaupilotandreview.com (2026-07-04 brand pass):
   available" card that mails `SPONSOR_CONTACT`; the top-of-page position and the
   Biggest Deals tag render nothing, so the list is not pushed down. Setting a name
   swaps every surface back to the sponsor. Paid links carry `rel="sponsored"`.
-- **Analytics:** opt-in, cookieless Plausible (`lib/analytics.js`), same setup as
-  `wpr-badgers-hockey`. **Off** until `ANALYTICS.domain` is set — no script loads
-  and nothing is recorded. Events already wired: Tab, County, Day, Copy Link,
-  Download CSV, Bookmark, Share Image, Sponsor Inquiry {slot}, Sponsor Click
-  {placement}. Never send search text or a typed price as an event property.
+- **Analytics:** Google Analytics 4 on WPR's site property `G-CXWNY53DN1`
+  (`lib/analytics.js`; Rowan's choice 2026-12-11). Production only — nothing loads
+  in `npm run dev`. Tool hits carry the `rowanflynnpilot.github.io` hostname; the
+  WordPress page view is counted separately by the site. Events: tab, county, day,
+  copy_link, download_csv, bookmark, share_image, sponsor_inquiry {slot},
+  sponsor_click {placement}. `page_location` is pinned to origin + path because the
+  URL hash holds the reader's search text — never send that, or a typed price.
+  (`G-J8MSZK5VYS`, seen in wpr-election-night fixtures, is Oneida County's — not ours.)
 - **Logo:** wordmark + typewriter roundel embedded as base64 (`lib/wpr-logo.js`)
   to avoid hotlink failures; both render in the shared Masthead and ShareCard.
 - Chart-led and map-led (Leaflet). Map bubbles: size = sale count, fill = median

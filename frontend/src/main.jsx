@@ -14,5 +14,5 @@ createRoot(document.getElementById("root")).render(
 
 // Report height to the host page when embedded in an iframe (seamless auto-resize).
 initEmbedHeight();
-// Opt-in page analytics; a no-op until a Plausible domain is configured.
+// Google Analytics (production only; see lib/analytics.js for the privacy rules).
 initAnalytics();
