@@ -1,31 +1,7 @@
 import { useId, useRef } from "react";
 
-// A smooth curve through the points that never overshoots them (monotone cubic),
-// so a rounded line still passes exactly through every month's real value.
-function curve(pts) {
-  const n = pts.length;
-  const f = (v) => v.toFixed(2);
-  if (n < 3) return pts.map((q, i) => `${i ? "L" : "M"}${f(q[0])} ${f(q[1])}`).join(" ");
-  const dx = [], slope = [], tan = [];
-  for (let i = 0; i < n - 1; i++) {
-    dx[i] = pts[i + 1][0] - pts[i][0];
-    slope[i] = (pts[i + 1][1] - pts[i][1]) / dx[i];
-  }
-  tan[0] = slope[0];
-  tan[n - 1] = slope[n - 2];
-  for (let i = 1; i < n - 1; i++) {
-    tan[i] =
-      slope[i - 1] * slope[i] <= 0
-        ? 0
-        : (3 * (dx[i - 1] + dx[i])) / ((2 * dx[i] + dx[i - 1]) / slope[i - 1] + (dx[i] + 2 * dx[i - 1]) / slope[i]);
-  }
-  let d = `M${f(pts[0][0])} ${f(pts[0][1])}`;
-  for (let i = 0; i < n - 1; i++) {
-    const h = dx[i] / 3;
-    d += ` C${f(pts[i][0] + h)} ${f(pts[i][1] + tan[i] * h)} ${f(pts[i + 1][0] - h)} ${f(pts[i + 1][1] - tan[i + 1] * h)} ${f(pts[i + 1][0])} ${f(pts[i + 1][1])}`;
-  }
-  return d;
-}
+// Straight segments through each month's value: nothing is smoothed.
+const curve = (pts) => pts.map((q, i) => `${i ? "L" : "M"}${q[0].toFixed(2)} ${q[1].toFixed(2)}`).join(" ");
 
 // Two to four round values inside [lo, hi] for the faint price guide lines.
 function guides(lo, hi) {
@@ -41,7 +17,7 @@ function guides(lo, hi) {
 // arrow keys) across it and the card reads out that month. SVG only — recharts
 // stays out of the first paint (see the load budget in CLAUDE.md).
 //
-// `kind="line"` draws the series as a smooth filled line over faint price guide
+// `kind="line"` draws the series as a solid filled line over faint price guide
 // lines, with an optional dashed `prior` (same months a year earlier); the gap
 // between the two is spelled out at the month being read, not shaded across the
 // whole chart. `kind="bars"` draws one bar per month.
@@ -160,14 +136,12 @@ export default function TrendScrubber({
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id={`fill-${id}`} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor={color} stopOpacity="0.38" />
-                <stop offset="70%" stopColor={color} stopOpacity="0.06" />
-                <stop offset="100%" stopColor={color} stopOpacity="0" />
+                <stop offset="0%" stopColor={color} stopOpacity="0.3" />
+                <stop offset="100%" stopColor={color} stopOpacity="0.12" />
               </linearGradient>
             </defs>
             <path d={`${line} L ${x(lastIdx)} 100 L ${x(first)} 100 Z`} fill={`url(#fill-${id})`} />
             {prior && <path className="scrub-prior" d={path(prior, true)} vectorEffect="non-scaling-stroke" />}
-            <path className="scrub-glow" d={line} vectorEffect="non-scaling-stroke" />
             <path className="scrub-line" d={line} vectorEffect="non-scaling-stroke" />
           </svg>
         ) : (
@@ -206,12 +180,12 @@ export default function TrendScrubber({
                   style={{ left: `${x(shown)}%`, top: `${gap.top + gap.height / 2}%` }}
                   aria-hidden="true"
                 >
-                  {gap.text}
+                  <i>{gap.up ? "▲" : "▼"}</i> {gap.text}
                 </span>
               </>
             )}
             <span
-              className={`scrub-dot${active == null ? " rest" : ""}`}
+              className="scrub-dot"
               style={{ left: `${x(shown)}%`, top: `${y(values[shown])}%` }}
             />
           </>

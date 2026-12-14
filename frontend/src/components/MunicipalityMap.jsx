@@ -315,11 +315,11 @@ export default function MunicipalityMap({ records, selectedKey, onSelect, onOpen
                 pathOptions={
                   years
                     ? {
-                        color: "#ffffff",
-                        opacity: p.size > 0 ? 0.45 : 0,
+                        color: INK,
+                        opacity: p.size > 0 ? (p.thin ? 0.25 : 0.55) : 0,
                         weight: 0.75,
                         fillColor: p.thin ? MAP_LAPSE_THIN : lapseColor(p.medianPrice),
-                        fillOpacity: p.size > 0 ? (p.thin ? 0.4 : 0.9) : 0,
+                        fillOpacity: p.size > 0 ? (p.thin ? 0.45 : 0.92) : 0,
                       }
                     : {
                         color: isSelected ? INK : "#ffffff",

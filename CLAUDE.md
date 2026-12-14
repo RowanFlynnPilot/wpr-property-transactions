@@ -332,12 +332,15 @@ Matched to wausaupilotandreview.com (2026-07-04 brand pass):
 - Chart-led and map-led (Leaflet). Map bubbles: size = sale count, fill = median
   price on fixed breaks (`MAP_BREAKS`/`MAP_RAMP` in `lib/palette.js`); communities
   with fewer than 3 sales stay grey (a median of one or two sales is not typical).
-  The **time-lapse** is a dark "stage" (same poster treatment as the lead card):
-  CSS-filtered OSM tiles, a continuous colour scale (`MAP_LAPSE_STOPS` /
+  The **time-lapse** is a newsprint panel (white, ink type, heavy top rule):
+  greyed OSM tiles, the same ramp made continuous (`MAP_LAPSE_STOPS` /
   `lapseColor`), bubbles interpolated between 12-month periods on
   `requestAnimationFrame` (stepped under reduced motion), a price line that is
   also the scrubber, and a re-ranking list of the six busiest markets
   (`components/MapLapse.jsx`).
+- **No neon** (Rowan, 2026-12-14): no glows, pulsing dots, gradient strokes or
+  dark-with-bright-colour panels for new visuals. Bold and professional means
+  flat solid colour, straight data lines, crisp rules, strong type.
 - **Tabbed layout (2026-12-10):** headline + KPI cards, then tabs — **Sales**
   (search, filters, the transaction list; the default), **Market trends** (biggest
   deals, charts, share image), **Your town** (pick a community: its typical home
