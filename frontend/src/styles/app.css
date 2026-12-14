@@ -2011,11 +2011,94 @@ h2 {
     clip-path: inset(-20px -10px -20px -10px);
   }
 }
-.scrub-gap.up {
-  fill: rgba(86, 196, 140, 0.3);
+/* Faint price guide lines, labelled in a gutter to the right of the plot. */
+.scrub-line.has-scale {
+  padding-right: 2.6rem;
 }
-.scrub-gap.down {
-  fill: rgba(240, 130, 105, 0.3);
+.scrub-guide {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed rgba(255, 255, 255, 0.13);
+  pointer-events: none;
+}
+.scrub-guide b {
+  position: absolute;
+  left: 100%;
+  margin-left: 0.45rem;
+  transform: translateY(-50%);
+  font-family: var(--font-data);
+  font-weight: 400;
+  font-size: 0.64rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+.scrub-glow {
+  fill: none;
+  stroke: var(--scrub);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.16;
+}
+/* The gap to a year earlier, at the month being read. */
+.scrub-gapbar {
+  position: absolute;
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  pointer-events: none;
+  transition: left 0.12s ease, top 0.12s ease, height 0.12s ease;
+}
+.scrub-gapbar.up,
+.scrub-tag.up {
+  background: #56c48c;
+}
+.scrub-gapbar.down,
+.scrub-tag.down {
+  background: #f08269;
+}
+.scrub-dot.prior {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  background: #111;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  box-shadow: none;
+}
+.scrub-tag {
+  position: absolute;
+  transform: translate(12px, -50%);
+  padding: 0.14rem 0.45rem;
+  border-radius: 3px;
+  white-space: nowrap;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.7rem;
+  color: #0b1514;
+  pointer-events: none;
+  transition: left 0.12s ease, top 0.12s ease;
+  animation: fadeIn 0.4s ease 1.1s both;
+}
+.scrub-tag.left {
+  transform: translate(calc(-100% - 12px), -50%);
+}
+/* At rest the latest month's dot breathes, so the eye lands on "now". */
+.scrub-dot.rest {
+  animation: scrubPulse 2.4s ease-out infinite;
+}
+@keyframes scrubPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(74, 171, 167, 0.55);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 12px rgba(74, 171, 167, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scrub-dot.rest {
+    animation: none;
+  }
 }
 .scrub-extreme {
   position: absolute;
@@ -2060,21 +2143,6 @@ h2 {
   transform: translateX(-100%);
   left: 4px;
 }
-.kpi-lead-legend .lg-up::before,
-.kpi-lead-legend .lg-down::before {
-  content: "";
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  margin-right: 0.35rem;
-  vertical-align: -1px;
-  border-radius: 2px;
-  background: rgba(86, 196, 140, 0.55);
-}
-.kpi-lead-legend .lg-down::before {
-  background: rgba(240, 130, 105, 0.55);
-}
-
 .county-strip {
   grid-column: 1 / -1;
   display: grid;

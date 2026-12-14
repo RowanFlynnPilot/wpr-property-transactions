@@ -1,11 +1,50 @@
 import { useId, useRef } from "react";
 
+// A smooth curve through the points that never overshoots them (monotone cubic),
+// so a rounded line still passes exactly through every month's real value.
+function curve(pts) {
+  const n = pts.length;
+  const f = (v) => v.toFixed(2);
+  if (n < 3) return pts.map((q, i) => `${i ? "L" : "M"}${f(q[0])} ${f(q[1])}`).join(" ");
+  const dx = [], slope = [], tan = [];
+  for (let i = 0; i < n - 1; i++) {
+    dx[i] = pts[i + 1][0] - pts[i][0];
+    slope[i] = (pts[i + 1][1] - pts[i][1]) / dx[i];
+  }
+  tan[0] = slope[0];
+  tan[n - 1] = slope[n - 2];
+  for (let i = 1; i < n - 1; i++) {
+    tan[i] =
+      slope[i - 1] * slope[i] <= 0
+        ? 0
+        : (3 * (dx[i - 1] + dx[i])) / ((2 * dx[i] + dx[i - 1]) / slope[i - 1] + (dx[i] + 2 * dx[i - 1]) / slope[i]);
+  }
+  let d = `M${f(pts[0][0])} ${f(pts[0][1])}`;
+  for (let i = 0; i < n - 1; i++) {
+    const h = dx[i] / 3;
+    d += ` C${f(pts[i][0] + h)} ${f(pts[i][1] + tan[i] * h)} ${f(pts[i + 1][0] - h)} ${f(pts[i + 1][1] - tan[i + 1] * h)} ${f(pts[i + 1][0])} ${f(pts[i + 1][1])}`;
+  }
+  return d;
+}
+
+// Two to four round values inside [lo, hi] for the faint price guide lines.
+function guides(lo, hi) {
+  const raw = (hi - lo) / 3;
+  const pow = 10 ** Math.floor(Math.log10(raw || 1));
+  const step = [1, 2, 2.5, 5, 10].map((k) => k * pow).find((k) => k >= raw);
+  const out = [];
+  for (let t = Math.ceil(lo / step) * step; t <= hi; t += step) out.push(t);
+  return out;
+}
+
 // A hand-drawn, scrubbable 12-month chart for the KPI hero: move a pointer (or
 // arrow keys) across it and the card reads out that month. SVG only — recharts
 // stays out of the first paint (see the load budget in CLAUDE.md).
 //
-// `kind="line"` draws the series as a filled line with an optional dashed
-// `prior` (same months a year earlier); `kind="bars"` draws one bar per month.
+// `kind="line"` draws the series as a smooth filled line over faint price guide
+// lines, with an optional dashed `prior` (same months a year earlier); the gap
+// between the two is spelled out at the month being read, not shaded across the
+// whole chart. `kind="bars"` draws one bar per month.
 // It is a slider to assistive tech: aria-valuetext carries the month's reading.
 export default function TrendScrubber({
   kind = "line",
@@ -35,17 +74,15 @@ export default function TrendScrubber({
   // `broken` lifts the pen at missing months instead of bridging them — used for
   // the year-earlier line, where a missing month means "not comparable".
   const path = (series, broken = false) => {
-    let d = "";
-    let pen = false;
+    const runs = [[]];
     series.forEach((v, i) => {
       if (v == null) {
-        if (broken) pen = false;
+        if (broken && runs[runs.length - 1].length) runs.push([]);
         return;
       }
-      d += `${pen ? "L" : "M"}${x(i).toFixed(2)} ${y(v).toFixed(2)} `;
-      pen = true;
+      runs[runs.length - 1].push([x(i), y(v)]);
     });
-    return d.trim();
+    return runs.filter((r) => r.length > 1).map(curve).join(" ");
   };
 
   const indexAt = (clientX) => {
@@ -63,28 +100,23 @@ export default function TrendScrubber({
 
   const line = kind === "line" ? path(values) : "";
 
-  // The gap between this year and the same months a year earlier, split where
-  // the lines cross: one shape for months above last year, one for below.
-  const gap = { up: "", down: "" };
-  if (kind === "line" && prior) {
-    const tri = (pts, up) => {
-      gap[up ? "up" : "down"] += `M${pts.map((q) => `${q[0].toFixed(2)} ${q[1].toFixed(2)}`).join(" L")} Z `;
-    };
-    for (let i = 0; i < n - 1; i++) {
-      const [v0, v1, p0, p1] = [values[i], values[i + 1], prior[i], prior[i + 1]];
-      if ([v0, v1, p0, p1].some((v) => v == null)) continue;
-      const a0 = [x(i), y(v0)], a1 = [x(i + 1), y(v1)], b0 = [x(i), y(p0)], b1 = [x(i + 1), y(p1)];
-      const d0 = v0 - p0, d1 = v1 - p1;
-      if (d0 * d1 >= 0) {
-        if (d0 + d1 !== 0) tri([a0, a1, b1, b0], d0 + d1 > 0);
-      } else {
-        const t = d0 / (d0 - d1);
-        const c = [a0[0] + t * (a1[0] - a0[0]), a0[1] + t * (a1[1] - a0[1])];
-        tri([a0, c, b0], d0 > 0);
-        tri([c, a1, b1], d1 > 0);
-      }
+  // The gap to a year earlier, at the month being read: a bar between the two
+  // lines and a plain-words tag ("$25k below a year earlier").
+  let gap = null;
+  if (kind === "line" && prior && formatExtreme && values[shown] != null && prior[shown] != null) {
+    const diff = values[shown] - prior[shown];
+    if (diff !== 0) {
+      const [ya, yb] = [y(values[shown]), y(prior[shown])];
+      gap = {
+        up: diff > 0,
+        top: Math.min(ya, yb),
+        height: Math.abs(ya - yb),
+        priorY: yb,
+        text: `${formatExtreme(Math.abs(diff))} ${diff > 0 ? "above" : "below"} a year earlier`,
+      };
     }
   }
+  const ticks = kind === "line" && formatExtreme && hi > lo ? guides(lo, hi) : [];
 
   // 12-month high and low, among complete months only (the partial current
   // month can be an extreme on a handful of sales).
@@ -102,7 +134,7 @@ export default function TrendScrubber({
   const lastIdx = n - 1 - [...values].reverse().findIndex((v) => v != null);
 
   return (
-    <div className={`scrub scrub-${kind}`} style={{ "--scrub": color }}>
+    <div className={`scrub scrub-${kind}${ticks.length ? " has-scale" : ""}`} style={{ "--scrub": color }}>
       <div
         ref={ref}
         className="scrub-plot"
@@ -119,23 +151,23 @@ export default function TrendScrubber({
         onBlur={() => onActive(null)}
         onKeyDown={onKey}
       >
+        {ticks.map((t) => (
+          <span key={t} className="scrub-guide" style={{ top: `${y(t)}%` }} aria-hidden="true">
+            <b>{formatExtreme(t)}</b>
+          </span>
+        ))}
         {kind === "line" ? (
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id={`fill-${id}`} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor={color} stopOpacity="0.42" />
+                <stop offset="0%" stopColor={color} stopOpacity="0.38" />
+                <stop offset="70%" stopColor={color} stopOpacity="0.06" />
                 <stop offset="100%" stopColor={color} stopOpacity="0" />
               </linearGradient>
             </defs>
+            <path d={`${line} L ${x(lastIdx)} 100 L ${x(first)} 100 Z`} fill={`url(#fill-${id})`} />
             {prior && <path className="scrub-prior" d={path(prior, true)} vectorEffect="non-scaling-stroke" />}
-            {prior ? (
-              <>
-                <path className="scrub-gap up" d={gap.up} />
-                <path className="scrub-gap down" d={gap.down} />
-              </>
-            ) : (
-              <path d={`${line} L ${x(lastIdx)} 100 L ${x(first)} 100 Z`} fill={`url(#fill-${id})`} />
-            )}
+            <path className="scrub-glow" d={line} vectorEffect="non-scaling-stroke" />
             <path className="scrub-line" d={line} vectorEffect="non-scaling-stroke" />
           </svg>
         ) : (
@@ -162,7 +194,26 @@ export default function TrendScrubber({
         {kind === "line" && values[shown] != null && (
           <>
             <span className="scrub-cursor" style={{ left: `${x(shown)}%` }} />
-            <span className="scrub-dot" style={{ left: `${x(shown)}%`, top: `${y(values[shown])}%` }} />
+            {gap && (
+              <>
+                <span
+                  className={`scrub-gapbar ${gap.up ? "up" : "down"}`}
+                  style={{ left: `${x(shown)}%`, top: `${gap.top}%`, height: `${gap.height}%` }}
+                />
+                <span className="scrub-dot prior" style={{ left: `${x(shown)}%`, top: `${gap.priorY}%` }} />
+                <span
+                  className={`scrub-tag ${gap.up ? "up" : "down"}${x(shown) > 50 ? " left" : ""}`}
+                  style={{ left: `${x(shown)}%`, top: `${gap.top + gap.height / 2}%` }}
+                  aria-hidden="true"
+                >
+                  {gap.text}
+                </span>
+              </>
+            )}
+            <span
+              className={`scrub-dot${active == null ? " rest" : ""}`}
+              style={{ left: `${x(shown)}%`, top: `${y(values[shown])}%` }}
+            />
           </>
         )}
       </div>

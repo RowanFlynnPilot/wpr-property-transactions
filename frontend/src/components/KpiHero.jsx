@@ -381,11 +381,7 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
             <div className="kpi-lead-legend" aria-hidden="true">
               <span className="lg-now">{five ? "Past 5 years, by month" : "Past 12 months"}</span>
               {hasPriorLine && (
-                <>
-                  <span className="lg-prior">A year earlier</span>
-                  <span className="lg-up">Above it</span>
-                  <span className="lg-down">Below it</span>
-                </>
+<span className="lg-prior">Same months a year earlier</span>
               )}
               <span className="lg-hint">Move across the chart to read any month</span>
             </div>
