@@ -1,11 +1,12 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import TrendScrubber from "./TrendScrubber.jsx";
+import { track } from "../lib/analytics.js";
 import Sparkline from "./Sparkline.jsx";
 import { money, moneyCompact, monthLong, monthName, fmtPct, muniLabel, shortMuni } from "../lib/format.js";
 import { matchesUse } from "../lib/use.js";
 import { useCountUp } from "../lib/useCountUp.js";
 import { TEAL, TEAL_BRIGHT, AMBER } from "../lib/palette.js";
-import { latestCompleteIndex, yoyChange, momChange, MIN_YOY_SALES } from "../lib/history.js";
+import { latestCompleteIndex, yoyChange, momChange, floorChange, MIN_YOY_SALES } from "../lib/history.js";
 
 // The pop-out charts are the only part of the hero that needs recharts; load
 // them when a card is expanded rather than with the page.
@@ -161,6 +162,8 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
   // Month under the pointer on each scrubbable chart; null = at rest.
   const [medAt, setMedAt] = useState(null);
   const [salesAt, setSalesAt] = useState(null);
+  // Lead chart period: the trailing year (with last year's line) or all five years.
+  const [range, setRange] = useState("1y");
   const detailRef = useRef(null);
 
   const stats = useMemo(() => {
@@ -187,6 +190,18 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
       totalSales: cnt.reduce((a, b) => a + (b || 0), 0),
       latestLabel: monthLong(months[last]),
     };
+  }, [history, useGroup, geoKey]);
+
+  // The five-year series for the same scope; offered once the file reaches back
+  // meaningfully further than the two years the 1-year view already uses.
+  const long = useMemo(() => {
+    const f = history?.full;
+    if (!f) return null;
+    const med = f.series[useGroup]?.[geoKey] ?? [];
+    const cnt = f.counts[useGroup]?.[geoKey] ?? [];
+    const last = latestCompleteIndex(f.months, med);
+    if (last < 0 || med.filter((v) => v != null).length <= 24) return null;
+    return { months: f.months, med, cnt, last };
   }, [history, useGroup, geoKey]);
 
   // Live 30-day feed scoped to the current county + use selection.
@@ -248,14 +263,38 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
 
   const topCommunity = communities[0];
 
-  // The month the lead card is reading out: under the pointer, else the latest
-  // complete month.
-  const m = medAt ?? stats.last;
+  // The lead card reads from one of two series: the trailing year or five years.
+  const five = range === "5y" && long != null;
+  const v = five ? long : stats;
+  // The month being read out: under the pointer, else the latest complete month.
+  const m = medAt ?? v.last;
   // A line needs two comparable months in a row; a lone one draws nothing.
-  const hasPriorLine = stats.prior.some((v, i) => v != null && stats.prior[i + 1] != null);
-  const mMed = stats.med[m];
-  const mYoy = mMed == null ? null : yoyChange(history, useGroup, geoKey, m);
-  const mMom = mMed == null ? null : momChange(history, useGroup, geoKey, m);
+  const hasPriorLine = !five && stats.prior.some((p, i) => p != null && stats.prior[i + 1] != null);
+  const mMed = v.med[m];
+  const mYoy =
+    mMed == null ? null : five ? floorChange(v.med, v.cnt, m, m - 12) : yoyChange(history, useGroup, geoKey, m);
+  const mMom =
+    mMed == null ? null : five ? floorChange(v.med, v.cnt, m, m - 1) : momChange(history, useGroup, geoKey, m);
+  // Five-year view: the change from the SAME calendar month in the earliest year
+  // that clears the sales floor (same month, so the season cancels out).
+  let longBase = -1;
+  if (five && mMed != null) {
+    for (let b = m % 12; b < m - 12; b += 12) {
+      if (floorChange(v.med, v.cnt, m, b) != null) {
+        longBase = b;
+        break;
+      }
+    }
+  }
+  const mLong = longBase < 0 ? null : floorChange(v.med, v.cnt, m, longBase);
+  const arrow = (x) => `${x >= 0 ? "▲" : "▼"} ${fmtPct(x).replace(/[+−-]/, "")}`;
+  const restNote =
+    five && mLong != null
+      ? `${scopeName}'s ${useWord}median sale price is ${mLong >= 0 ? "up" : "down"} ${fmtPct(mLong).replace(
+          /[+−-]/,
+          ""
+        )} from ${monthLong(v.months[longBase])} — ${money(mMed)} in ${monthLong(v.months[m])}.`
+      : trend;
 
   return (
     <section className="kpi" aria-label="Market summary">
@@ -268,57 +307,79 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
               {use !== "Overall" && <span className="kpi-use">{use}</span>}
             </div>
             <div className="kpi-label">
-              Median {useWord}sale price · {monthLong(stats.months[m])}
-              {m > stats.last && <span className="partial-tag"> · partial month</span>}
+              Median {useWord}sale price · {monthLong(v.months[m])}
+              {m > v.last && <span className="partial-tag"> · partial month</span>}
             </div>
             <div className="kpi-lead-value">
               {mMed == null ? "—" : medAt == null ? <MoneyValue target={mMed} /> : money(mMed)}
             </div>
             <div className="kpi-meta">
-              {mYoy != null && (
-                <span className={`kpi-chip ${mYoy >= 0 ? "up" : "down"}`}>
-                  {mYoy >= 0 ? "▲" : "▼"} {fmtPct(mYoy).replace(/[+−-]/, "")} vs. a year earlier
+              {mLong != null && (
+                <span className={`kpi-chip ${mLong >= 0 ? "up" : "down"}`}>
+                  {arrow(mLong)} vs. {monthLong(v.months[longBase])}
                 </span>
               )}
-              {mYoy == null && mMed != null && (
+              {mYoy != null && (
+                <span className={`kpi-chip ${five ? "quiet" : mYoy >= 0 ? "up" : "down"}`}>
+                  {arrow(mYoy)} vs. a year earlier
+                </span>
+              )}
+              {mYoy == null && mLong == null && mMed != null && (
                 <span className="kpi-chip quiet">
                   Too few sales to compare with {mMom == null ? "earlier months" : "a year earlier"}
                 </span>
               )}
-              {mMom != null && (
-                <span className="kpi-chip quiet">
-                  {mMom >= 0 ? "▲" : "▼"} {fmtPct(mMom).replace(/[+−-]/, "")} vs. prior month
-                </span>
-              )}
-              {mMom == null && mYoy != null && m > 0 && (
+              {!five && mMom != null && <span className="kpi-chip quiet">{arrow(mMom)} vs. prior month</span>}
+              {!five && mMom == null && mYoy != null && m > 0 && (
                 <span className="kpi-chip quiet">Too few sales to compare with prior month</span>
               )}
             </div>
             <p className="kpi-lead-note">
               {medAt == null
-                ? trend
-                : `${(stats.cnt[m] ?? 0).toLocaleString()} sales recorded` +
-                  (stats.prior[m] != null ? ` · ${money(stats.prior[m])} a year earlier` : "")}
+                ? restNote
+                : `${(v.cnt[m] ?? 0).toLocaleString()} sales recorded` +
+                  (!five && stats.prior[m] != null ? ` · ${money(stats.prior[m])} a year earlier` : "")}
             </p>
           </div>
           <div className="kpi-lead-chart">
+            {long && (
+              <div className="kpi-range" role="group" aria-label="Chart period">
+                {[["1y", "1 year"], ["5y", "5 years"]].map(([id, label]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={range === id}
+                    className={range === id ? "on" : ""}
+                    onClick={() => {
+                      setMedAt(null);
+                      setRange(id);
+                      track("Chart Period", { period: id });
+                    }}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
             <TrendScrubber
+              key={five ? "5y" : "1y"}
               kind="line"
-              values={stats.med}
+              values={v.med}
               prior={hasPriorLine ? stats.prior : null}
-              labels={stats.months.map((k) => monthName(k))}
+              // Five years: a label at each January; one year: every month.
+              labels={v.months.map((k) => (five ? (k.endsWith("-01") ? k.slice(0, 4) : "") : monthName(k)))}
               active={medAt}
               onActive={setMedAt}
-              restIndex={stats.last}
+              restIndex={v.last}
               color={TEAL_BRIGHT}
               formatExtreme={moneyCompact}
               ariaLabel={`Median ${useWord}sale price by month, ${scopeName}`}
               describe={(i) =>
-                `${monthLong(stats.months[i])}: ${stats.med[i] == null ? "no sales" : money(stats.med[i])}`
+                `${monthLong(v.months[i])}: ${v.med[i] == null ? "no sales" : money(v.med[i])}`
               }
             />
             <div className="kpi-lead-legend" aria-hidden="true">
-              <span className="lg-now">Past 12 months</span>
+              <span className="lg-now">{five ? "Past 5 years, by month" : "Past 12 months"}</span>
               {hasPriorLine && (
                 <>
                   <span className="lg-prior">A year earlier</span>

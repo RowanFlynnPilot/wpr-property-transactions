@@ -9,7 +9,7 @@
     the published feed silently fell behind - so the scrape lives here instead.
 
     Refreshes data/transactions.json (the 30-day feed) and, unless -FeedOnly,
-    data/price_history.json + data/muni_medians.json (the 12-month trend, which
+    data/price_history.json + data/muni_medians.json + data/muni_history.json (the trend, which
     drives the headline median). Pushing to main triggers the Pages deploy
     automatically - do NOT add [skip ci] to these commits.
 

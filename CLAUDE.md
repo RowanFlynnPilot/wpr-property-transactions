@@ -235,9 +235,13 @@ wpr-property-transactions/
 │   ├── transactions.json     # static 30-day feed, committed, read by frontend
 │   ├── weekly_summary.json   # last 7 recorded days: numbers, top 5 sales, a ready-to-run
 │   │                         #   paragraph — for the newsletter (not yet wired into wpr-newsletter)
-│   ├── price_history.json    # 24-mo medians+counts (All/Residential/Commercial x county);
-│   │                         #   the frontend shows the trailing 12 and uses the earlier 12
-│   │                         #   for true year-over-year (lib/history.js:trailingYear)
+│   ├── price_history.json    # 60-mo (five years — all DOR publishes) medians+counts
+│   │                         #   (All/Residential/Commercial x county); the frontend shows
+│   │                         #   the trailing 12, uses the 12 before for true year-over-year
+│   │                         #   (lib/history.js:trailingYear) and offers a 5-year view
+│   ├── muni_history.json     # per-municipality single-family price lists for all 60
+│   │                         #   months (prices only): the map time-lapse and the
+│   │                         #   "Your town" report card (lib/muniHistory.js)
 │   └── muni_medians.json     # per-municipality single-family 12-mo medians + counts
 │                             #   (+ per-month price lists — prices only — so trailing
 │                             #   medians recompute from raw prices; consumed by
@@ -262,7 +266,8 @@ wpr-property-transactions/
 │       │                     #   TrendScrubber (SVG-only scrubbable KPI chart), MarketMix,
 │       │                     #   PriceFall + PriceStrip (Market tab: one dot per sale, "compare a price"),
 │       │                     #   DayStrip (sales per recorded day; sets the `day` filter),
-│       │                     #   BuyerMix (buyer-type share per county)
+│       │                     #   BuyerMix (buyer-type share per county),
+│       │                     #   CommunityCard ("Your town" tab: one community's home prices)
 │       ├── lib/              # format.js, use.js, wpr-logo.js, sponsor.js,
 │       │                     #   municipalities.js (generated), useCountUp.js, embed.js
 │       └── styles/           # tokens.css (design tokens) + app.css
@@ -273,6 +278,17 @@ wpr-property-transactions/
     ├── test.yml              # pytest on push
     └── deploy.yml            # build + publish to GitHub Pages
 ```
+
+**Community figures are 12-month windows, never single months** (2026-12-14): a
+town sells too few homes in a month for a median. `lib/muniHistory.js` pools each
+community's single-family prices over 12 months ending at each month; a typical
+price needs 10 sales in the window (`MIN_TYPICAL_SALES`), and any percentage change
+needs 50 in both windows — the same `MIN_YOY_SALES` floor as everywhere else.
+
+`history.py` rewrites all three history files after every month it pulls and works
+newest-first, so the five-year backfill (60 months x 6 counties, hours of
+downloads) resumes where it stopped: a month absent from `muni_history.json` is a
+month still to pull. Weekly runs re-pull only the trailing 2 months.
 
 The history pipeline is separate from the weekly feed: `history.py` pulls each
 (county, month) individually — TAP caps a search at 1000 rows, so a 12-month pull would
@@ -318,7 +334,9 @@ Matched to wausaupilotandreview.com (2026-07-04 brand pass):
   with fewer than 3 sales stay grey (a median of one or two sales is not typical).
 - **Tabbed layout (2026-12-10):** headline + KPI cards, then tabs — **Sales**
   (search, filters, the transaction list; the default), **Market trends** (biggest
-  deals, charts, share image), **Map**. The live WordPress embed is a 1,200px
+  deals, charts, share image), **Your town** (pick a community: its typical home
+  price, 5-year line, rank, share image), **Map** (last 30 days, or a playable
+  time-lapse of home prices). The live WordPress embed is a 1,200px
   scrolling frame in a ~570-750px column, so as one long page the list sat ~15
   screens down. Keep the list one scroll from the top; new sections go in a tab.
 - **Linkable views:** filters, sort and tab mirror into the URL hash

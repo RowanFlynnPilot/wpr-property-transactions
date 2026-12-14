@@ -71,3 +71,38 @@ def test_municipality_names_with_commas_round_trip():
     rows = muni_median_rows(["2026-06"], {"2026-06": lists})
     assert rows[0]["municipality"] == "Marathon City, Village of"
     assert rows[0]["county"] == "Marathon"
+
+
+def test_write_checkpoints_all_three_files(tmp_path, monkeypatch):
+    """_write runs after every pulled month, so an interrupted backfill resumes:
+    only months actually pulled appear in muni_history.json (absence = pull it),
+    and muni_medians.json stays the trailing-year slice."""
+    import json
+    from datetime import date
+    from scraper import config, history
+
+    monkeypatch.setattr(config, "HISTORY_OUTPUT_PATH", tmp_path / "price_history.json")
+    monkeypatch.setattr(config, "MUNI_HISTORY_OUTPUT_PATH", tmp_path / "muni_history.json")
+    monkeypatch.setattr(config, "MUNI_MEDIANS_OUTPUT_PATH", tmp_path / "muni_medians.json")
+    months = history._month_keys(date(2026, 12, 14), 14)
+    cell = {"median": 200000, "count": 60}
+    price = {"2026-12": {g: {"Region": cell} for g in history.USE_GROUPS}}
+    muni = {"2026-12": {"Marathon|Wausau, City of": [150000, 250000]},
+            "2025-11": {"Marathon|Wausau, City of": [100000]}}
+    history._write(date(2026, 12, 14), months, price, muni)
+
+    ph = json.loads((tmp_path / "price_history.json").read_text(encoding="utf-8"))
+    assert ph["months"] == months
+    assert ph["series"]["All"]["Region"][-1] == 200000
+    assert ph["series"]["All"]["Region"][0] is None and ph["counts"]["All"]["Region"][0] == 0
+
+    mh = json.loads((tmp_path / "muni_history.json").read_text(encoding="utf-8"))
+    assert mh["months"] == ["2025-11", "2026-12"]
+    monkeypatch.setattr(config, "MUNI_HISTORY_OUTPUT_PATH", tmp_path / "muni_history.json")
+    assert set(history._load_existing_muni()) == {"2025-11", "2026-12"}
+
+    mm = json.loads((tmp_path / "muni_medians.json").read_text(encoding="utf-8"))
+    assert mm["months"] == months[-12:]  # 2025-11 is outside the trailing year
+    assert mm["municipalities"] == [
+        {"county": "Marathon", "municipality": "Wausau, City of", "median": 200000, "count": 2}
+    ]

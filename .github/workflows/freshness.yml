@@ -32,7 +32,7 @@ jobs:
           max_age_days=8
           today=$(TZ=America/Chicago date +%F)   # generated_on is the refresh machine's Central date
           stale=false
-          for f in data/transactions.json data/price_history.json data/muni_medians.json; do
+          for f in data/transactions.json data/price_history.json data/muni_medians.json data/muni_history.json; do
             generated=$(jq -er .generated_on "$f")
             age=$(( ($(date -ud "$today" +%s) - $(date -ud "$generated" +%s)) / 86400 ))
             echo "$f: generated $generated ($age days old)"

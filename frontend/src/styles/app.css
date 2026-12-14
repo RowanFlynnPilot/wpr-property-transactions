@@ -2655,3 +2655,366 @@ h2 {
   color: #666;
   overflow-wrap: anywhere;
 }
+
+/* Lead chart period switch (1 year / 5 years) */
+.kpi-range {
+  display: inline-flex;
+  margin-bottom: 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.kpi-range button {
+  padding: 0.22rem 0.75rem;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.75);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.kpi-range button.on {
+  background: #fff;
+  color: #111;
+}
+.kpi-range button:focus-visible {
+  outline: 2px solid var(--wpr-teal-bright);
+  outline-offset: -2px;
+}
+
+/* --- Your town: community report card ------------------------------------ */
+.town h2 {
+  margin-top: 0;
+}
+.town-intro {
+  max-width: 44rem;
+}
+.town-status {
+  padding: 2rem 0;
+  color: #666;
+}
+.town-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+.town-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #555;
+}
+.town-pick select {
+  min-width: min(20rem, 100%);
+  padding: 0.55rem 0.6rem;
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  border: 1px solid var(--wpr-ink);
+  background: #fff;
+  color: var(--wpr-ink);
+}
+.town-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.town-btn,
+.town-quick button {
+  padding: 0.5rem 0.85rem;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.88rem;
+  border: 1px solid var(--wpr-ink);
+  background: #fff;
+  color: var(--wpr-ink);
+  cursor: pointer;
+}
+.town-btn:hover,
+.town-quick button:hover {
+  background: var(--wpr-ink);
+  color: #fff;
+}
+.town-btn:focus-visible,
+.town-quick button:focus-visible,
+.town-pick select:focus-visible {
+  outline: 2px solid var(--wpr-teal);
+  outline-offset: 2px;
+}
+.town-quick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: #555;
+}
+.town-quick button {
+  padding: 0.3rem 0.65rem;
+  font-size: 0.82rem;
+  border-color: var(--wpr-rule);
+}
+.town-poster {
+  color: #fff;
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(74, 171, 167, 0.28), transparent 55%),
+    radial-gradient(90% 120% at 0% 100%, rgba(58, 134, 124, 0.22), transparent 60%),
+    #111;
+  border-top: 3px solid var(--wpr-teal-bright);
+  box-shadow: var(--shadow-lg);
+  padding: 0 1.6rem 1.1rem;
+}
+.town-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 -1.6rem 1.3rem;
+  padding: 0.6rem 1.6rem;
+  background: #fff;
+  color: var(--wpr-ink);
+}
+.town-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+.town-mark {
+  height: 30px;
+  flex: none;
+}
+.town-logo {
+  height: 24px;
+  min-width: 0;
+  max-width: 100%;
+  object-fit: contain;
+}
+.town-tag {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--wpr-teal-dark, #2b655d);
+}
+.town-poster .town-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 4.5vw, 2.6rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: #fff;
+}
+.town-county {
+  margin-top: 0.25rem;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--wpr-teal-bright);
+}
+.town-main {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 1.5rem;
+  align-items: end;
+  margin-top: 1.3rem;
+}
+.town-poster .kpi-label {
+  color: rgba(255, 255, 255, 0.7);
+  padding-right: 0;
+}
+.town-value {
+  margin: 0.2rem 0 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.3rem, 7vw, 3.6rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.town-poster .kpi-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.town-poster .kpi-chip {
+  white-space: normal;
+}
+.town-note {
+  margin: 0.9rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+}
+.town-chart .scrub-plot {
+  height: 170px;
+}
+.town-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 1rem 1.25rem;
+  margin: 1.4rem 0 0;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+.town-facts div {
+  min-width: 0;
+}
+.town-facts dt {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+.town-facts dd {
+  margin: 0.2rem 0 0.15rem;
+  font-family: var(--font-data);
+  font-weight: 700;
+  font-size: 1.35rem;
+}
+.town-facts dd span {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.7);
+}
+.town-facts small {
+  display: block;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.7);
+}
+.town-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-top: 1.2rem;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.6);
+}
+@media (max-width: 880px) {
+  .town-main {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .town-poster {
+    padding: 0 1.1rem 1rem;
+  }
+  .town-top {
+    margin: 0 -1.1rem 1.1rem;
+    padding: 0.55rem 1.1rem;
+  }
+  .town-chart .scrub-plot {
+    height: 140px;
+  }
+  .tabs .tab {
+    padding-left: 0.3rem;
+    padding-right: 0.3rem;
+  }
+}
+
+/* --- Map: view switch and time-lapse ------------------------------------- */
+.map-modes {
+  display: inline-flex;
+  margin: 0.2rem 0 0.7rem;
+  border: 1px solid var(--wpr-ink);
+}
+.map-modes button {
+  padding: 0.4rem 0.85rem;
+  border: 0;
+  background: #fff;
+  color: var(--wpr-ink);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+.map-modes button.on {
+  background: var(--wpr-ink);
+  color: #fff;
+}
+.map-modes button:focus-visible,
+.map-play:focus-visible {
+  outline: 2px solid var(--wpr-teal);
+  outline-offset: 2px;
+}
+.map-lapse {
+  display: grid;
+  grid-template-columns: auto minmax(8rem, 1fr);
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+  margin: 0.4rem 0 0.8rem;
+}
+.map-play {
+  min-width: 6.2rem;
+  padding: 0.5rem 0.8rem;
+  border: 0;
+  background: var(--wpr-teal);
+  color: #fff;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.map-lapse input[type="range"] {
+  width: 100%;
+  accent-color: var(--wpr-teal);
+}
+.map-period {
+  grid-column: 1 / -1;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 1rem;
+}
+.map-period small {
+  display: block;
+  font-family: var(--font-data);
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: #555;
+}
+.map-wrap {
+  position: relative;
+}
+.map-year {
+  position: absolute;
+  z-index: 500;
+  top: 0.4rem;
+  right: 0.7rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 9vw, 4.5rem);
+  line-height: 1;
+  color: rgba(17, 17, 17, 0.55);
+  pointer-events: none;
+}
+.map-wrap.lapse path.leaflet-interactive {
+  transition: fill 0.35s ease, fill-opacity 0.35s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-wrap.lapse path.leaflet-interactive {
+    transition: none;
+  }
+}
+@media (max-width: 880px) {
+  .town-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

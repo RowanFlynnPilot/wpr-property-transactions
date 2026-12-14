@@ -39,7 +39,7 @@ HISTORY_MONTHS = 12
 # year-over-year change (same month last year) instead of comparing against the
 # first month of a 12-month window, which mostly measures the season. The muni
 # artifact stays at HISTORY_MONTHS: wpr-finance-tools reads it as a trailing year.
-PRICE_HISTORY_MONTHS = 24
+PRICE_HISTORY_MONTHS = 60  # DOR publishes five years; the frontend offers 1Y / 5Y views
 HISTORY_REFRESH_MONTHS = 2
 HISTORY_OUTPUT_PATH = Path(__file__).resolve().parent.parent / "data" / "price_history.json"
 
@@ -51,6 +51,11 @@ HISTORY_OUTPUT_PATH = Path(__file__).resolve().parent.parent / "data" / "price_h
 # cannot be recombined. Consumers (e.g. wpr-finance-tools) apply their own
 # sample-size threshold; every row carries its count.
 MUNI_MEDIANS_OUTPUT_PATH = Path(__file__).resolve().parent.parent / "data" / "muni_medians.json"
+# Per-municipality single-family price lists for EVERY month of the price-history
+# window (prices only). Source of the map time-lapse and the community report card;
+# muni_medians.json above is its trailing-year slice, kept separate because
+# wpr-finance-tools reads that file as exactly one year.
+MUNI_HISTORY_OUTPUT_PATH = Path(__file__).resolve().parent.parent / "data" / "muni_history.json"
 
 # --- Browser --------------------------------------------------------------
 USER_AGENT = (

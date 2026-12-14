@@ -23,6 +23,7 @@ import MarketMix from "./components/MarketMix.jsx";
 // code-split: the initial bundle excludes Leaflet and the map chunk streams in
 // after first paint, behind a placeholder that reserves its height.
 const MunicipalityMap = lazy(() => import("./components/MunicipalityMap.jsx"));
+import CommunityCard from "./components/CommunityCard.jsx";
 // Same for the chart sections: recharts is the single biggest dependency (~116 KB
 // gzipped) and none of it is visible on arrival, so it loads as the reader scrolls
 // toward it (LoadWhenVisible) instead of with the page.
@@ -49,6 +50,7 @@ const DEFAULT_SORT = { key: "sale_price", dir: "desc" };
 const TABS = [
   { id: "sales", label: "Sales" },
   { id: "market", label: "Market trends" },
+  { id: "town", label: "Your town" },
   { id: "map", label: "Map" },
 ];
 const TAB_IDS = TABS.map((t) => t.id);
@@ -115,8 +117,10 @@ export default function App() {
   // across counties, so a community filter is only meaningful within one.
   const municipalities = useMemo(() => {
     const scoped = filters.county ? all.filter((r) => r.county === filters.county) : all;
-    return [...new Set(scoped.map((r) => r.municipality))].sort();
-  }, [all, filters.county]);
+    // The selected community stays listed even with no sales in the feed (it can be
+    // picked on the Your-town tab from five years of history).
+    return [...new Set([...scoped.map((r) => r.municipality), ...(filters.municipality ? [filters.municipality] : [])])].sort();
+  }, [all, filters.county, filters.municipality]);
 
   // Filtering is layered: base (non-geographic) -> + county -> + municipality.
   // Each viz reads the layer that keeps it useful: the county chart sees all
@@ -366,6 +370,19 @@ export default function App() {
         </div>
       )}
 
+      {tab === "town" && (
+        <div role="tabpanel" id="panel-town" aria-labelledby="tab-town">
+          <CommunityCard
+            county={filters.county}
+            municipality={filters.municipality}
+            onSelect={(t) =>
+              setFilters((f) => (t ? { ...f, county: t.county, municipality: t.muni } : { ...f, municipality: "" }))
+            }
+            onSeeSales={() => setTab("sales")}
+          />
+        </div>
+      )}
+
       {tab === "map" && (
         <div role="tabpanel" id="panel-map" aria-labelledby="tab-map">
           <LoadWhenVisible minHeight={500} label="Loading map…">
@@ -373,6 +390,10 @@ export default function App() {
               records={filteredNoMuni}
               selectedKey={selectedKey}
               onSelect={selectMapPoint}
+              onOpenTown={(county, muni) => {
+                setFilters((f) => ({ ...f, county, municipality: muni }));
+                setTab("town");
+              }}
             />
           </LoadWhenVisible>
         </div>

@@ -1,7 +1,8 @@
-"""Build the rolling monthly aggregates from (county, month) pulls: 24 months of
-price history (so year-over-year is real) and a trailing 12 for the muni artifact.
+"""Build the rolling monthly aggregates from (county, month) pulls: five years of
+price history (so year-over-year and the long trend are real), per-municipality
+price lists for the same window, and a trailing 12 for the muni-medians artifact.
 
-Two artifacts, one pull path:
+Three artifacts, one pull path:
 
   data/price_history.json — monthly-median trend (medians + counts, no addresses
   or names) for the frontend trend chart and KPIs. Three use groups so the
@@ -16,10 +17,15 @@ Two artifacts, one pull path:
   from raw prices; monthly medians cannot be recombined. Every median row carries
   its count — consumers apply their own sample-size threshold.
 
+  data/muni_history.json — the same per-month single-family price lists for the
+  whole price-history window, for the map time-lapse and the community report
+  card. muni_medians.json is its trailing-year slice.
+
 TAP caps a search at 1000 returns, so each (county, month) is pulled separately
 and bucketed. Runs are incremental — the trailing HISTORY_REFRESH_MONTHS plus any
-month missing from EITHER committed artifact are re-pulled; the first run after
-adding the muni artifact backfills the full window (~72 pulls).
+month missing from muni_history.json are re-pulled. All three files are rewritten
+after EVERY month, so a long backfill (60 months x 6 counties is hours of
+downloads) that dies part-way resumes where it stopped instead of starting over.
 
     python -m scraper.history
 """
@@ -154,46 +160,27 @@ def _pull_month(key: str, today: date, tmp_dir: Path) -> tuple[dict, dict]:
     print(f"  {key}: All={entry['All']['Region']['count']} "
           f"Res={entry['Residential']['Region']['count']} "
           f"Com={entry['Commercial']['Region']['count']} "
-          f"munis={len(muni_prices)}")
+          f"munis={len(muni_prices)}", flush=True)
     return entry, muni_prices
 
 
 def _load_existing_muni() -> dict:
-    """Committed muni artifact -> {month: {"County|Municipality": [prices]}}."""
-    path = config.MUNI_MEDIANS_OUTPUT_PATH
+    """Committed muni history -> {month: {"County|Municipality": [prices]}}.
+    Only months that were actually pulled are present, which is what makes a
+    month's absence mean "pull it"."""
+    path = config.MUNI_HISTORY_OUTPUT_PATH
     if not path.exists():
         return {}
     return json.loads(path.read_text(encoding="utf-8")).get("monthly_prices", {})
 
 
-def build() -> None:
-    today = date.today()
-    months = _month_keys(today, config.PRICE_HISTORY_MONTHS)
-    muni_months = months[-config.HISTORY_MONTHS:]
-    existing = _load_existing()
-    existing_muni = _load_existing_muni()
-    refresh = (
-        set(months[-config.HISTORY_REFRESH_MONTHS:])
-        | {m for m in months if m not in existing}
-        | {m for m in muni_months if m not in existing_muni}
-    )
-
-    print(f"History window {months[0]}..{months[-1]}; "
-          f"pulling {len(refresh)} month(s) x {len(config.COUNTIES)} counties, "
-          f"reusing {len(months) - len(refresh)} from file")
-
-    fresh: dict[str, dict] = {}
-    fresh_muni: dict[str, dict] = {}
-    with tempfile.TemporaryDirectory() as tmp:
-        tmp_dir = Path(tmp)
-        for key in sorted(refresh):
-            fresh[key], fresh_muni[key] = _pull_month(key, today, tmp_dir)
-
+def _write(today: date, months: list[str], price: dict, muni: dict) -> None:
+    """Write all three artifacts from {month: aggregates} and {month: price lists}."""
     geo_keys = ["Region", *config.COUNTIES]
     series = {g: {k: [] for k in geo_keys} for g in USE_GROUPS}
     counts = {g: {k: [] for k in geo_keys} for g in USE_GROUPS}
     for month in months:
-        src = fresh.get(month) or existing.get(month) or {}
+        src = price.get(month) or {}
         for g in USE_GROUPS:
             gsrc = src.get(g, {})
             for k in geo_keys:
@@ -201,21 +188,29 @@ def build() -> None:
                 series[g][k].append(cell["median"])
                 counts[g][k].append(cell["count"])
 
-    payload = {
+    config.HISTORY_OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    config.HISTORY_OUTPUT_PATH.write_text(json.dumps({
         "generated_on": today.isoformat(),
         "months": months,
         "counties": list(config.COUNTIES),
         "useGroups": USE_GROUPS,
         "series": series,
         "counts": counts,
-    }
-    config.HISTORY_OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    config.HISTORY_OUTPUT_PATH.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-    print(f"Wrote {len(months)}-month history ({len(USE_GROUPS)} use groups) to "
-          f"{config.HISTORY_OUTPUT_PATH}")
+    }, indent=2), encoding="utf-8")
 
-    monthly_prices = {m: (fresh_muni.get(m) or existing_muni.get(m) or {}) for m in muni_months}
-    muni_payload = {
+    have = [m for m in months if m in muni]
+    config.MUNI_HISTORY_OUTPUT_PATH.write_text(json.dumps({
+        "generated_on": today.isoformat(),
+        "use_group": "Single family",
+        "months": have,
+        "note": ("Per-municipality single-family sale prices by month (prices only). "
+                 "The final month is in progress until it closes."),
+        "monthly_prices": {m: muni[m] for m in have},
+    }, separators=(",", ":")), encoding="utf-8")
+
+    muni_months = months[-config.HISTORY_MONTHS:]
+    monthly_prices = {m: muni.get(m, {}) for m in muni_months}
+    config.MUNI_MEDIANS_OUTPUT_PATH.write_text(json.dumps({
         "generated_on": today.isoformat(),
         "use_group": "Single family",
         "months": muni_months,
@@ -225,11 +220,31 @@ def build() -> None:
                  "in progress until it closes."),
         "municipalities": muni_median_rows(muni_months, monthly_prices),
         "monthly_prices": monthly_prices,
-    }
-    config.MUNI_MEDIANS_OUTPUT_PATH.write_text(
-        json.dumps(muni_payload, indent=2), encoding="utf-8")
-    print(f"Wrote {len(muni_payload['municipalities'])} municipality medians to "
-          f"{config.MUNI_MEDIANS_OUTPUT_PATH}")
+    }, indent=2), encoding="utf-8")
+
+
+def build() -> None:
+    today = date.today()
+    months = _month_keys(today, config.PRICE_HISTORY_MONTHS)
+    price = {m: v for m, v in _load_existing().items() if m in months}
+    muni = {m: v for m, v in _load_existing_muni().items() if m in months}
+    refresh = set(months[-config.HISTORY_REFRESH_MONTHS:]) | {m for m in months if m not in muni}
+
+    print(f"History window {months[0]}..{months[-1]}; "
+          f"pulling {len(refresh)} month(s) x {len(config.COUNTIES)} counties, "
+          f"reusing {len(months) - len(refresh)} from file", flush=True)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        # Newest first: if a long backfill is interrupted, the recent months that
+        # every headline reads are already in place.
+        for key in sorted(refresh, reverse=True):
+            price[key], muni[key] = _pull_month(key, today, tmp_dir)
+            _write(today, months, price, muni)
+
+    print(f"Wrote {len(months)}-month history ({len(USE_GROUPS)} use groups) to "
+          f"{config.HISTORY_OUTPUT_PATH}; {len(muni)} months of municipality prices to "
+          f"{config.MUNI_HISTORY_OUTPUT_PATH}", flush=True)
 
 
 if __name__ == "__main__":

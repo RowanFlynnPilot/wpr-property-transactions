@@ -49,6 +49,8 @@ export function trailingYear(raw, span = 12) {
       series: cut(raw.series, start - span, n - span),
       counts: cut(raw.counts, start - span, n - span),
     },
+    // Every month in the file (five years), for the long view of the lead chart.
+    full: { months: raw.months, series: raw.series, counts: raw.counts },
   };
 }
 
@@ -70,4 +72,13 @@ export function momChange(history, group, geo, i) {
   const counts = history.counts[group]?.[geo] ?? [];
   if (Math.min(counts[i] ?? 0, counts[i - 1] ?? 0) < MIN_YOY_SALES) return null;
   return pctChange(history.series[group][geo][i], history.series[group][geo][i - 1]);
+}
+
+// The same floor for any two months of one series (used by the five-year view):
+// the change from month j to month i, or null when either month is missing or
+// has fewer than MIN_YOY_SALES sales.
+export function floorChange(series, counts, i, j) {
+  if (i < 0 || j < 0 || series[i] == null || series[j] == null) return null;
+  if (Math.min(counts[i] ?? 0, counts[j] ?? 0) < MIN_YOY_SALES) return null;
+  return pctChange(series[i], series[j]);
 }

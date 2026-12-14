@@ -10,6 +10,7 @@ on:
       - "frontend/**"
       - "data/transactions.json"
       - "data/price_history.json"
+      - "data/muni_history.json"
       - ".github/workflows/deploy.yml"
   workflow_dispatch: {}
 
