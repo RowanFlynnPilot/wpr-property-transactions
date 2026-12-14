@@ -1,13 +1,14 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { MapContainer, TileLayer, CircleMarker, Tooltip } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { median, money, muniLabel } from "../lib/format.js";
 import { MUNI_CENTROIDS, REGION_CENTER, REGION_ZOOM } from "../lib/municipalities.js";
-import { MAP_BREAKS, MAP_RAMP, MAP_THIN, INK } from "../lib/palette.js";
+import { MAP_BREAKS, MAP_RAMP, MAP_THIN, INK, MAP_LAPSE_STOPS, MAP_LAPSE_THIN, lapseColor } from "../lib/palette.js";
 import { moneyCompact } from "../lib/format.js";
 import ChartDataTable from "./ChartDataTable.jsx";
 import { loadMuniHistory, splitKey, MIN_TYPICAL_SALES } from "../lib/muniHistory.js";
-import { monthLong } from "../lib/format.js";
+import { monthLong, pctChange } from "../lib/format.js";
+import { LapseTimeline, LapseLeaders } from "./MapLapse.jsx";
 import { track } from "../lib/analytics.js";
 
 // Case-insensitive centroid index: DOR and Census disagree on some capitalization
@@ -31,8 +32,14 @@ function radiusFor(count, max) {
 const MIN_FOR_COLOR = 3;
 const fillFor = (p, floor) =>
   p.count < floor ? MAP_THIN : MAP_RAMP[MAP_BREAKS.filter((b) => p.medianPrice >= b).length];
-// Milliseconds each 12-month period stays on screen while the time-lapse plays.
+// Milliseconds the time-lapse spends on each 12-month period. Playback glides
+// between periods (sizes and colours are interpolated) unless the reader has
+// asked for reduced motion, in which case it steps.
 const FRAME_MS = 420;
+const LEADERS = 6; // busiest communities shown in the re-ranking list
+const lapseRadius = (count, max) => (count > 0 ? 3 + 24 * Math.sqrt(count / max) : 0);
+const LAPSE_GRADIENT = `linear-gradient(90deg, ${MAP_LAPSE_STOPS.map(([, c]) => c).join(", ")})`;
+const reducedMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 const LEGEND = MAP_RAMP.map((color, i) => ({
   color,
   label:
@@ -48,14 +55,20 @@ export default function MunicipalityMap({ records, selectedKey, onSelect, onOpen
   // "years" = single-family homes, one 12-month window at a time, playable.
   const [mode, setMode] = useState("recent");
   const [hist, setHist] = useState(null);
-  const [frame, setFrame] = useState(0);
+  // Playhead, in periods; fractional while playing so bubbles glide.
+  const [pos, setPos] = useState(0);
+  const posRef = useRef(0);
+  const go = (v) => {
+    posRef.current = v;
+    setPos(v);
+  };
   const [playing, setPlaying] = useState(false);
   useEffect(() => {
     let live = true;
     loadMuniHistory().then((d) => {
       if (!live || !d || d.frames.length < 2) return;
       setHist(d);
-      setFrame(d.frames.length - 1);
+      go(d.frames.length - 1);
     });
     return () => {
       live = false;
@@ -64,17 +77,31 @@ export default function MunicipalityMap({ records, selectedKey, onSelect, onOpen
   const lastFrame = hist ? hist.frames.length - 1 : 0;
   useEffect(() => {
     if (!playing) return undefined;
-    const t = setInterval(() => {
-      setFrame((f) => {
-        if (f >= lastFrame) {
-          setPlaying(false);
-          return f;
-        }
-        return f + 1;
-      });
-    }, FRAME_MS);
-    return () => clearInterval(t);
+    const stepped = reducedMotion();
+    let raf;
+    let last = performance.now();
+    let p = posRef.current;
+    let drawn = 0;
+    const tick = (now) => {
+      // Cap the step so a backgrounded tab resumes where it paused.
+      p = Math.min(lastFrame, p + Math.min(now - last, 100) / FRAME_MS);
+      last = now;
+      if (p >= lastFrame) {
+        go(lastFrame);
+        setPlaying(false);
+        return;
+      }
+      // ~30 redraws a second is smooth here and halves the work of 190 bubbles.
+      if (now - drawn >= 30) {
+        drawn = now;
+        go(stepped ? Math.floor(p) : p);
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
   }, [playing, lastFrame]);
+  const frame = Math.round(pos);
   const years = mode === "years" && hist != null;
   const floor = years ? MIN_TYPICAL_SALES : MIN_FOR_COLOR;
 
@@ -105,28 +132,70 @@ export default function MunicipalityMap({ records, selectedKey, onSelect, onOpen
   // and the size scale is fixed across the run.
   const lapse = useMemo(() => {
     if (!hist) return null;
-    let max = 1;
-    for (const f of hist.frames) for (const s of f.towns.values()) max = Math.max(max, s.count);
+    const peak = new Map();
+    const total = new Map();
+    for (const f of hist.frames)
+      for (const [key, st] of f.towns) {
+        peak.set(key, Math.max(peak.get(key) ?? 0, st.count));
+        total.set(key, (total.get(key) ?? 0) + st.count);
+      }
+    // Biggest first, so small bubbles are drawn on top and stay clickable.
     const towns = hist.keys
       .map((key) => ({ key, ...splitKey(key), center: CENTROIDS_LC[key.toLowerCase()] }))
-      .filter((t) => t.center);
-    return { max, towns };
+      .filter((t) => t.center)
+      .sort((a, b) => peak.get(b.key) - peak.get(a.key));
+    const leaders = [...total.keys()]
+      .sort((a, b) => total.get(b) - total.get(a))
+      .slice(0, LEADERS)
+      .map((key) => ({ key, ...splitKey(key) }));
+    let leaderMax = 1;
+    for (const f of hist.frames)
+      for (const l of leaders) leaderMax = Math.max(leaderMax, f.towns.get(l.key)?.median ?? 0);
+    return { max: Math.max(1, ...peak.values()), towns, leaders, leaderMax };
   }, [hist]);
 
+  // Everything the time-lapse draws, blended between the two periods the
+  // playhead sits between. Text (tooltips, the data table) uses the nearer one.
   const current = years ? hist.frames[frame] : null;
+  let blend = null;
+  if (years) {
+    const i0 = Math.floor(pos);
+    const i1 = Math.min(lastFrame, i0 + 1);
+    const t = pos - i0;
+    const A = hist.frames[i0];
+    const B = hist.frames[i1];
+    const mix = (a, b) => a + (b - a) * t;
+    blend = {
+      town(key) {
+        const a = A.towns.get(key);
+        const b = B.towns.get(key);
+        const near = t < 0.5 ? a : b;
+        const solid = (a?.count ?? 0) >= floor && (b?.count ?? 0) >= floor;
+        return {
+          size: mix(a?.count ?? 0, b?.count ?? 0),
+          count: near?.count ?? 0,
+          thin: (near?.count ?? 0) < floor,
+          medianPrice: solid ? mix(a.median, b.median) : near?.median ?? 0,
+        };
+      },
+      median: mix(A.region.median, B.region.median),
+      count: Math.round(mix(A.region.count, B.region.count)),
+    };
+  }
   const points = years
-    ? lapse.towns
-        .map((t) => {
-          const s = current.towns.get(t.key);
-          return { key: t.key, county: t.county, muni: t.muni, center: t.center, count: s?.count ?? 0, medianPrice: s?.median ?? 0 };
-        })
-        .filter((p) => p.count > 0)
-        .sort((a, b) => (b.count < floor) - (a.count < floor) || b.count - a.count)
+    ? lapse.towns.map((t) => ({ ...t, ...blend.town(t.key) }))
     : recent.points;
   const missing = years ? [] : recent.missing;
   const maxCount = years ? lapse.max : points.reduce((m, p) => Math.max(m, p.count), 1);
   const click = years ? onOpenTown : onSelect;
   const period = years ? `12 months through ${monthLong(current.end)}` : "";
+  const first = years ? hist.frames[0] : null;
+  const since = years && frame > 0 ? pctChange(current.region.median, first.region.median) : null;
+  const sinceLabel = years ? (first.end.endsWith("-12") ? first.end.slice(0, 4) : monthLong(first.end)) : "";
+  const seek = (v) => {
+    setPlaying(false);
+    go(v);
+  };
 
   return (
     <section className="map-section" aria-label="Transactions by community">
@@ -152,42 +221,59 @@ export default function MunicipalityMap({ records, selectedKey, onSelect, onOpen
       )}
       <p className="map-hint">
         {years
-          ? "Single-family homes only. Each step is a 12-month period: bubble size shows homes sold in it, color the typical (median) price. Click a community for its report."
+          ? "Single-family homes only. Each step is a 12-month period: bubble size shows homes sold in it, color the typical (median) price. Press play, or drag across the price line."
           : `Bubble size shows the number of sales; color shows the median sale price. ${onSelect ? "Click a community to filter the page to it." : ""}`}
       </p>
+      <div className={years ? "map-stage" : undefined}>
       {years && (
-        <div className="map-lapse">
-          <button
-            type="button"
-            className="map-play"
-            onClick={() => {
-              if (!playing && frame >= lastFrame) setFrame(0);
-              if (!playing) track("Map Play");
-              setPlaying((p) => !p);
-            }}
-          >
-            {playing ? "❚❚ Pause" : "▶ Play"}
-          </button>
-          <input
-            type="range"
-            min={0}
-            max={lastFrame}
-            value={frame}
-            aria-label="12-month period"
-            aria-valuetext={period}
-            onChange={(e) => {
-              setPlaying(false);
-              setFrame(Number(e.target.value));
-            }}
-          />
-          <output className="map-period" aria-live={playing ? "off" : "polite"}>
-            {period}
-            <small>
-              {current.region.count.toLocaleString()} homes sold · typical price {money(current.region.median)}
-            </small>
-          </output>
-        </div>
+        <>
+          <div className="map-lapse">
+            <button
+              type="button"
+              className="map-play"
+              onClick={() => {
+                if (!playing && pos >= lastFrame) go(0);
+                if (!playing) track("Map Play");
+                setPlaying((p) => !p);
+              }}
+            >
+              {playing ? "❚❚ Pause" : pos >= lastFrame ? "▶ Play" : pos > 0 ? "▶ Resume" : "▶ Play"}
+            </button>
+            <output className="map-period" aria-live={playing ? "off" : "polite"}>
+              <span className="map-period-label">Typical home price · {period}</span>
+              <strong>{money(Math.round(blend.median / 100) * 100)}</strong>
+              <small>
+                {since != null && (
+                  <span className={`map-since ${since >= 0 ? "up" : "down"}`}>
+                    {since >= 0 ? "▲" : "▼"} {(Math.abs(since) * 100).toFixed(1)}% vs. {sinceLabel}
+                  </span>
+                )}
+                {blend.count.toLocaleString()} homes sold
+              </small>
+            </output>
+          </div>
+          <LapseTimeline frames={hist.frames} pos={pos} period={period} onSeek={seek} />
+          <div className="map-legend lapse" aria-hidden="true">
+            <span className="map-legend-title">Typical price</span>
+            <span className="map-ramp">
+              <i style={{ background: LAPSE_GRADIENT }} />
+              <b>
+                {MAP_LAPSE_STOPS.map(([v], i) => (
+                  <em key={v}>
+                    {moneyCompact(v)}
+                    {i === MAP_LAPSE_STOPS.length - 1 ? "+" : ""}
+                  </em>
+                ))}
+              </b>
+            </span>
+            <span>
+              <i style={{ background: MAP_LAPSE_THIN }} />
+              Fewer than {floor} sales
+            </span>
+          </div>
+        </>
       )}
+      {!years && (
       <div className="map-legend" aria-hidden="true">
         <span className="map-legend-title">Median price</span>
         {LEGEND.map((l) => (
@@ -201,6 +287,7 @@ export default function MunicipalityMap({ records, selectedKey, onSelect, onOpen
           Fewer than {floor} sales
         </span>
       </div>
+      )}
       <div className={`map-wrap${years ? " lapse" : ""}`}>
         {years && (
           <div className="map-year" aria-hidden="true">
@@ -223,20 +310,30 @@ export default function MunicipalityMap({ records, selectedKey, onSelect, onOpen
               <CircleMarker
                 key={p.key}
                 center={p.center}
-                radius={radiusFor(p.count, maxCount)}
+                radius={years ? lapseRadius(p.size, maxCount) : radiusFor(p.count, maxCount)}
                 eventHandlers={click ? { click: () => click(p.county, p.muni) } : undefined}
-                pathOptions={{
-                  color: isSelected ? INK : "#ffffff",
-                  fillColor: fillFor(p, floor),
-                  fillOpacity: isSelected ? 0.95 : p.count < floor ? 0.5 : 0.85,
-                  weight: isSelected ? 3 : 1.25,
-                }}
+                pathOptions={
+                  years
+                    ? {
+                        color: "#ffffff",
+                        opacity: p.size > 0 ? 0.45 : 0,
+                        weight: 0.75,
+                        fillColor: p.thin ? MAP_LAPSE_THIN : lapseColor(p.medianPrice),
+                        fillOpacity: p.size > 0 ? (p.thin ? 0.4 : 0.9) : 0,
+                      }
+                    : {
+                        color: isSelected ? INK : "#ffffff",
+                        fillColor: fillFor(p, floor),
+                        fillOpacity: isSelected ? 0.95 : p.count < floor ? 0.5 : 0.85,
+                        weight: isSelected ? 3 : 1.25,
+                      }
+                }
               >
                 <Tooltip direction="top">
                   <strong>{muniLabel(p.muni)}</strong> · {p.county} Co.
                   <br />
                   {p.count} {p.count === 1 ? "sale" : "sales"}
-                  {p.count >= floor || !years ? ` · median ${money(p.medianPrice)}` : " · too few for a typical price"}
+                  {p.count >= floor || !years ? ` · median ${money(Math.round(p.medianPrice))}` : " · too few for a typical price"}
                   {click && (
                     <>
                       <br />
@@ -249,13 +346,21 @@ export default function MunicipalityMap({ records, selectedKey, onSelect, onOpen
           })}
         </MapContainer>
       </div>
+      {years && (
+        <LapseLeaders
+          rows={lapse.leaders.map((l) => ({ ...l, ...blend.town(l.key), median: blend.town(l.key).medianPrice }))}
+          max={lapse.leaderMax}
+          onOpen={onOpenTown}
+        />
+      )}
+      </div>
       <ChartDataTable
         caption={years ? `Single-family home sales by community, ${period}` : "Sales by community, last 30 days"}
-        rows={[...points, ...missing].sort((a, b) => b.count - a.count)}
+        rows={[...points.filter((p) => p.count > 0), ...missing].sort((a, b) => b.count - a.count)}
         columns={[
           { label: "Community", value: (d) => `${muniLabel(d.muni)}, ${d.county} County` },
           { label: "Sales", value: (d) => d.count },
-          { label: "Median sale price", value: (d) => (d.count >= floor || !years ? money(d.medianPrice) : "Too few sales") },
+          { label: "Median sale price", value: (d) => (d.count >= floor || !years ? money(Math.round(d.medianPrice)) : "Too few sales") },
         ]}
       />
       {missing.length > 0 && (

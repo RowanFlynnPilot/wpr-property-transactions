@@ -25,3 +25,30 @@ export const DONUT_COLORS = [
   TEAL, AMBER, TEAL_BRIGHT, "#32373c", "#9ab8b1",
   "#a8643c", "#6b8f3a", "#7a6f9b", "#cfae6a", "#5b8c9e",
 ];
+
+// Map time-lapse (dark stage): a continuous scale, so a community's colour
+// shifts a little with every step instead of jumping between five bins. On a
+// dark ground brighter = higher; the top of the range turns gold.
+export const MAP_LAPSE_STOPS = [
+  [100000, "#1f4d4a"],
+  [175000, "#2f7f79"],
+  [250000, "#4aaba7"],
+  [325000, "#a8e6cf"],
+  [400000, "#ffd166"],
+];
+export const MAP_LAPSE_THIN = "#566260"; // too few sales for a typical price
+
+const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+export function lapseColor(price) {
+  const s = MAP_LAPSE_STOPS;
+  if (price <= s[0][0]) return s[0][1];
+  for (let i = 1; i < s.length; i++) {
+    if (price <= s[i][0]) {
+      const t = (price - s[i - 1][0]) / (s[i][0] - s[i - 1][0]);
+      const a = rgb(s[i - 1][1]);
+      const b = rgb(s[i][1]);
+      return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * t)).join(",")})`;
+    }
+  }
+  return s[s.length - 1][1];
+}

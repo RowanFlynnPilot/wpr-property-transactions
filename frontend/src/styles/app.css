@@ -2955,61 +2955,327 @@ h2 {
   outline: 2px solid var(--wpr-teal);
   outline-offset: 2px;
 }
+/* Time-lapse "stage": the dark poster treatment the lead card and the town
+   report use, so glowing bubbles read against it. */
+.map-stage {
+  color: #fff;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(74, 171, 167, 0.26), transparent 55%),
+    #111;
+  border-top: 3px solid var(--wpr-teal-bright);
+  box-shadow: var(--shadow-lg);
+  padding: 1rem 1rem 0.9rem;
+}
 .map-lapse {
-  display: grid;
-  grid-template-columns: auto minmax(8rem, 1fr);
+  display: flex;
   align-items: center;
-  gap: 0.6rem 0.9rem;
-  margin: 0.4rem 0 0.8rem;
+  gap: 1rem;
+  margin: 0 0 0.5rem;
 }
 .map-play {
-  min-width: 6.2rem;
-  padding: 0.5rem 0.8rem;
+  flex: none;
+  min-width: 6.6rem;
+  padding: 0.6rem 0.8rem;
   border: 0;
-  background: var(--wpr-teal);
-  color: #fff;
+  background: var(--wpr-teal-bright);
+  color: #0b1514;
   font-family: var(--font-ui);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.95rem;
   cursor: pointer;
 }
-.map-lapse input[type="range"] {
-  width: 100%;
-  accent-color: var(--wpr-teal);
+.map-play:hover {
+  background: #6cc4bf;
+}
+.map-stage .map-play:focus-visible {
+  outline-color: #fff;
 }
 .map-period {
-  grid-column: 1 / -1;
+  display: grid;
+  min-width: 0;
+}
+.map-period-label {
   font-family: var(--font-ui);
+  font-size: 0.72rem;
   font-weight: 600;
-  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+.map-period strong {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 6.5vw, 2.7rem);
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
 }
 .map-period small {
-  display: block;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.7rem;
+  align-items: center;
   font-family: var(--font-data);
-  font-weight: 400;
-  font-size: 0.8rem;
-  color: #555;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.78);
+  font-variant-numeric: tabular-nums;
 }
+.map-since {
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.map-since.up {
+  background: rgba(74, 171, 167, 0.25);
+  color: #a8e6cf;
+}
+.map-since.down {
+  background: rgba(221, 51, 51, 0.25);
+  color: #ffb4a8;
+}
+
+/* Price line that doubles as the scrubber. */
+.lapse-line {
+  margin: 0.2rem 0 0.5rem;
+  padding: 0 7px;
+}
+.lapse-plot {
+  position: relative;
+  height: 64px;
+}
+.lapse-plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.lapse-area {
+  fill: rgba(255, 255, 255, 0.05);
+}
+.lapse-area.done {
+  fill: rgba(74, 171, 167, 0.32);
+}
+.lapse-stroke {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.28);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.lapse-stroke.done {
+  stroke: #7fd6cf;
+  stroke-width: 2.25;
+}
+.lapse-rule {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.4);
+  pointer-events: none;
+}
+.lapse-dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(127, 214, 207, 0.35), 0 0 14px 2px rgba(127, 214, 207, 0.8);
+  pointer-events: none;
+}
+.lapse-end {
+  position: absolute;
+  font-family: var(--font-data);
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+}
+.lapse-end.lo {
+  left: 0;
+}
+.lapse-end.hi {
+  right: 0;
+  bottom: 2px;
+}
+.lapse-plot input[type="range"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+.lapse-plot:focus-within {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.lapse-years {
+  position: relative;
+  height: 1.1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+.lapse-years span {
+  position: absolute;
+  top: 2px;
+  transform: translateX(-50%);
+}
+.lapse-years span::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  height: 4px;
+  border-left: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.map-legend.lapse {
+  align-items: center;
+  color: rgba(255, 255, 255, 0.82);
+  margin-bottom: 0.7rem;
+}
+.map-legend.lapse .map-legend-title {
+  color: rgba(255, 255, 255, 0.72);
+}
+.map-legend.lapse i {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+.map-ramp {
+  display: inline-grid;
+  width: min(15rem, 100%);
+}
+.map-legend .map-ramp i {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin: 0;
+  border-radius: 0;
+}
+.map-ramp b {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 400;
+  font-family: var(--font-data);
+  font-size: 0.66rem;
+}
+.map-ramp em {
+  font-style: normal;
+}
+
 .map-wrap {
   position: relative;
+}
+/* Full-bleed inside the stage, so the map keeps the width it has in the
+   30-day view (Leaflet would otherwise need telling its size changed). */
+.map-stage .map-wrap {
+  margin: 0 -1rem;
+  border: 0;
+  background: #0c1211;
+}
+/* The same OpenStreetMap tiles, turned into a quiet dark base. */
+.map-wrap.lapse .leaflet-tile-pane {
+  filter: grayscale(1) invert(1) brightness(0.72) contrast(0.9);
+}
+.map-wrap.lapse .leaflet-container {
+  background: #0c1211;
 }
 .map-year {
   position: absolute;
   z-index: 500;
-  top: 0.4rem;
-  right: 0.7rem;
+  top: 0.3rem;
+  right: 0.8rem;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2.6rem, 9vw, 4.5rem);
+  font-size: clamp(3rem, 12vw, 5.5rem);
   line-height: 1;
-  color: rgba(17, 17, 17, 0.55);
+  color: rgba(255, 255, 255, 0.82);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7);
+  font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
 .map-wrap.lapse path.leaflet-interactive {
-  transition: fill 0.35s ease, fill-opacity 0.35s ease;
+  transition: fill 0.3s linear, fill-opacity 0.3s linear;
+}
+
+/* Busiest markets: rows slide to their rank as the years play. */
+.lapse-leaders {
+  margin-top: 0.9rem;
+}
+.lapse-leaders h3 {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+.lapse-leaders ol {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lapse-leaders li {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 30px;
+  transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.lapse-leaders button {
+  display: grid;
+  grid-template-columns: 1.2rem minmax(5.5rem, 9rem) minmax(0, 1fr) 5.2rem;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  height: 100%;
+  padding: 0 0.3rem;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  text-align: left;
+  cursor: pointer;
+}
+.lapse-leaders button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+.lapse-leaders button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+.ll-rank {
+  font-family: var(--font-data);
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+.ll-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+.ll-bar {
+  height: 9px;
+  background: rgba(255, 255, 255, 0.09);
+}
+.ll-bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #2f7f79, #7fd6cf);
+}
+.ll-price {
+  font-family: var(--font-data);
+  font-size: 0.84rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 @media (prefers-reduced-motion: reduce) {
-  .map-wrap.lapse path.leaflet-interactive {
+  .map-wrap.lapse path.leaflet-interactive,
+  .lapse-leaders li {
     transition: none;
   }
 }
