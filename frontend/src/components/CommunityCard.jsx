@@ -3,7 +3,7 @@ import TrendScrubber from "./TrendScrubber.jsx";
 import ChartDataTable from "./ChartDataTable.jsx";
 import { WPR_LOGO, WPR_MARK } from "../lib/wpr-logo.js";
 import { money, moneyCompact, fmtPct, monthLong, pctChange, muniLabel } from "../lib/format.js";
-import { TEAL_BRIGHT } from "../lib/palette.js";
+import { TEAL } from "../lib/palette.js";
 import { MIN_YOY_SALES } from "../lib/history.js";
 import { loadMuniHistory, splitKey, MIN_TYPICAL_SALES } from "../lib/muniHistory.js";
 import { track } from "../lib/analytics.js";
@@ -163,7 +163,7 @@ export default function CommunityCard({ county, municipality, onSelect, onSeeSal
     setBusy(true);
     try {
       const { toPng } = await import("html-to-image");
-      const url = await toPng(poster.current, { pixelRatio: 2, cacheBust: true, backgroundColor: "#111111", skipFonts: true });
+      const url = await toPng(poster.current, { pixelRatio: 2, cacheBust: true, backgroundColor: "#ffffff", skipFonts: true });
       const a = document.createElement("a");
       a.href = url;
       a.download = `wpr-home-prices-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.png`;
@@ -234,7 +234,7 @@ export default function CommunityCard({ county, municipality, onSelect, onSeeSal
                 active={at}
                 onActive={setAt}
                 restIndex={last}
-                color={TEAL_BRIGHT}
+                color={TEAL}
                 formatExtreme={moneyCompact}
                 ariaLabel={`Typical home price in ${name}, each 12-month period`}
                 describe={(j) =>

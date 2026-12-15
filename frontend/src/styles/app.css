@@ -1742,13 +1742,10 @@ h2 {
   gap: 1.5rem;
   align-items: end;
   padding: 1.5rem 1.6rem 1.2rem;
-  color: #fff;
-  background:
-    radial-gradient(120% 140% at 100% 0%, rgba(74, 171, 167, 0.28), transparent 55%),
-    radial-gradient(90% 120% at 0% 100%, rgba(58, 134, 124, 0.22), transparent 60%),
-    #111;
-  border-top: 3px solid var(--wpr-teal-bright);
-  box-shadow: var(--shadow-lg);
+  color: var(--wpr-ink);
+  background: #fff;
+  border: 1px solid var(--wpr-rule);
+  border-top: 4px solid var(--wpr-ink);
   overflow: hidden;
 }
 .kpi-lead-tags {
@@ -1757,11 +1754,11 @@ h2 {
   margin-bottom: 0.9rem;
 }
 .kpi-lead .kpi-label {
-  color: rgba(255, 255, 255, 0.68);
+  color: #555;
   padding-right: 0;
 }
 .kpi-lead .partial-tag {
-  color: rgba(255, 255, 255, 0.55);
+  color: #777;
 }
 .kpi-lead-value {
   font-family: var(--font-display);
@@ -1781,28 +1778,23 @@ h2 {
   white-space: nowrap;
 }
 .kpi-chip.up {
-  background: rgba(86, 196, 140, 0.18);
-  color: #8be0b3;
+  background: #e4f1ea;
+  color: #1a6340;
 }
 .kpi-chip.down {
-  background: rgba(240, 130, 105, 0.18);
-  color: #ffab98;
+  background: #fbe8e4;
+  color: #a83324;
 }
 .kpi-chip.quiet {
-  background: rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.78);
+  background: #efefed;
+  color: #444;
 }
 .kpi-lead-note {
   margin: 0.9rem 0 0;
   min-height: 3.2em;
   font-size: 0.86rem;
   line-height: 1.55;
-  color: rgba(255, 255, 255, 0.8);
-}
-.kpi-lead .kpi-expand {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.25);
-  color: #fff;
+  color: #333;
 }
 .kpi-lead-legend {
   display: flex;
@@ -1811,7 +1803,7 @@ h2 {
   margin-top: 0.5rem;
   font-family: var(--font-ui);
   font-size: 0.72rem;
-  color: rgba(255, 255, 255, 0.62);
+  color: #555;
 }
 .kpi-lead-legend .lg-now::before,
 .kpi-lead-legend .lg-prior::before {
@@ -1820,10 +1812,10 @@ h2 {
   width: 18px;
   margin-right: 0.4rem;
   vertical-align: middle;
-  border-top: 3px solid #fff;
+  border-top: 3px solid var(--wpr-ink);
 }
 .kpi-lead-legend .lg-prior::before {
-  border-top: 2px dashed rgba(255, 255, 255, 0.55);
+  border-top: 2px dashed #8a8a86;
 }
 .kpi-lead-legend .lg-hint {
   margin-left: auto;
@@ -1837,7 +1829,7 @@ h2 {
   touch-action: pan-y; /* scrub sideways, still scroll the page vertically */
 }
 .scrub-plot:focus-visible {
-  outline: 2px solid var(--wpr-teal-bright);
+  outline: 2px solid var(--wpr-teal);
   outline-offset: 3px;
 }
 .scrub-line .scrub-plot {
@@ -1851,15 +1843,15 @@ h2 {
 }
 .scrub-line path.scrub-line {
   fill: none;
-  stroke: #fff;
+  stroke: var(--wpr-ink);
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 .scrub-prior {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.6);
-  stroke-width: 1.5;
+  stroke: #8a8a86;
+  stroke-width: 1.75;
   stroke-dasharray: 5 4;
 }
 .scrub-cursor {
@@ -1867,7 +1859,7 @@ h2 {
   top: 0;
   bottom: 0;
   width: 1px;
-  background: rgba(255, 255, 255, 0.35);
+  background: rgba(17, 17, 17, 0.4);
   pointer-events: none;
 }
 .scrub-dot {
@@ -1877,7 +1869,7 @@ h2 {
   margin: -6px 0 0 -6px;
   border-radius: 50%;
   background: #fff;
-  border: 3px solid #111;
+  border: 3px solid var(--wpr-ink);
   box-shadow: 0 0 0 2px #fff;
   pointer-events: none;
   transition: left 0.12s ease, top 0.12s ease;
@@ -1891,7 +1883,7 @@ h2 {
   margin-top: 0.35rem;
   font-family: var(--font-ui);
   font-size: 0.7rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: #777;
 }
 /* Zero-width, centred on the data point, so "Jan"…"Dec" line up with the line. */
 .scrub-axis span {
@@ -1901,7 +1893,7 @@ h2 {
   white-space: nowrap;
 }
 .scrub-axis span.on {
-  color: #fff;
+  color: var(--wpr-ink);
   font-weight: 700;
 }
 .scrub-bars .scrub-plot {
@@ -2019,7 +2011,7 @@ h2 {
   position: absolute;
   left: 0;
   right: 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid #e4e4e1;
   pointer-events: none;
 }
 .scrub-guide b {
@@ -2030,14 +2022,14 @@ h2 {
   font-family: var(--font-data);
   font-weight: 400;
   font-size: 0.66rem;
-  color: rgba(255, 255, 255, 0.65);
+  color: #666;
 }
 /* The gap to a year earlier, at the month being read. */
 .scrub-gapbar {
   position: absolute;
   width: 3px;
   margin-left: -1.5px;
-  background: #fff;
+  background: var(--wpr-ink);
   pointer-events: none;
   transition: left 0.12s ease, top 0.12s ease, height 0.12s ease;
 }
@@ -2045,14 +2037,16 @@ h2 {
   width: 9px;
   height: 9px;
   margin: -4.5px 0 0 -4.5px;
-  background: #111;
-  border: 2px solid #fff;
+  background: #fff;
+  border: 2px solid #8a8a86;
+  box-shadow: none;
 }
 .scrub-tag {
   position: absolute;
   transform: translate(12px, -50%);
   padding: 0.18rem 0.5rem;
   background: #fff;
+  border: 1px solid var(--wpr-ink);
   white-space: nowrap;
   font-family: var(--font-ui);
   font-weight: 600;
@@ -2090,8 +2084,8 @@ h2 {
   height: 7px;
   margin: -3.5px 0 0 -3.5px;
   border-radius: 50%;
-  background: #111;
-  border: 2px solid #fff;
+  background: #fff;
+  border: 2px solid var(--wpr-ink);
 }
 .scrub-extreme b {
   position: absolute;
@@ -2101,7 +2095,7 @@ h2 {
   font-weight: 600;
   font-size: 0.68rem;
   letter-spacing: 0.02em;
-  color: #fff;
+  color: var(--wpr-ink);
 }
 .scrub-extreme.hi b {
   bottom: 8px;
@@ -2702,15 +2696,13 @@ h2 {
 .kpi-range {
   display: inline-flex;
   margin-bottom: 0.6rem;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 999px;
-  overflow: hidden;
+  border: 1px solid var(--wpr-ink);
 }
 .kpi-range button {
   padding: 0.22rem 0.75rem;
   border: 0;
   background: none;
-  color: rgba(255, 255, 255, 0.75);
+  color: #444;
   font-family: var(--font-ui);
   font-weight: 600;
   font-size: 0.74rem;
@@ -2718,11 +2710,11 @@ h2 {
   cursor: pointer;
 }
 .kpi-range button.on {
-  background: #fff;
-  color: #111;
+  background: var(--wpr-ink);
+  color: #fff;
 }
 .kpi-range button:focus-visible {
-  outline: 2px solid var(--wpr-teal-bright);
+  outline: 2px solid var(--wpr-teal);
   outline-offset: -2px;
 }
 
@@ -2808,13 +2800,10 @@ h2 {
   border-color: var(--wpr-rule);
 }
 .town-poster {
-  color: #fff;
-  background:
-    radial-gradient(120% 140% at 100% 0%, rgba(74, 171, 167, 0.28), transparent 55%),
-    radial-gradient(90% 120% at 0% 100%, rgba(58, 134, 124, 0.22), transparent 60%),
-    #111;
-  border-top: 3px solid var(--wpr-teal-bright);
-  box-shadow: var(--shadow-lg);
+  color: var(--wpr-ink);
+  background: #fff;
+  border: 1px solid var(--wpr-rule);
+  border-top: 4px solid var(--wpr-ink);
   padding: 0 1.6rem 1.1rem;
 }
 .town-top {
@@ -2826,6 +2815,7 @@ h2 {
   padding: 0.6rem 1.6rem;
   background: #fff;
   color: var(--wpr-ink);
+  border-bottom: 1px solid var(--wpr-ink);
 }
 .town-brand {
   display: flex;
@@ -2858,7 +2848,7 @@ h2 {
   font-size: clamp(1.7rem, 4.5vw, 2.6rem);
   line-height: 1.05;
   text-transform: uppercase;
-  color: #fff;
+  color: var(--wpr-ink);
 }
 .town-county {
   margin-top: 0.25rem;
@@ -2866,7 +2856,7 @@ h2 {
   font-size: 0.85rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--wpr-teal-bright);
+  color: #2b655d;
 }
 .town-main {
   display: grid;
@@ -2876,7 +2866,7 @@ h2 {
   margin-top: 1.3rem;
 }
 .town-poster .kpi-label {
-  color: rgba(255, 255, 255, 0.7);
+  color: #555;
   padding-right: 0;
 }
 .town-value {
@@ -2899,7 +2889,7 @@ h2 {
   margin: 0.9rem 0 0;
   font-size: 0.86rem;
   line-height: 1.55;
-  color: rgba(255, 255, 255, 0.82);
+  color: #333;
 }
 .town-chart .scrub-plot {
   height: 170px;
@@ -2910,7 +2900,7 @@ h2 {
   gap: 1rem 1.25rem;
   margin: 1.4rem 0 0;
   padding-top: 1.1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-top: 1px solid var(--wpr-ink);
 }
 .town-facts div {
   min-width: 0;
@@ -2921,7 +2911,7 @@ h2 {
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.65);
+  color: #555;
 }
 .town-facts dd {
   margin: 0.2rem 0 0.15rem;
@@ -2932,13 +2922,13 @@ h2 {
 .town-facts dd span {
   font-size: 0.85rem;
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.7);
+  color: #555;
 }
 .town-facts small {
   display: block;
   font-size: 0.74rem;
   line-height: 1.4;
-  color: rgba(255, 255, 255, 0.7);
+  color: #555;
 }
 .town-foot {
   display: flex;
@@ -2949,7 +2939,7 @@ h2 {
   font-family: var(--font-ui);
   font-size: 0.72rem;
   letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.6);
+  color: #666;
 }
 @media (max-width: 880px) {
   .town-main {

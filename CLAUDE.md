@@ -341,6 +341,8 @@ Matched to wausaupilotandreview.com (2026-07-04 brand pass):
 - **No neon** (Rowan, 2026-12-14): no glows, pulsing dots, gradient strokes or
   dark-with-bright-colour panels for new visuals. Bold and professional means
   flat solid colour, straight data lines, crisp rules, strong type.
+  The lead card and the town report are white newsprint panels too (ink line,
+  heavy ink top rule) — they were dark posters until this date.
 - **Tabbed layout (2026-12-10):** headline + KPI cards, then tabs — **Sales**
   (search, filters, the transaction list; the default), **Market trends** (biggest
   deals, charts, share image), **Your town** (pick a community: its typical home

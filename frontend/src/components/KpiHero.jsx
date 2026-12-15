@@ -371,7 +371,7 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
               active={medAt}
               onActive={setMedAt}
               restIndex={v.last}
-              color={TEAL_BRIGHT}
+              color={TEAL}
               formatExtreme={moneyCompact}
               ariaLabel={`Median ${useWord}sale price by month, ${scopeName}`}
               describe={(i) =>
