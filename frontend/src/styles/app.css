@@ -3404,3 +3404,41 @@ h2 {
   position: relative;
   z-index: 700;
 }
+/* Tile tooltips in the narrower county grids: the right-hand column opens
+   leftwards so the box stays on the page. */
+@media (max-width: 880px) {
+  .county-tile:nth-last-child(-n + 2) > .tile-tip {
+    left: 0;
+    right: auto;
+  }
+  .county-tile:nth-child(3n) > .tile-tip {
+    left: auto;
+    right: 0;
+  }
+}
+@media (max-width: 480px) {
+  .county-tile:nth-child(3n) > .tile-tip {
+    left: 0;
+    right: auto;
+  }
+  .county-tile:nth-child(2n) > .tile-tip {
+    left: auto;
+    right: 0;
+  }
+  .chart-tip {
+    min-width: 10rem;
+    max-width: 13.5rem;
+  }
+}
+/* On touch screens a tap would both act and leave a tooltip stuck over the
+   page; tiles, rows and the ring already show their figures, so skip it. */
+@media (hover: none) {
+  .tile-tip {
+    display: none !important;
+  }
+}
+@media (max-width: 480px) {
+  .town-facts dd {
+    font-size: 1.1rem;
+  }
+}
