@@ -359,6 +359,10 @@ Matched to wausaupilotandreview.com (2026-07-04 brand pass):
   on click. Keep it that way: never add a catch-all vendor chunk in `manualChunks`
   (it swallowed html-to-image and made every page preload all of recharts), and
   don't import recharts from an eagerly loaded component.
+- **Tooltips (2026-12-15):** one style, `.chart-tip` (white box, ink outline).
+  `TrendScrubber` takes a `tip(i)` prop for the box that follows the pointer;
+  tiles, rows and the ring carry a `.tile-tip` child shown on hover/focus. They
+  are `aria-hidden` decoration — the same figures stay in text or a data table.
 - **Chart accessibility:** every chart drawing is `aria-hidden` and paired with a
   `ChartDataTable` (visually hidden table, same numbers) — or with visible text that
   already carries every value. New charts follow the same rule.

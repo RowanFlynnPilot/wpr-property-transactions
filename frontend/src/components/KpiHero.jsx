@@ -61,11 +61,23 @@ function ExpandBtn({ onClick, label }) {
 
 // Compact in-card visuals for the two live-feed cards (hand-rolled so they stay
 // crisp at thumbnail size, like Sparkline).
-function MiniHBars({ rows, max }) {
+function MiniHBars({ rows, max, total }) {
   return (
     <div className="kpi-minibars">
       {rows.map((r) => (
-        <div className="kpi-minibar" key={r.key}>
+        <div className="kpi-minibar" key={r.key} tabIndex={0}>
+          <span className="chart-tip tile-tip" aria-hidden="true">
+            <strong>{r.label}</strong>
+            <span>
+              <em>Sales, last 30 days</em>
+              <b>{r.count}</b>
+            </span>
+            <span>
+              <em>Share of sales shown</em>
+              <b>{total ? `${Math.round((r.count / total) * 100)}%` : "—"}</b>
+            </span>
+            <small>{r.county} County</small>
+          </span>
           <span className="kpi-minibar-label">{r.short}</span>
           <span className="kpi-minibar-track">
             <span className="kpi-minibar-fill" style={{ width: `${max ? (r.count / max) * 100 : 0}%` }} />
@@ -90,7 +102,21 @@ function CashRing({ mix }) {
   return (
     <article className="kpi-card kpi-ring-card">
       <div className="kpi-label">Paid without a loan · 30 days</div>
-      <div className="kpi-ring">
+      <div className="kpi-ring" tabIndex={ok ? 0 : undefined}>
+        {ok && (
+          <span className="chart-tip tile-tip" aria-hidden="true">
+            <strong>How buyers paid · last 30 days</strong>
+            <span>
+              <em>Without a loan</em>
+              <b>{mix.cash.toLocaleString()}</b>
+            </span>
+            <span>
+              <em>With a loan</em>
+              <b>{(mix.financing_known - mix.cash).toLocaleString()}</b>
+            </span>
+            <small>As reported on the state transfer return</small>
+          </span>
+        )}
         <svg viewBox="0 0 100 100" aria-hidden="true">
           <circle cx="50" cy="50" r="42" className="ring-track" />
           {ok && (
@@ -126,6 +152,8 @@ function CountyStrip({ history, useGroup, selected, onSelect }) {
       return {
         county,
         med,
+        month: last < 0 ? "" : monthLong(history.months[last]),
+        sales: last < 0 ? 0 : history.counts[useGroup]?.[county]?.[last] ?? 0,
         value: last < 0 ? null : med[last],
         yoy: yoyChange(history, useGroup, county, last),
       };
@@ -139,9 +167,26 @@ function CountyStrip({ history, useGroup, selected, onSelect }) {
           type="button"
           className={`county-tile${selected === t.county ? " on" : ""}`}
           aria-pressed={selected === t.county}
-          title={selected === t.county ? "Show all six counties" : `Show ${t.county} County only`}
           onClick={() => onSelect(t.county)}
         >
+          <span className="chart-tip tile-tip" aria-hidden="true">
+            <strong>
+              {t.county} County · {t.month}
+            </strong>
+            <span>
+              <em>Median price</em>
+              <b>{t.value == null ? "—" : money(t.value)}</b>
+            </span>
+            <span>
+              <em>Change in a year</em>
+              <b>{t.yoy == null ? "Too few sales" : `${t.yoy >= 0 ? "▲" : "▼"} ${fmtPct(t.yoy).replace(/[+−-]/, "")}`}</b>
+            </span>
+            <span>
+              <em>Sales recorded</em>
+              <b>{t.sales.toLocaleString()}</b>
+            </span>
+            <small>{selected === t.county ? "Click to show all six counties" : `Click to show ${t.county} County only`}</small>
+          </span>
           <span className="county-name">{t.county}</span>
           <span className="county-value">{t.value == null ? "—" : moneyCompact(t.value)}</span>
           <span className="county-delta">
@@ -373,6 +418,23 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
               restIndex={v.last}
               color={TEAL}
               formatExtreme={moneyCompact}
+              tip={(i) => {
+                const chg =
+                  v.med[i] == null
+                    ? null
+                    : five
+                      ? floorChange(v.med, v.cnt, i, i - 12)
+                      : yoyChange(history, useGroup, geoKey, i);
+                return {
+                  title: monthLong(v.months[i]) + (i > v.last ? " (partial month)" : ""),
+                  rows: [
+                    ["Median price", v.med[i] == null ? "—" : money(v.med[i])],
+                    ...(!five && stats.prior[i] != null ? [["A year earlier", money(stats.prior[i])]] : []),
+                    ...(chg != null ? [["Change in a year", `${chg >= 0 ? "▲" : "▼"} ${fmtPct(chg).replace(/[+−-]/, "")}`]] : []),
+                    ["Sales recorded", (v.cnt[i] ?? 0).toLocaleString()],
+                  ],
+                };
+              }}
               ariaLabel={`Median ${useWord}sale price by month, ${scopeName}`}
               describe={(i) =>
                 `${monthLong(v.months[i])}: ${v.med[i] == null ? "no sales" : money(v.med[i])}`
@@ -419,6 +481,13 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
               onActive={setSalesAt}
               restIndex={stats.last}
               color={AMBER}
+              tip={(i) => ({
+                title: monthLong(stats.months[i]) + (i > stats.last ? " (partial month)" : ""),
+                rows: [
+                  ["Sales recorded", (stats.cnt[i] ?? 0).toLocaleString()],
+                  ["Median price", stats.med[i] == null ? "—" : money(stats.med[i])],
+                ],
+              })}
               ariaLabel={`Sales recorded by month, ${scopeName}`}
               describe={(i) => `${monthLong(stats.months[i])}: ${(stats.cnt[i] ?? 0).toLocaleString()} sales`}
             />
@@ -440,7 +509,7 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
                 </span>
               </div>
               <div className="kpi-spark">
-                <MiniHBars rows={communities.slice(0, 3)} max={topCommunity.count} />
+                <MiniHBars rows={communities.slice(0, 3)} max={topCommunity.count} total={scoped.length} />
               </div>
             </>
           ) : (

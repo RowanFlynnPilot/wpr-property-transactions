@@ -22,6 +22,8 @@ function guides(lo, hi) {
 // between the two is spelled out at the month being read, not shaded across the
 // whole chart. `kind="bars"` draws one bar per month.
 // It is a slider to assistive tech: aria-valuetext carries the month's reading.
+// `tip(i)` -> { title, rows: [[label, value]] } fills the tooltip that follows
+// the pointer (or arrow keys); it is decoration for sighted readers only.
 export default function TrendScrubber({
   kind = "line",
   values,
@@ -34,6 +36,7 @@ export default function TrendScrubber({
   color,
   restIndex,
   formatExtreme,
+  tip,
 }) {
   const ref = useRef(null);
   const id = useId();
@@ -165,10 +168,25 @@ export default function TrendScrubber({
               </b>
             </span>
           ))}
+        {tip && active != null && (
+          <div
+            className={`chart-tip scrub-tip${x(active) > 50 ? " left" : ""}`}
+            style={{ left: `${x(active)}%` }}
+            aria-hidden="true"
+          >
+            <strong>{tip(active).title}</strong>
+            {tip(active).rows.map(([k, v]) => (
+              <span key={k}>
+                <em>{k}</em>
+                <b>{v}</b>
+              </span>
+            ))}
+          </div>
+        )}
         {kind === "line" && values[shown] != null && (
           <>
             <span className="scrub-cursor" style={{ left: `${x(shown)}%` }} />
-            {gap && (
+            {gap && !(tip && active != null) && (
               <>
                 <span
                   className={`scrub-gapbar ${gap.up ? "up" : "down"}`}

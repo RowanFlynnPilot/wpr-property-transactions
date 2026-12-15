@@ -1746,7 +1746,6 @@ h2 {
   background: #fff;
   border: 1px solid var(--wpr-rule);
   border-top: 4px solid var(--wpr-ink);
-  overflow: hidden;
 }
 .kpi-lead-tags {
   display: flex;
@@ -3290,4 +3289,118 @@ h2 {
   .town-facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+/* --- Chart tooltips ------------------------------------------------------
+   One look everywhere: white box, ink outline, label left / figure right.
+   Decoration only (aria-hidden) — every figure is also in text or a table. */
+.chart-tip {
+  position: absolute;
+  z-index: 600;
+  display: grid;
+  gap: 0.15rem;
+  min-width: 11rem;
+  max-width: 16rem;
+  padding: 0.5rem 0.65rem 0.55rem;
+  background: #fff;
+  border: 1px solid var(--wpr-ink);
+  border-top-width: 3px;
+  box-shadow: 0 4px 14px rgba(17, 17, 17, 0.16);
+  color: var(--wpr-ink);
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+  white-space: normal;
+  pointer-events: none;
+}
+.chart-tip strong {
+  margin-bottom: 0.15rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--wpr-rule);
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+.chart-tip > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.chart-tip em {
+  font-style: normal;
+  color: #555;
+}
+.chart-tip b {
+  font-family: var(--font-data);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.chart-tip small {
+  margin-top: 0.15rem;
+  font-size: 0.7rem;
+  font-style: italic;
+  color: #666;
+}
+/* Follows the pointer across a chart: beside the cursor line, flipping sides
+   past the middle so it never leaves the plot. */
+.scrub-tip {
+  top: 0;
+  transform: translateX(14px);
+}
+.scrub-tip.left {
+  transform: translateX(calc(-100% - 14px));
+}
+.scrub-bars .scrub-tip {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+/* Appears above a tile, row or ring on hover or keyboard focus. */
+.tile-tip {
+  display: none;
+  left: 0;
+  bottom: calc(100% + 8px);
+}
+.county-tile,
+.kpi-minibar,
+.kpi-ring,
+.lapse-leaders button {
+  position: relative;
+}
+.county-tile:hover > .tile-tip,
+.county-tile:focus-visible > .tile-tip,
+.kpi-minibar:hover > .tile-tip,
+.kpi-minibar:focus-visible > .tile-tip,
+.kpi-ring:hover > .tile-tip,
+.kpi-ring:focus-visible > .tile-tip,
+.lapse-leaders button:hover > .tile-tip,
+.lapse-leaders button:focus-visible > .tile-tip {
+  display: grid;
+}
+.county-tile:nth-last-child(-n + 2) > .tile-tip {
+  left: auto;
+  right: 0;
+}
+.kpi-ring > .tile-tip {
+  left: 50%;
+  transform: translateX(-50%);
+}
+.lapse-leaders li:hover,
+.lapse-leaders li:focus-within {
+  z-index: 5;
+}
+.lapse-leaders .tile-tip {
+  left: 1.8rem;
+}
+.kpi-minibar:focus-visible,
+.kpi-ring:focus-visible {
+  outline: 2px solid var(--wpr-teal);
+  outline-offset: 2px;
+}
+/* Above the map's own layers, so a row's tooltip is not cut off by the map. */
+.lapse-leaders {
+  position: relative;
+  z-index: 700;
 }

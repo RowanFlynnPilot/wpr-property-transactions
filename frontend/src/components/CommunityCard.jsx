@@ -236,6 +236,18 @@ export default function CommunityCard({ county, municipality, onSelect, onSeeSal
                 restIndex={last}
                 color={TEAL}
                 formatExtreme={moneyCompact}
+                tip={(j) => {
+                  const x = town.series[j];
+                  return {
+                    title: `12 months through ${monthLong(frames[j].end)}`,
+                    rows: [
+                      ["Typical price", values[j] == null ? "Too few sales" : money(values[j])],
+                      ["Homes sold", (x?.count ?? 0).toLocaleString()],
+                      ...(values[j] != null ? [["Middle half", `${moneyCompact(x.low)}–${moneyCompact(x.high)}`]] : []),
+                      ["Region", money(frames[j].region.median)],
+                    ],
+                  };
+                }}
                 ariaLabel={`Typical home price in ${name}, each 12-month period`}
                 describe={(j) =>
                   `12 months through ${monthLong(frames[j].end)}: ${values[j] == null ? "too few sales" : money(values[j])}`
