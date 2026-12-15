@@ -2,12 +2,14 @@
 // propagates everywhere — the three banner cards, the "Sponsored by" tag on
 // Biggest Deals, and the share image. With `name` empty, every sponsor surface
 // renders nothing.
-//
-// Vacant since 2026-10: Wimmer Real Estate did not renew.
+// The logo is a file, not a data URI: this module is in the first-paint chunk
+// and a 30 KB logo inlined here would ship to every reader before anything else.
+import sponsorLogo from "../assets/sponsors/community-first-bank.svg";
+
 export const SPONSOR = {
-  name: "",
-  url: "",
-  logo: "",
+  name: "Community First Bank",
+  url: "https://www.cfbank.com/",
+  logo: sponsorLogo,
 };
 
 // Where a prospective sponsor writes. While the slot is vacant, the in-tab

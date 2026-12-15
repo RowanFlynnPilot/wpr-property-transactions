@@ -19,7 +19,7 @@ export default function SponsorTag({ label = "Sponsored by", className = "" }) {
       className={`sponsor-tag ${className}`.trim()}
       href={SPONSOR.url}
       target="_blank"
-      rel="noopener noreferrer"
+      rel="noopener noreferrer sponsored"
     >
       {inner}
     </a>

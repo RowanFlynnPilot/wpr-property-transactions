@@ -99,8 +99,12 @@ export default function ShareCard({ history, selectedCounty, useGroup = "All", u
           {SPONSOR.name && (
             <span className="share-sponsor">
               Presented by{" "}
-              {SPONSOR.logo && <img className="share-sponsor-logo" src={SPONSOR.logo} alt="" />}
-              <span>{SPONSOR.name}</span>
+              {/* A logo carries the name itself; printing both read as a stutter. */}
+              {SPONSOR.logo ? (
+                <img className="share-sponsor-logo" src={SPONSOR.logo} alt={SPONSOR.name} />
+              ) : (
+                <span>{SPONSOR.name}</span>
+              )}
             </span>
           )}
         </div>
