@@ -370,6 +370,13 @@ Matched to wausaupilotandreview.com (2026-07-04 brand pass):
   change of chart period. A month older than the trailing year reads from
   `history.full`. The sales LIST cannot follow: the feed holds only the last 30
   days of individual sales, and history holds prices and counts, not records.
+- **Bottom KPI cards (2026-12-15):** *Sales recorded* (bars with a tick for the
+  same month a year earlier, hatched in-progress month, busiest/latest/average;
+  its year-over-year chip compares complete months only), *Busiest communities*
+  (six rows: sales bar + median price, which needs 3 sales; a name shared by a
+  city and a town keeps its type), *How buyers paid* (`BuyerCard`: three flat
+  meters from `market_mix` totals, each needing 10 answers; with a county
+  selected a tick marks the six-county share). The ring and mini-bars are gone.
 - **Chart accessibility:** every chart drawing is `aria-hidden` and paired with a
   `ChartDataTable` (visually hidden table, same numbers) — or with visible text that
   already carries every value. New charts follow the same rule.

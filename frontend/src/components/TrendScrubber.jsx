@@ -172,8 +172,18 @@ export default function TrendScrubber({
         ) : (
           <div className="scrub-bars" aria-hidden="true">
             {values.map((v, i) => (
-              <span key={i} className={i === shown ? "on" : ""} style={{ height: `${100 - y(v ?? 0)}%` }} />
+              <span
+                key={i}
+                className={`${i === shown ? "on" : ""}${i > restIndex ? " partial" : ""}`.trim()}
+                style={{ height: `${100 - y(v ?? 0)}%` }}
+              />
             ))}
+            {/* Same month a year earlier: a tick across each bar's column. */}
+            {prior?.map((v, i) =>
+              v == null ? null : (
+                <i key={`p${i}`} style={{ left: `${(i / n) * 100}%`, width: `${100 / n}%`, bottom: `${100 - y(v)}%` }} />
+              )
+            )}
           </div>
         )}
         {hiAt >= 0 &&

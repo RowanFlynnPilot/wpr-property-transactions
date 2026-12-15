@@ -3492,3 +3492,215 @@ h2 {
   outline: 2px solid var(--wpr-teal);
   outline-offset: 2px;
 }
+
+/* --- Bottom KPI cards: sales, busiest communities, how buyers paid ---------- */
+.kpi-sales .scrub-bars .scrub-plot {
+  height: 72px;
+}
+.scrub-bars .scrub-bars {
+  position: relative;
+}
+.scrub-bars .scrub-bars span.partial {
+  background: repeating-linear-gradient(135deg, var(--scrub) 0 3px, #fff 3px 6px);
+}
+.scrub-bars .scrub-bars i {
+  position: absolute;
+  height: 0;
+  border-top: 2px solid var(--wpr-ink);
+  pointer-events: none;
+  box-sizing: border-box;
+  transform: scaleX(0.78);
+}
+/* One letter per bar, centred under it. */
+.scrub-bars .scrub-axis {
+  gap: 3px;
+}
+.scrub-bars .scrub-axis span {
+  flex: 1;
+  width: auto;
+}
+.kpi-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0.7rem 0 0;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--wpr-rule);
+}
+.kpi-facts dt {
+  font-family: var(--font-ui);
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #666;
+}
+.kpi-facts dd {
+  margin: 0.1rem 0 0;
+  font-family: var(--font-data);
+  font-weight: 600;
+  font-size: 0.86rem;
+  color: var(--wpr-ink);
+}
+.kpi-foot {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  color: #666;
+}
+.kpi-key i {
+  display: inline-block;
+  width: 14px;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+  border-top: 2px solid var(--wpr-ink);
+}
+
+.kpi-rows {
+  margin-top: 0.7rem;
+}
+.kpi-rows-head,
+.kpi-rows li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 1.6rem 3.1rem;
+  align-items: center;
+  gap: 0.5rem;
+}
+.kpi-rows-head {
+  grid-template-columns: minmax(0, 1fr) auto 3.1rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--wpr-ink);
+  font-family: var(--font-ui);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #666;
+}
+.kpi-rows-head span:last-child,
+.kr-med {
+  text-align: right;
+}
+.kpi-rows ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.kpi-rows li {
+  position: relative;
+  padding: 0.32rem 0;
+  border-bottom: 1px solid var(--wpr-rule);
+  font-size: 0.8rem;
+}
+.kpi-rows li:last-child {
+  border-bottom: 0;
+}
+.kpi-rows li:hover .tile-tip,
+.kpi-rows li:focus-visible .tile-tip {
+  display: block;
+}
+.kpi-rows li:focus-visible {
+  outline: 2px solid var(--wpr-teal);
+  outline-offset: 1px;
+}
+.kr-name {
+  font-family: var(--font-ui);
+  color: var(--wpr-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.kr-track {
+  height: 9px;
+  background: #ececea;
+}
+.kr-fill {
+  display: block;
+  height: 100%;
+  background: var(--wpr-teal);
+}
+.kr-count,
+.kr-med {
+  font-family: var(--font-data);
+  font-size: 0.78rem;
+  color: var(--wpr-ink);
+}
+.kr-count {
+  font-weight: 600;
+  text-align: right;
+}
+
+.kpi-meters {
+  list-style: none;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--wpr-ink);
+}
+.kpi-meters li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.2rem 0.5rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--wpr-rule);
+}
+.kpi-meters li:last-child {
+  border-bottom: 0;
+}
+.km-label {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--wpr-ink);
+}
+.km-value {
+  font-family: var(--font-data);
+  font-weight: 600;
+  font-size: 0.86rem;
+  color: var(--wpr-ink);
+}
+.km-track {
+  grid-column: 1 / -1;
+  position: relative;
+  height: 9px;
+  background: #ececea;
+}
+.km-fill {
+  display: block;
+  height: 100%;
+  background: var(--wpr-teal);
+}
+.km-tick {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--wpr-ink);
+}
+.km-basis {
+  grid-column: 1 / -1;
+  font-family: var(--font-ui);
+  font-size: 0.66rem;
+  color: #666;
+}
+.kpi-key b {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin: 0 0.35rem 0 0.8rem;
+  vertical-align: middle;
+  background: repeating-linear-gradient(135deg, #c8922e 0 2px, #fff 2px 4px);
+}
+/* Two-column widths (the WordPress embed): the buyers card takes the full row
+   with its three meters side by side, instead of leaving an empty cell. */
+@media (min-width: 481px) and (max-width: 880px) {
+  .kpi-buyers {
+    grid-column: 1 / -1;
+  }
+  .kpi-meters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 1.1rem;
+  }
+  .kpi-meters li {
+    border-bottom: 0;
+    align-content: start;
+  }
+}

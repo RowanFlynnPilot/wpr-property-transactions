@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import TrendScrubber from "./TrendScrubber.jsx";
 import { track } from "../lib/analytics.js";
 import Sparkline from "./Sparkline.jsx";
-import { money, moneyCompact, monthLong, monthName, fmtPct, muniLabel, shortMuni } from "../lib/format.js";
+import { money, moneyCompact, monthLong, monthName, fmtPct, pctChange, median, muniLabel, shortMuni } from "../lib/format.js";
 import { matchesUse } from "../lib/use.js";
 import { useCountUp } from "../lib/useCountUp.js";
 import { TEAL, AMBER } from "../lib/palette.js";
@@ -59,84 +59,110 @@ function ExpandBtn({ onClick, label }) {
   );
 }
 
-// Compact in-card visuals for the two live-feed cards (hand-rolled so they stay
-// crisp at thumbnail size, like Sparkline).
-function MiniHBars({ rows, max, total }) {
+// The busiest communities in the live 30-day feed: sales as a bar, and what a
+// property there typically sold for. A typical price needs three sales, the
+// same floor as the map.
+const MIN_COMMUNITY_MEDIAN = 3;
+function CommunityRows({ rows, max, total }) {
+  // "Medford" the city and "Medford" the town share a short name: keep the
+  // type on any name that appears twice.
+  const shorts = rows.map((r) => r.short);
   return (
-    <div className="kpi-minibars">
-      {rows.map((r) => (
-        <div className="kpi-minibar" key={r.key} tabIndex={0}>
-          <span className="chart-tip tile-tip" aria-hidden="true">
-            <strong>{r.label}</strong>
-            <span>
-              <em>Sales, last 30 days</em>
-              <b>{r.count}</b>
-            </span>
-            <span>
-              <em>Share of sales shown</em>
-              <b>{total ? `${Math.round((r.count / total) * 100)}%` : "—"}</b>
-            </span>
-            <small>{r.county} County</small>
-          </span>
-          <span className="kpi-minibar-label">{r.short}</span>
-          <span className="kpi-minibar-track">
-            <span className="kpi-minibar-fill" style={{ width: `${max ? (r.count / max) * 100 : 0}%` }} />
-          </span>
-          <span className="kpi-minibar-val">{r.count}</span>
-        </div>
-      ))}
+    <div className="kpi-rows">
+      <div className="kpi-rows-head" aria-hidden="true">
+        <span>Community</span>
+        <span>Sales</span>
+        <span>Median</span>
+      </div>
+      <ol>
+        {rows.map((r) => {
+          const med = r.prices.length >= MIN_COMMUNITY_MEDIAN ? median(r.prices) : null;
+          const name = shorts.filter((x) => x === r.short).length > 1 ? r.label : r.short;
+          return (
+            <li key={r.key} tabIndex={0}>
+              <span className="chart-tip tile-tip" aria-hidden="true">
+                <strong>{r.label}</strong>
+                <span>
+                  <em>Sales, last 30 days</em>
+                  <b>{r.count}</b>
+                </span>
+                <span>
+                  <em>Share of sales shown</em>
+                  <b>{total ? `${Math.round((r.count / total) * 100)}%` : "—"}</b>
+                </span>
+                <span>
+                  <em>Median price</em>
+                  <b>{med == null ? "Too few sales" : money(med)}</b>
+                </span>
+                <small>{r.county} County</small>
+              </span>
+              <span className="kr-name">{name}</span>
+              <span className="kr-track">
+                <span className="kr-fill" style={{ width: `${max ? (r.count / max) * 100 : 0}%` }} />
+              </span>
+              <span className="kr-count">{r.count}</span>
+              <span className="kr-med">{med == null ? "—" : moneyCompact(med)}</span>
+            </li>
+          );
+        })}
+      </ol>
     </div>
   );
 }
 
 // Premium market header: scope-aware (selected county or the whole region). The
 // median + volume cards are driven by the 12-month history; the community and
-// cash-share cards summarise the live 30-day feed. Each card's mini-chart expands into
+// buyer cards summarise the live 30-day feed. Each card's mini-chart expands into
 // a full pop-out visual (in-flow, so it works embedded where the iframe
 // auto-resizes its height and a fixed overlay would mis-position).
-// Share of purchases made without a loan, as a ring. Needs a real sample.
-function CashRing({ mix }) {
-  const ok = mix && mix.financing_known >= 10;
-  const share = ok ? mix.cash / mix.financing_known : 0;
-  const C = 2 * Math.PI * 42;
+
+// Who bought, and how, as three flat meters. Each is a share of the sales that
+// answered that question on the transfer return; under MIN_MIX_SALES it says so
+// instead. With a county selected, a tick marks the six-county figure.
+const MIN_MIX_SALES = 10;
+function BuyerCard({ mix, regionMix }) {
+  const share = (x, n, d) => (x && x[d] >= MIN_MIX_SALES ? x[n] / x[d] : null);
+  const rows = [
+    ["Paid without a loan", "cash", "financing_known"],
+    ["Bought by a company", "company_buyers", "sales"],
+    ["Not the buyer’s main home", "not_primary_residence", "residence_known"],
+  ].map(([label, n, d]) => ({
+    label,
+    value: share(mix, n, d),
+    region: share(regionMix, n, d),
+    basis: mix ? `${mix[n].toLocaleString()} of ${mix[d].toLocaleString()}` : "",
+  }));
+  const pct = (x) => `${Math.round(x * 100)}%`;
+  const lead = rows[0];
   return (
-    <article className="kpi-card kpi-ring-card">
-      <div className="kpi-label">Paid without a loan · 30 days</div>
-      <div className="kpi-ring" tabIndex={ok ? 0 : undefined}>
-        {ok && (
-          <span className="chart-tip tile-tip" aria-hidden="true">
-            <strong>How buyers paid · last 30 days</strong>
-            <span>
-              <em>Without a loan</em>
-              <b>{mix.cash.toLocaleString()}</b>
-            </span>
-            <span>
-              <em>With a loan</em>
-              <b>{(mix.financing_known - mix.cash).toLocaleString()}</b>
-            </span>
-            <small>As reported on the state transfer return</small>
-          </span>
-        )}
-        <svg viewBox="0 0 100 100" aria-hidden="true">
-          <circle cx="50" cy="50" r="42" className="ring-track" />
-          {ok && (
-            <circle
-              cx="50"
-              cy="50"
-              r="42"
-              className="ring-value"
-              strokeDasharray={`${share * C} ${C}`}
-              transform="rotate(-90 50 50)"
-            />
-          )}
-        </svg>
-        <div className="kpi-ring-num">{ok ? `${Math.round(share * 100)}%` : "—"}</div>
-      </div>
+    <article className="kpi-card kpi-buyers">
+      <div className="kpi-label">How buyers paid · 30 days</div>
+      <div className="kpi-value">{lead.value == null ? "—" : pct(lead.value)}</div>
       <div className="kpi-meta">
         <span className="kpi-sub">
-          {ok ? `${mix.cash} of ${mix.financing_known} sales` : "Not enough sales to say"}
+          {lead.value == null ? "Not enough sales to say" : `paid without a loan · ${lead.basis} sales`}
         </span>
       </div>
+      <ul className="kpi-meters">
+        {rows.map((r) => (
+          <li key={r.label}>
+            <span className="km-label">{r.label}</span>
+            <span className="km-value">{r.value == null ? "—" : pct(r.value)}</span>
+            <span className="km-track" aria-hidden="true">
+              {r.value != null && <span className="km-fill" style={{ width: `${r.value * 100}%` }} />}
+              {r.value != null && r.region != null && (
+                <span className="km-tick" style={{ left: `${r.region * 100}%` }} />
+              )}
+            </span>
+            <span className="km-basis">
+              {r.value == null
+                ? "Too few sales to say"
+                : r.basis + (r.region != null ? ` · six counties ${pct(r.region)}` : "")}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="kpi-foot">From buyers’ answers on the state transfer return.</p>
     </article>
   );
 }
@@ -215,7 +241,7 @@ function CountyStrip({ history, useGroup, selected, onSelect, monthKey }) {
   );
 }
 
-export default function KpiHero({ history, records, mix, selectedCounty, onSelectCounty, use = "Overall", useGroup = "All" }) {
+export default function KpiHero({ history, records, mix, regionMix, selectedCounty, onSelectCounty, use = "Overall", useGroup = "All" }) {
   const scopeName = selectedCounty ? `${selectedCounty} County` : "6-County Region";
   const useWord = use === "Overall" ? "" : `${use.toLowerCase()} `;
   const geoKey = selectedCounty || "Region";
@@ -248,6 +274,8 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
       prior: (history.prior?.series[useGroup]?.[geoKey] ?? []).map((v, i) =>
         Math.min(cnt[i] ?? 0, history.prior.counts[useGroup]?.[geoKey]?.[i] ?? 0) >= MIN_YOY_SALES ? v : null
       ),
+      // Sales in the same months a year earlier (drawn as a tick on each bar).
+      priorCnt: history.prior?.counts[useGroup]?.[geoKey] ?? [],
       medianNow: med[last],
       // True year over year: the same month one year earlier.
       yoy: yoyChange(history, useGroup, geoKey, last),
@@ -279,8 +307,9 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
     for (const r of scoped) {
       const key = `${r.county}|${r.municipality}`;
       if (!m.has(key))
-        m.set(key, { key, label: muniLabel(r.municipality), short: shortMuni(r.municipality), county: r.county, count: 0 });
+        m.set(key, { key, label: muniLabel(r.municipality), short: shortMuni(r.municipality), county: r.county, count: 0, prices: [] });
       m.get(key).count += 1;
+      m.get(key).prices.push(r.sale_price);
     }
     return [...m.values()].sort((a, b) => b.count - a.count);
   }, [scoped]);
@@ -337,6 +366,16 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
   const m = medAt ?? (hasKept ? keptAt : v.last);
   const keptSalesAt = hasKept ? stats.months.indexOf(kept) : -1;
   const sAt = salesAt ?? (keptSalesAt >= 0 ? keptSalesAt : null);
+  // The sales card. Year over year compares complete months only: the current
+  // month is still filling in, its year-ago twin is not.
+  const sumTo = (a) => a.slice(0, stats.last + 1).reduce((x, y) => x + (y || 0), 0);
+  const [salesNow, salesPrior] = [sumTo(stats.cnt), sumTo(stats.priorCnt)];
+  const comparable = (a, b) => (Math.min(a ?? 0, b ?? 0) >= MIN_YOY_SALES ? pctChange(a, b) : null);
+  const salesYoy = stats.priorCnt.length ? comparable(salesNow, salesPrior) : null;
+  const sAtYoy = sAt == null ? null : comparable(stats.cnt[sAt], stats.priorCnt[sAt]);
+  let busiest = 0;
+  for (let i = 1; i <= stats.last; i++) if ((stats.cnt[i] ?? 0) > (stats.cnt[busiest] ?? 0)) busiest = i;
+  const hasPriorSales = stats.priorCnt.some((x) => x != null);
   const keep = (i) => setKept(i == null || v.months[i] === kept ? null : v.months[i]);
   // A line needs two comparable months in a row; a lone one draws nothing.
   const hasPriorLine = !five && stats.prior.some((p, i) => p != null && stats.prior[i + 1] != null);
@@ -498,10 +537,10 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
           monthKey={hasKept ? kept : null}
         />
 
-        <article className="kpi-card">
+        <article className="kpi-card kpi-sales">
           <ExpandBtn onClick={() => setExpanded("sales")} label="monthly sales" />
           <div className="kpi-label">
-            {sAt == null ? "Sales · past 12 months" : `Sales · ${monthLong(stats.months[sAt])}`}
+            {sAt == null ? "Sales recorded · past 12 months" : `Sales recorded · ${monthLong(stats.months[sAt])}`}
           </div>
           <div className="kpi-value">
             {sAt == null ? (
@@ -511,18 +550,28 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
             )}
           </div>
           <div className="kpi-meta">
-            <span className="kpi-sub">
-              {sAt == null
-                ? `${Math.round(stats.totalSales / 12).toLocaleString()} / month avg`
-                : sAt > stats.last
-                  ? "month still in progress"
-                  : "recorded sales"}
-            </span>
+            {sAt == null ? (
+              salesYoy == null ? (
+                <span className="kpi-sub">{Math.round(stats.totalSales / 12).toLocaleString()} a month on average</span>
+              ) : (
+                <span className={`kpi-chip ${salesYoy >= 0 ? "up" : "down"}`}>
+                  {arrow(salesYoy)} vs. the same months a year earlier
+                </span>
+              )
+            ) : sAt > stats.last ? (
+              <span className="kpi-sub">month still in progress</span>
+            ) : sAtYoy == null ? (
+              <span className="kpi-sub">too few sales to compare with a year earlier</span>
+            ) : (
+              <span className={`kpi-chip ${sAtYoy >= 0 ? "up" : "down"}`}>{arrow(sAtYoy)} vs. a year earlier</span>
+            )}
           </div>
           <div className="kpi-spark">
             <TrendScrubber
               kind="bars"
               values={stats.cnt}
+              prior={hasPriorSales ? stats.priorCnt : null}
+              labels={stats.months.map((k) => monthName(k)[0])}
               active={salesAt}
               onActive={setSalesAt}
               selected={keptSalesAt >= 0 ? keptSalesAt : null}
@@ -532,6 +581,7 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
                 title: monthLong(stats.months[i]) + (i > stats.last ? " (partial month)" : ""),
                 rows: [
                   ["Sales recorded", (stats.cnt[i] ?? 0).toLocaleString()],
+                  ...(stats.priorCnt[i] != null ? [["A year earlier", stats.priorCnt[i].toLocaleString()]] : []),
                   ["Median price", stats.med[i] == null ? "—" : money(stats.med[i])],
                 ],
               })}
@@ -539,32 +589,54 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
               describe={(i) => `${monthLong(stats.months[i])}: ${(stats.cnt[i] ?? 0).toLocaleString()} sales`}
             />
           </div>
+          <dl className="kpi-facts">
+            <div>
+              <dt>Busiest month</dt>
+              <dd>
+                {monthName(stats.months[busiest])} · {(stats.cnt[busiest] ?? 0).toLocaleString()}
+              </dd>
+            </div>
+            <div>
+              <dt>Latest full month</dt>
+              <dd>
+                {monthName(stats.months[stats.last])} · {(stats.cnt[stats.last] ?? 0).toLocaleString()}
+              </dd>
+            </div>
+            <div>
+              <dt>Monthly average</dt>
+              <dd>{Math.round(salesNow / (stats.last + 1)).toLocaleString()}</dd>
+            </div>
+          </dl>
+          {hasPriorSales && (
+            <p className="kpi-foot kpi-key" aria-hidden="true">
+              <i /> same month a year earlier
+              <b /> month still in progress
+            </p>
+          )}
         </article>
 
-        <article className="kpi-card">
+        <article className="kpi-card kpi-communities">
           {communities.length > 0 && (
             <ExpandBtn onClick={() => setExpanded("community")} label="most active communities" />
           )}
-          <div className="kpi-label">Most active community · 30 days</div>
+          <div className="kpi-label">Busiest communities · 30 days</div>
           {topCommunity ? (
             <>
               <div className="kpi-value kpi-value-text">{topCommunity.label}</div>
               <div className="kpi-meta">
                 <span className="kpi-sub">
-                  {topCommunity.count} {topCommunity.count === 1 ? "sale" : "sales"}
-                  {selectedCounty ? "" : ` · ${topCommunity.county}`}
+                  {topCommunity.count} of {scoped.length.toLocaleString()} sales
+                  {selectedCounty ? "" : ` · ${topCommunity.county} County`}
                 </span>
               </div>
-              <div className="kpi-spark">
-                <MiniHBars rows={communities.slice(0, 3)} max={topCommunity.count} total={scoped.length} />
-              </div>
+              <CommunityRows rows={communities.slice(0, 6)} max={topCommunity.count} total={scoped.length} />
             </>
           ) : (
             <div className="kpi-value">—</div>
           )}
         </article>
 
-        <CashRing mix={mix} />
+        <BuyerCard mix={mix} regionMix={selectedCounty ? regionMix : null} />
       </div>
 
       {detail && (

@@ -273,6 +273,7 @@ export default function App() {
         history={history}
         records={all}
         mix={feed.market_mix?.[historyGroup(filters.use)]?.[filters.county || "Region"]}
+        regionMix={feed.market_mix?.[historyGroup(filters.use)]?.Region}
         selectedCounty={filters.county}
         onSelectCounty={selectCounty}
         use={filters.use}
