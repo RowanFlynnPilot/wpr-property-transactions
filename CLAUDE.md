@@ -377,6 +377,15 @@ Matched to wausaupilotandreview.com (2026-07-04 brand pass):
   city and a town keeps its type), *How buyers paid* (`BuyerCard`: three flat
   meters from `market_mix` totals, each needing 10 answers; with a county
   selected a tick marks the six-county share). The ring and mini-bars are gone.
+- **Bottom cards drive the list (2026-12-15):** a community row filters the Sales
+  list to it (and its county) and scrolls the tabs into view; "Bought by a
+  company" sets the Buyer filter; a sales bar keeps that month, the same `kept`
+  as the lead chart. The loan and main-home meters are NOT clickable: those
+  answers are published as totals only (decision 7), so no list can follow them.
+- **Sales table sizing (2026-12-15):** above 900px the table is
+  `table-layout: fixed` with percentage columns, so all eight columns fit the
+  frame with no sideways scroll (auto layout hid Buyer and Price at embed
+  widths). At 900px and below each row is a labelled card.
 - **Chart accessibility:** every chart drawing is `aria-hidden` and paired with a
   `ChartDataTable` (visually hidden table, same numbers) — or with visible text that
   already carries every value. New charts follow the same rule.

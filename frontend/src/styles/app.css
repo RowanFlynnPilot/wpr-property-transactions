@@ -565,7 +565,7 @@ h2 {
    row collapses into a labelled card. Every field stays visible — nothing is
    clipped or hidden behind a horizontal scroll. data-label on each <td> (set in
    TransactionTable.jsx) supplies the field name via ::before. */
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   /* Scoped to the transactions wrapper only — the shared .table-wrap class also
      wraps the dense numeric County detail table, which keeps its own scroll. */
   .txn-wrap {
@@ -3559,7 +3559,7 @@ h2 {
   margin-top: 0.7rem;
 }
 .kpi-rows-head,
-.kpi-rows li {
+.kpi-rows li button {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 1.6rem 3.1rem;
   align-items: center;
@@ -3585,10 +3585,41 @@ h2 {
   padding: 0;
 }
 .kpi-rows li {
-  position: relative;
-  padding: 0.32rem 0;
   border-bottom: 1px solid var(--wpr-rule);
+}
+.kpi-rows li button {
+  position: relative;
+  width: 100%;
+  padding: 0.32rem 0.3rem;
+  margin: 0 -0.3rem;
+  width: calc(100% + 0.6rem);
+  background: none;
+  border: 0;
   font-size: 0.8rem;
+  text-align: left;
+  cursor: pointer;
+}
+.kpi-rows li button:hover {
+  background: #f4f4f1;
+}
+.kpi-rows li button.on {
+  background: var(--wpr-ink);
+}
+.kpi-rows li button.on .kr-name,
+.kpi-rows li button.on .kr-count,
+.kpi-rows li button.on .kr-med {
+  color: #fff;
+}
+.kpi-rows li button.on .kr-track {
+  background: #555;
+}
+.kpi-rows li button:hover .tile-tip,
+.kpi-rows li button:focus-visible .tile-tip {
+  display: block;
+}
+.kpi-rows li button:focus-visible {
+  outline: 2px solid var(--wpr-teal);
+  outline-offset: 1px;
 }
 .kpi-rows li:last-child {
   border-bottom: 0;
@@ -3702,5 +3733,85 @@ h2 {
   .kpi-meters li {
     border-bottom: 0;
     align-content: start;
+  }
+}
+
+/* A meter the sales list can follow. */
+.km-pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.5rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.km-pick i {
+  font-style: normal;
+  font-size: 0.66rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--wpr-teal-dark, #2b655d);
+  border-bottom: 1px solid currentColor;
+}
+.km-pick.on i {
+  color: #fff;
+  background: var(--wpr-ink);
+  border: 0;
+  padding: 0.1rem 0.35rem;
+}
+.km-pick:focus-visible {
+  outline: 2px solid var(--wpr-teal);
+  outline-offset: 2px;
+}
+.kpi-sales .scrub-plot {
+  cursor: pointer;
+}
+
+/* Sales table, wide layout: fixed column shares so all eight columns always fit
+   the frame. With automatic sizing the party floors and no-wrap cells pushed
+   Buyer and Price off the right edge at embed widths (about 900-1250px), behind
+   a sideways scroll readers did not find. Below 900px rows become cards. */
+@media (min-width: 901px) {
+  .txn-wrap {
+    overflow-x: visible;
+  }
+  .txn-table {
+    table-layout: fixed;
+  }
+  .txn-table th:nth-child(1) { width: 11.5%; }
+  .txn-table th:nth-child(2) { width: 12%; }
+  .txn-table th:nth-child(3) { width: 9%; }
+  .txn-table th:nth-child(4) { width: 12.5%; }
+  .txn-table th:nth-child(5) { width: 15%; }
+  .txn-table th:nth-child(6) { width: 14.5%; }
+  .txn-table th:nth-child(7) { width: 14.5%; }
+  .txn-table th:nth-child(8) { width: 11%; }
+  .txn-table .party {
+    min-width: 0;
+    max-width: none;
+  }
+  .txn-table td .cell-sub {
+    max-width: 100%;
+  }
+}
+@media (min-width: 901px) and (max-width: 1180px) {
+  .txn-table {
+    font-size: 0.8rem;
+  }
+  .txn-table td,
+  .txn-table th button {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+}
+@media (min-width: 901px) {
+  /* A long use label ("Productive forest land") wraps inside its column. */
+  .txn-table .use-badge {
+    white-space: normal;
+    max-width: 100%;
   }
 }

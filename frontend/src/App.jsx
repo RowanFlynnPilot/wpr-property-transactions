@@ -207,6 +207,24 @@ export default function App() {
     if (!clearing) setTab("sales");
   };
 
+  // The bottom cards under the headline filter the sales list: bring the list
+  // into view so the reader sees it change (inside the WordPress frame this
+  // scrolls the frame, not the page around it).
+  const showList = () => {
+    setTab("sales");
+    requestAnimationFrame(() => document.querySelector(".tabs")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  };
+  const selectCommunity = (county, muni) => {
+    const clearing = filters.county === county && filters.municipality === muni;
+    selectMapPoint(county, muni);
+    if (!clearing) showList();
+  };
+  const selectBuyerType = (type) => {
+    const clearing = filters.buyerType === type;
+    setFilters((f) => ({ ...f, buyerType: clearing ? "" : type }));
+    if (!clearing) showList();
+  };
+
   const selectedKey =
     filters.county && filters.municipality
       ? `${filters.county}|${filters.municipality}`
@@ -276,6 +294,10 @@ export default function App() {
         regionMix={feed.market_mix?.[historyGroup(filters.use)]?.Region}
         selectedCounty={filters.county}
         onSelectCounty={selectCounty}
+        selectedCommunity={selectedKey}
+        onSelectCommunity={selectCommunity}
+        buyerType={filters.buyerType}
+        onSelectBuyerType={selectBuyerType}
         use={filters.use}
         useGroup={historyGroup(filters.use)}
       />

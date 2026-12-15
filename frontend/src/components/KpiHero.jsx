@@ -63,7 +63,7 @@ function ExpandBtn({ onClick, label }) {
 // property there typically sold for. A typical price needs three sales, the
 // same floor as the map.
 const MIN_COMMUNITY_MEDIAN = 3;
-function CommunityRows({ rows, max, total }) {
+function CommunityRows({ rows, max, total, selected, onSelect }) {
   // "Medford" the city and "Medford" the town share a short name: keep the
   // type on any name that appears twice.
   const shorts = rows.map((r) => r.short);
@@ -79,7 +79,14 @@ function CommunityRows({ rows, max, total }) {
           const med = r.prices.length >= MIN_COMMUNITY_MEDIAN ? median(r.prices) : null;
           const name = shorts.filter((x) => x === r.short).length > 1 ? r.label : r.short;
           return (
-            <li key={r.key} tabIndex={0}>
+            <li key={r.key}>
+              <button
+                type="button"
+                className={selected === r.key ? "on" : ""}
+                aria-pressed={selected === r.key}
+                aria-label={`${r.label}: ${r.count} sales. ${selected === r.key ? "Show all communities" : "Show these sales in the list"}`}
+                onClick={() => onSelect(r.county, r.muni)}
+              >
               <span className="chart-tip tile-tip" aria-hidden="true">
                 <strong>{r.label}</strong>
                 <span>
@@ -94,7 +101,9 @@ function CommunityRows({ rows, max, total }) {
                   <em>Median price</em>
                   <b>{med == null ? "Too few sales" : money(med)}</b>
                 </span>
-                <small>{r.county} County</small>
+                <small>
+                  {r.county} County · {selected === r.key ? "Click to show all communities" : "Click to list these sales"}
+                </small>
               </span>
               <span className="kr-name">{name}</span>
               <span className="kr-track">
@@ -102,6 +111,7 @@ function CommunityRows({ rows, max, total }) {
               </span>
               <span className="kr-count">{r.count}</span>
               <span className="kr-med">{med == null ? "—" : moneyCompact(med)}</span>
+              </button>
             </li>
           );
         })}
@@ -120,14 +130,16 @@ function CommunityRows({ rows, max, total }) {
 // answered that question on the transfer return; under MIN_MIX_SALES it says so
 // instead. With a county selected, a tick marks the six-county figure.
 const MIN_MIX_SALES = 10;
-function BuyerCard({ mix, regionMix }) {
+function BuyerCard({ mix, regionMix, buyerType, onSelectBuyerType }) {
   const share = (x, n, d) => (x && x[d] >= MIN_MIX_SALES ? x[n] / x[d] : null);
   const rows = [
     ["Paid without a loan", "cash", "financing_known"],
-    ["Bought by a company", "company_buyers", "sales"],
+    // The one meter the sales list can follow: buyer type is published per sale.
+    ["Bought by a company", "company_buyers", "sales", "Company"],
     ["Not the buyer’s main home", "not_primary_residence", "residence_known"],
-  ].map(([label, n, d]) => ({
+  ].map(([label, n, d, filter]) => ({
     label,
+    filter,
     value: share(mix, n, d),
     region: share(regionMix, n, d),
     basis: mix ? `${mix[n].toLocaleString()} of ${mix[d].toLocaleString()}` : "",
@@ -146,7 +158,19 @@ function BuyerCard({ mix, regionMix }) {
       <ul className="kpi-meters">
         {rows.map((r) => (
           <li key={r.label}>
-            <span className="km-label">{r.label}</span>
+            {r.filter && r.value != null ? (
+              <button
+                type="button"
+                className={`km-label km-pick${buyerType === r.filter ? " on" : ""}`}
+                aria-pressed={buyerType === r.filter}
+                onClick={() => onSelectBuyerType(r.filter)}
+              >
+                {r.label}
+                <i>{buyerType === r.filter ? "Showing in the list · clear" : "List these sales"}</i>
+              </button>
+            ) : (
+              <span className="km-label">{r.label}</span>
+            )}
             <span className="km-value">{r.value == null ? "—" : pct(r.value)}</span>
             <span className="km-track" aria-hidden="true">
               {r.value != null && <span className="km-fill" style={{ width: `${r.value * 100}%` }} />}
@@ -162,7 +186,10 @@ function BuyerCard({ mix, regionMix }) {
           </li>
         ))}
       </ul>
-      <p className="kpi-foot">From buyers’ answers on the state transfer return.</p>
+      <p className="kpi-foot">
+        From buyers’ answers on the state transfer return. Loans and main-home answers are published as totals
+        only, so the list cannot show them sale by sale.
+      </p>
     </article>
   );
 }
@@ -241,7 +268,7 @@ function CountyStrip({ history, useGroup, selected, onSelect, monthKey }) {
   );
 }
 
-export default function KpiHero({ history, records, mix, regionMix, selectedCounty, onSelectCounty, use = "Overall", useGroup = "All" }) {
+export default function KpiHero({ history, records, mix, regionMix, selectedCounty, onSelectCounty, selectedCommunity, onSelectCommunity, buyerType, onSelectBuyerType, use = "Overall", useGroup = "All" }) {
   const scopeName = selectedCounty ? `${selectedCounty} County` : "6-County Region";
   const useWord = use === "Overall" ? "" : `${use.toLowerCase()} `;
   const geoKey = selectedCounty || "Region";
@@ -307,7 +334,7 @@ export default function KpiHero({ history, records, mix, regionMix, selectedCoun
     for (const r of scoped) {
       const key = `${r.county}|${r.municipality}`;
       if (!m.has(key))
-        m.set(key, { key, label: muniLabel(r.municipality), short: shortMuni(r.municipality), county: r.county, count: 0, prices: [] });
+        m.set(key, { key, label: muniLabel(r.municipality), short: shortMuni(r.municipality), county: r.county, muni: r.municipality, count: 0, prices: [] });
       m.get(key).count += 1;
       m.get(key).prices.push(r.sale_price);
     }
@@ -575,6 +602,8 @@ export default function KpiHero({ history, records, mix, regionMix, selectedCoun
               active={salesAt}
               onActive={setSalesAt}
               selected={keptSalesAt >= 0 ? keptSalesAt : null}
+              // Same kept month as the lead chart: the tiles and this card follow.
+              onSelect={(i) => setKept(i == null || stats.months[i] === kept ? null : stats.months[i])}
               restIndex={stats.last}
               color={AMBER}
               tip={(i) => ({
@@ -609,7 +638,7 @@ export default function KpiHero({ history, records, mix, regionMix, selectedCoun
           </dl>
           {hasPriorSales && (
             <p className="kpi-foot kpi-key" aria-hidden="true">
-              <i /> same month a year earlier
+              Click a month to keep it. <i /> same month a year earlier
               <b /> month still in progress
             </p>
           )}
@@ -629,14 +658,25 @@ export default function KpiHero({ history, records, mix, regionMix, selectedCoun
                   {selectedCounty ? "" : ` · ${topCommunity.county} County`}
                 </span>
               </div>
-              <CommunityRows rows={communities.slice(0, 6)} max={topCommunity.count} total={scoped.length} />
+              <CommunityRows
+                rows={communities.slice(0, 6)}
+                max={topCommunity.count}
+                total={scoped.length}
+                selected={selectedCommunity}
+                onSelect={onSelectCommunity}
+              />
             </>
           ) : (
             <div className="kpi-value">—</div>
           )}
         </article>
 
-        <BuyerCard mix={mix} regionMix={selectedCounty ? regionMix : null} />
+        <BuyerCard
+          mix={mix}
+          regionMix={selectedCounty ? regionMix : null}
+          buyerType={buyerType}
+          onSelectBuyerType={onSelectBuyerType}
+        />
       </div>
 
       {detail && (
