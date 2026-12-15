@@ -1,40 +1,40 @@
 {
-  "generated_on": "2026-12-10",
-  "week_start": "2026-12-04",
-  "week_end": "2026-12-10",
-  "sales": 94,
-  "total_volume": 28412975,
-  "median_home_price": 230000,
-  "home_sales": 73,
+  "generated_on": "2026-12-15",
+  "week_start": "2026-12-09",
+  "week_end": "2026-12-15",
+  "sales": 116,
+  "total_volume": 34441484,
+  "median_home_price": 236000,
+  "home_sales": 100,
   "by_county": {
-    "Marathon": 27,
-    "Lincoln": 10,
-    "Langlade": 5,
-    "Taylor": 12,
-    "Shawano": 18,
-    "Portage": 22
+    "Marathon": 46,
+    "Lincoln": 15,
+    "Langlade": 10,
+    "Taylor": 8,
+    "Shawano": 16,
+    "Portage": 21
   },
   "most_active_community": {
-    "municipality": "Shawano, City of",
-    "county": "Shawano",
-    "sales": 7
+    "municipality": "Wausau, City of",
+    "county": "Marathon",
+    "sales": 11
   },
   "top_sales": [
     {
-      "address": "190 Medford Plz",
-      "municipality": "Medford, City of",
-      "county": "Taylor",
+      "address": "316 S. 3rd Avenue",
+      "municipality": "Edgar, Village of",
+      "county": "Marathon",
       "property_use": "Commercial",
-      "sale_price": 3000000,
-      "recorded_date": "2026-12-07"
+      "sale_price": 3004400,
+      "recorded_date": "2026-12-14"
     },
     {
-      "address": "2602 E Main St",
-      "municipality": "Merrill, City of",
-      "county": "Lincoln",
-      "property_use": "Commercial",
-      "sale_price": 1400000,
-      "recorded_date": "2026-12-08"
+      "address": "148529 Bird Lane",
+      "municipality": "Knowlton, Town of",
+      "county": "Marathon",
+      "property_use": "Single family",
+      "sale_price": 2698500,
+      "recorded_date": "2026-12-15"
     },
     {
       "address": "11345/11395 Johnson Ave",
@@ -53,14 +53,14 @@
       "recorded_date": "2026-12-09"
     },
     {
-      "address": "4302 River Bend Rd",
-      "municipality": "Weston, Village of",
-      "county": "Marathon",
+      "address": "Oak View Dr",
+      "municipality": "Washington, Town of",
+      "county": "Shawano",
       "property_use": "Single family",
-      "sale_price": 795000,
-      "recorded_date": "2026-12-07"
+      "sale_price": 800000,
+      "recorded_date": "2026-12-11"
     }
   ],
-  "text": "94 property sales totaling $28,412,975 were recorded across the six-county region Dec 4-10. The median single-family home sold for $230,000. The largest sale was $3,000,000 for 190 Medford Plz in Medford.",
+  "text": "116 property sales totaling $34,441,484 were recorded across the six-county region Dec 9-15. The median single-family home sold for $236,000. The largest sale was $3,004,400 for 316 S. 3rd Avenue in Edgar.",
   "url": "https://wausaupilotandreview.com/property-transactions/"
 }

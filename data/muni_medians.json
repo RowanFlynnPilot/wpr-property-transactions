@@ -1,5 +1,5 @@
 {
-  "generated_on": "2026-12-14",
+  "generated_on": "2026-12-15",
   "use_group": "Single family",
   "months": [
     "2026-01",
@@ -140,8 +140,8 @@
     {
       "county": "Lincoln",
       "municipality": "Bradley, Town of",
-      "median": 247500,
-      "count": 92
+      "median": 245200,
+      "count": 94
     },
     {
       "county": "Lincoln",
@@ -170,8 +170,8 @@
     {
       "county": "Lincoln",
       "municipality": "Merrill, City of",
-      "median": 159900,
-      "count": 183
+      "median": 159950,
+      "count": 184
     },
     {
       "county": "Lincoln",
@@ -183,7 +183,7 @@
       "county": "Lincoln",
       "municipality": "Pine River, Town of",
       "median": 313000,
-      "count": 28
+      "count": 30
     },
     {
       "county": "Lincoln",
@@ -422,14 +422,14 @@
     {
       "county": "Marathon",
       "municipality": "Knowlton, Town of",
-      "median": 415000,
-      "count": 36
+      "median": 420000,
+      "count": 37
     },
     {
       "county": "Marathon",
       "municipality": "Kronenwetter, Village of",
-      "median": 332000,
-      "count": 115
+      "median": 332500,
+      "count": 116
     },
     {
       "county": "Marathon",
@@ -470,8 +470,8 @@
     {
       "county": "Marathon",
       "municipality": "Mosinee, Town of",
-      "median": 154900,
-      "count": 32
+      "median": 130000,
+      "count": 33
     },
     {
       "county": "Marathon",
@@ -519,13 +519,13 @@
       "county": "Marathon",
       "municipality": "Rothschild, Village of",
       "median": 260000,
-      "count": 85
+      "count": 86
     },
     {
       "county": "Marathon",
       "municipality": "Schofield, City of",
-      "median": 175000,
-      "count": 51
+      "median": 175500,
+      "count": 52
     },
     {
       "county": "Marathon",
@@ -542,8 +542,8 @@
     {
       "county": "Marathon",
       "municipality": "Stettin, Town of",
-      "median": 512500,
-      "count": 32
+      "median": 510000,
+      "count": 33
     },
     {
       "county": "Marathon",
@@ -566,8 +566,8 @@
     {
       "county": "Marathon",
       "municipality": "Wausau, City of",
-      "median": 194450,
-      "count": 614
+      "median": 193500,
+      "count": 618
     },
     {
       "county": "Marathon",
@@ -585,7 +585,7 @@
       "county": "Marathon",
       "municipality": "Weston, Village of",
       "median": 318672,
-      "count": 204
+      "count": 206
     },
     {
       "county": "Marathon",
@@ -686,8 +686,8 @@
     {
       "county": "Portage",
       "municipality": "Linwood, Town of",
-      "median": 160000,
-      "count": 18
+      "median": 165000,
+      "count": 19
     },
     {
       "county": "Portage",
@@ -722,8 +722,8 @@
     {
       "county": "Portage",
       "municipality": "Plover, Village of",
-      "median": 326900,
-      "count": 173
+      "median": 326450,
+      "count": 174
     },
     {
       "county": "Portage",
@@ -740,8 +740,8 @@
     {
       "county": "Portage",
       "municipality": "Stevens Point, City of",
-      "median": 245000,
-      "count": 311
+      "median": 244900,
+      "count": 313
     },
     {
       "county": "Portage",
@@ -1040,8 +1040,8 @@
     {
       "county": "Taylor",
       "municipality": "Grover, Town of",
-      "median": 192450,
-      "count": 8
+      "median": 185000,
+      "count": 9
     },
     {
       "county": "Taylor",
@@ -1089,7 +1089,7 @@
       "county": "Taylor",
       "municipality": "Medford, City of",
       "median": 190000,
-      "count": 68
+      "count": 69
     },
     {
       "county": "Taylor",
@@ -9074,7 +9074,8 @@
         465000
       ],
       "Marathon|Knowlton, Town of": [
-        452000
+        452000,
+        2698500
       ],
       "Marathon|Kronenwetter, Village of": [
         201740,
@@ -9082,6 +9083,7 @@
         297000,
         350000,
         438500,
+        465000,
         749900
       ],
       "Marathon|Maine, Village of": [
@@ -9101,6 +9103,7 @@
         244900
       ],
       "Marathon|Mosinee, Town of": [
+        74900,
         280000,
         890810
       ],
@@ -9117,14 +9120,17 @@
         458000
       ],
       "Marathon|Rothschild, Village of": [
-        307900
+        307900,
+        325000
       ],
       "Marathon|Schofield, City of": [
         90000,
         190000,
+        210000,
         225000
       ],
       "Marathon|Stettin, Town of": [
+        275000,
         275000
       ],
       "Marathon|Wausau, City of": [
@@ -9135,6 +9141,9 @@
         100000,
         114000,
         145000,
+        150000,
+        155000,
+        169453,
         171500,
         174000,
         177000,
@@ -9145,6 +9154,7 @@
         240000,
         270000,
         285000,
+        387500,
         506000
       ],
       "Marathon|Wausau, Town of": [
@@ -9154,8 +9164,10 @@
       ],
       "Marathon|Weston, Village of": [
         285000,
+        305000,
         309900,
         496000,
+        685000,
         795000
       ],
       "Lincoln|Birch, Town of": [
@@ -9163,7 +9175,9 @@
         287000
       ],
       "Lincoln|Bradley, Town of": [
+        75000,
         100000,
+        245400,
         307500,
         463000
       ],
@@ -9181,6 +9195,7 @@
       "Lincoln|Merrill, City of": [
         132500,
         157250,
+        177900,
         195000
       ],
       "Lincoln|Merrill, Town of": [
@@ -9188,7 +9203,9 @@
         153000
       ],
       "Lincoln|Pine River, Town of": [
-        307000
+        300000,
+        307000,
+        720000
       ],
       "Lincoln|Rock Falls, Town of": [
         385000,
@@ -9243,7 +9260,8 @@
         25000
       ],
       "Taylor|Grover, Town of": [
-        18000
+        18000,
+        150000
       ],
       "Taylor|Hammel, Town of": [
         10000,
@@ -9255,6 +9273,7 @@
       "Taylor|Medford, City of": [
         113000,
         163000,
+        188500,
         385000
       ],
       "Taylor|Medford, Town of": [
@@ -9359,7 +9378,8 @@
         493000
       ],
       "Portage|Linwood, Town of": [
-        165000
+        165000,
+        227000
       ],
       "Portage|New Hope, Town of": [
         740000
@@ -9369,6 +9389,7 @@
       ],
       "Portage|Plover, Village of": [
         130000,
+        240000,
         245000,
         293000,
         310000,
@@ -9385,12 +9406,14 @@
       ],
       "Portage|Stevens Point, City of": [
         75000,
+        155000,
         159900,
         167061,
         170000,
         185000,
         199900,
         211000,
+        215000,
         215000,
         217500,
         228000,
