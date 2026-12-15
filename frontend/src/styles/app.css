@@ -1194,8 +1194,11 @@ h2 {
 }
 .sb-left {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1.15rem;
+  justify-content: center;
+  gap: 0.6rem 1.15rem;
+  max-width: 100%;
 }
 .sb-eyebrow {
   font-family: var(--font-ui);
@@ -1209,8 +1212,12 @@ h2 {
 .sb-logo {
   /* Taller than the old wide wordmark — this is a square, 4-line stacked
      lockup, so it needs more height to keep the service-line text legible. */
-  height: 96px;
+  height: auto;
   width: auto;
+  max-height: 96px;
+  /* A wide wordmark is capped by width instead, and never wider than the card
+     (on a phone it used to run off both edges). */
+  max-width: min(100%, 300px);
   display: block;
 }
 .sb-name {
