@@ -143,12 +143,28 @@ function CashRing({ mix }) {
 
 // One tile per county: latest complete month's median, the change on a year
 // earlier, and the 12-month line. Clicking a tile scopes the whole tool to it.
-function CountyStrip({ history, useGroup, selected, onSelect }) {
+// `monthKey` (a month kept on the lead chart) moves every tile to that month;
+// a month older than the trailing year is read from the five-year series.
+function CountyStrip({ history, useGroup, selected, onSelect, monthKey }) {
+  const at = monthKey ? history.months.indexOf(monthKey) : -1;
+  const fullAt = monthKey && at < 0 ? history.full?.months.indexOf(monthKey) ?? -1 : -1;
   const tiles = Object.keys(history.series[useGroup] ?? {})
     .filter((k) => k !== "Region")
     .map((county) => {
       const med = history.series[useGroup][county];
-      const last = latestCompleteIndex(history.months, med);
+      if (fullAt >= 0) {
+        const fMed = history.full.series[useGroup]?.[county] ?? [];
+        const fCnt = history.full.counts[useGroup]?.[county] ?? [];
+        return {
+          county,
+          med,
+          month: monthLong(monthKey),
+          sales: fCnt[fullAt] ?? 0,
+          value: fMed[fullAt] ?? null,
+          yoy: fMed[fullAt] == null ? null : floorChange(fMed, fCnt, fullAt, fullAt - 12),
+        };
+      }
+      const last = at >= 0 ? at : latestCompleteIndex(history.months, med);
       return {
         county,
         med,
@@ -209,6 +225,9 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
   const [salesAt, setSalesAt] = useState(null);
   // Lead chart period: the trailing year (with last year's line) or all five years.
   const [range, setRange] = useState("1y");
+  // A month the reader clicked on the lead chart (its "YYYY-MM" key): the lead
+  // card, the county tiles and the sales card stay on it until it is cleared.
+  const [kept, setKept] = useState(null);
   const detailRef = useRef(null);
 
   const stats = useMemo(() => {
@@ -311,8 +330,14 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
   // The lead card reads from one of two series: the trailing year or five years.
   const five = range === "5y" && long != null;
   const v = five ? long : stats;
-  // The month being read out: under the pointer, else the latest complete month.
-  const m = medAt ?? v.last;
+  // The month being read out: under the pointer, else the kept month, else the
+  // latest complete month.
+  const keptAt = kept ? v.months.indexOf(kept) : -1;
+  const hasKept = keptAt >= 0;
+  const m = medAt ?? (hasKept ? keptAt : v.last);
+  const keptSalesAt = hasKept ? stats.months.indexOf(kept) : -1;
+  const sAt = salesAt ?? (keptSalesAt >= 0 ? keptSalesAt : null);
+  const keep = (i) => setKept(i == null || v.months[i] === kept ? null : v.months[i]);
   // A line needs two comparable months in a row; a lone one draws nothing.
   const hasPriorLine = !five && stats.prior.some((p, i) => p != null && stats.prior[i + 1] != null);
   const mMed = v.med[m];
@@ -344,7 +369,7 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
   return (
     <section className="kpi" aria-label="Market summary">
       <div className="kpi-grid">
-        <article className={`kpi-lead${medAt != null ? " scrubbing" : ""}`}>
+        <article className={`kpi-lead${medAt != null ? " scrubbing" : ""}${hasKept ? " kept" : ""}`}>
           <ExpandBtn onClick={() => setExpanded("median")} label="median price trend" />
           <div className="kpi-lead-copy">
             <div className="kpi-lead-tags">
@@ -356,7 +381,7 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
               {m > v.last && <span className="partial-tag"> · partial month</span>}
             </div>
             <div className="kpi-lead-value">
-              {mMed == null ? "—" : medAt == null ? <MoneyValue target={mMed} /> : money(mMed)}
+              {mMed == null ? "—" : medAt == null && !hasKept ? <MoneyValue target={mMed} /> : money(mMed)}
             </div>
             <div className="kpi-meta">
               {mLong != null && (
@@ -380,7 +405,7 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
               )}
             </div>
             <p className="kpi-lead-note">
-              {medAt == null
+              {medAt == null && !hasKept
                 ? restNote
                 : `${(v.cnt[m] ?? 0).toLocaleString()} sales recorded` +
                   (!five && stats.prior[m] != null ? ` · ${money(stats.prior[m])} a year earlier` : "")}
@@ -397,6 +422,7 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
                     className={range === id ? "on" : ""}
                     onClick={() => {
                       setMedAt(null);
+                      setKept(null);
                       setRange(id);
                       track("Chart Period", { period: id });
                     }}
@@ -415,6 +441,8 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
               labels={v.months.map((k) => (five ? (k.endsWith("-01") ? k.slice(0, 4) : "") : monthName(k)))}
               active={medAt}
               onActive={setMedAt}
+              selected={hasKept ? keptAt : null}
+              onSelect={keep}
               restIndex={v.last}
               color={TEAL}
               formatExtreme={moneyCompact}
@@ -445,30 +473,48 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
               {hasPriorLine && (
 <span className="lg-prior">Same months a year earlier</span>
               )}
-              <span className="lg-hint">Move across the chart to read any month</span>
+              <span className="lg-hint">Move across the chart to read a month; click or tap one to keep it</span>
             </div>
           </div>
         </article>
 
-        <CountyStrip history={history} useGroup={useGroup} selected={selectedCounty} onSelect={onSelectCounty} />
+        {hasKept && (
+          <div className="kpi-kept" role="status">
+            <span>
+              Showing <strong>{monthLong(kept)}</strong>
+              {keptAt > v.last ? " (partial month)" : ""} in the figures below
+            </span>
+            <button type="button" onClick={() => setKept(null)}>
+              Back to {monthLong(v.months[v.last])}
+            </button>
+          </div>
+        )}
+
+        <CountyStrip
+          history={history}
+          useGroup={useGroup}
+          selected={selectedCounty}
+          onSelect={onSelectCounty}
+          monthKey={hasKept ? kept : null}
+        />
 
         <article className="kpi-card">
           <ExpandBtn onClick={() => setExpanded("sales")} label="monthly sales" />
           <div className="kpi-label">
-            {salesAt == null ? "Sales · past 12 months" : `Sales · ${monthLong(stats.months[salesAt])}`}
+            {sAt == null ? "Sales · past 12 months" : `Sales · ${monthLong(stats.months[sAt])}`}
           </div>
           <div className="kpi-value">
-            {salesAt == null ? (
+            {sAt == null ? (
               <NumberValue target={stats.totalSales} />
             ) : (
-              (stats.cnt[salesAt] ?? 0).toLocaleString()
+              (stats.cnt[sAt] ?? 0).toLocaleString()
             )}
           </div>
           <div className="kpi-meta">
             <span className="kpi-sub">
-              {salesAt == null
+              {sAt == null
                 ? `${Math.round(stats.totalSales / 12).toLocaleString()} / month avg`
-                : salesAt > stats.last
+                : sAt > stats.last
                   ? "month still in progress"
                   : "recorded sales"}
             </span>
@@ -479,6 +525,7 @@ export default function KpiHero({ history, records, mix, selectedCounty, onSelec
               values={stats.cnt}
               active={salesAt}
               onActive={setSalesAt}
+              selected={keptSalesAt >= 0 ? keptSalesAt : null}
               restIndex={stats.last}
               color={AMBER}
               tip={(i) => ({

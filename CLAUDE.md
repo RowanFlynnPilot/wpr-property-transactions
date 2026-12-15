@@ -363,6 +363,13 @@ Matched to wausaupilotandreview.com (2026-07-04 brand pass):
   `TrendScrubber` takes a `tip(i)` prop for the box that follows the pointer;
   tiles, rows and the ring carry a `.tile-tip` child shown on hover/focus. They
   are `aria-hidden` decoration — the same figures stay in text or a data table.
+- **Keeping a month (2026-12-15):** clicking, tapping or pressing Enter on a month
+  of the lead chart keeps it (`kept` in `KpiHero`, `selected`/`onSelect` on
+  `TrendScrubber`): the lead card, the six county tiles and the sales card show
+  that month until "Back to <latest month>", a second click on it, Escape, or a
+  change of chart period. A month older than the trailing year reads from
+  `history.full`. The sales LIST cannot follow: the feed holds only the last 30
+  days of individual sales, and history holds prices and counts, not records.
 - **Chart accessibility:** every chart drawing is `aria-hidden` and paired with a
   `ChartDataTable` (visually hidden table, same numbers) — or with visible text that
   already carries every value. New charts follow the same rule.

@@ -24,6 +24,8 @@ function guides(lo, hi) {
 // It is a slider to assistive tech: aria-valuetext carries the month's reading.
 // `tip(i)` -> { title, rows: [[label, value]] } fills the tooltip that follows
 // the pointer (or arrow keys); it is decoration for sighted readers only.
+// `selected` / `onSelect(i)`: a click (or Enter) keeps a month, so the chart
+// rests there instead of at `restIndex` until it is cleared with onSelect(null).
 export default function TrendScrubber({
   kind = "line",
   values,
@@ -37,11 +39,14 @@ export default function TrendScrubber({
   restIndex,
   formatExtreme,
   tip,
+  selected = null,
+  onSelect,
 }) {
   const ref = useRef(null);
+  const down = useRef(null);
   const id = useId();
   const n = values.length;
-  const shown = active ?? restIndex;
+  const shown = active ?? selected ?? restIndex;
 
   const nums = [...values, ...(prior ?? [])].filter((v) => v != null);
   const lo = Math.min(...nums);
@@ -74,7 +79,13 @@ export default function TrendScrubber({
     if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
       e.preventDefault();
       onActive(Math.max(0, Math.min(n - 1, shown + (e.key === "ArrowLeft" ? -1 : 1))));
-    } else if (e.key === "Escape") onActive(null);
+    } else if (e.key === "Escape") {
+      onActive(null);
+      onSelect?.(null);
+    } else if (onSelect && (e.key === "Enter" || e.key === " ")) {
+      e.preventDefault();
+      onSelect(shown);
+    }
   };
 
   const line = kind === "line" ? path(values) : "";
@@ -116,7 +127,7 @@ export default function TrendScrubber({
     <div className={`scrub scrub-${kind}${ticks.length ? " has-scale" : ""}`} style={{ "--scrub": color }}>
       <div
         ref={ref}
-        className="scrub-plot"
+        className={`scrub-plot${onSelect ? " selectable" : ""}`}
         role="slider"
         tabIndex={0}
         aria-label={ariaLabel}
@@ -125,7 +136,18 @@ export default function TrendScrubber({
         aria-valuenow={shown}
         aria-valuetext={describe(shown)}
         onPointerMove={(e) => onActive(indexAt(e.clientX))}
-        onPointerDown={(e) => onActive(indexAt(e.clientX))}
+        onPointerDown={(e) => {
+          const i = indexAt(e.clientX);
+          down.current = { i, x: e.clientX, y: e.clientY };
+          onActive(i);
+        }}
+        // Not onClick: reading a month can reflow the card around the chart, and
+        // a phone drops the click when the plot moves under the finger.
+        onPointerUp={(e) => {
+          const d = down.current;
+          down.current = null;
+          if (onSelect && d && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 10) onSelect(d.i);
+        }}
         onPointerLeave={(e) => e.pointerType === "mouse" && onActive(null)}
         onBlur={() => onActive(null)}
         onKeyDown={onKey}
@@ -212,7 +234,7 @@ export default function TrendScrubber({
       {labels && (
         <div className="scrub-axis" aria-hidden="true">
           {labels.map((l, i) => (
-            <span key={i} className={i === shown ? "on" : ""}>
+            <span key={i} className={`${i === shown ? "on" : ""}${i === selected ? " sel" : ""}`.trim()}>
               {l}
             </span>
           ))}

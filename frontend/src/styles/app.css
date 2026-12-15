@@ -3449,3 +3449,46 @@ h2 {
     font-size: 1.1rem;
   }
 }
+
+/* --- A month kept on the lead chart ---------------------------------------- */
+.scrub-plot.selectable {
+  cursor: pointer;
+}
+.scrub-axis span.sel {
+  color: var(--wpr-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.kpi-kept {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  padding: 0.5rem 0.75rem;
+  background: #fff;
+  border: 1px solid var(--wpr-ink);
+  border-left: 4px solid var(--wpr-ink);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--wpr-ink);
+}
+.kpi-kept button {
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--wpr-ink);
+  border: 0;
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+}
+.kpi-kept button:hover {
+  background: var(--wpr-teal);
+}
+.kpi-kept button:focus-visible {
+  outline: 2px solid var(--wpr-teal);
+  outline-offset: 2px;
+}
