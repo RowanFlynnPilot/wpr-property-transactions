@@ -13,4 +13,4 @@ export const SPONSOR = {
 // Where a prospective sponsor writes. While the slot is vacant, the in-tab
 // banner positions show a "Sponsorship available" card pointing here
 // (SponsorBanner `upsell`). One address across WPR's tools - don't vary it.
-export const SPONSOR_CONTACT = "chris.weber@wausaupilotandreview.com";
+export const SPONSOR_CONTACT = "weber.chris@wausaupilotandreview.com";
