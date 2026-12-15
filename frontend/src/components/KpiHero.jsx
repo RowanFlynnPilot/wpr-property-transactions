@@ -5,7 +5,7 @@ import Sparkline from "./Sparkline.jsx";
 import { money, moneyCompact, monthLong, monthName, fmtPct, muniLabel, shortMuni } from "../lib/format.js";
 import { matchesUse } from "../lib/use.js";
 import { useCountUp } from "../lib/useCountUp.js";
-import { TEAL, TEAL_BRIGHT, AMBER } from "../lib/palette.js";
+import { TEAL, AMBER } from "../lib/palette.js";
 import { latestCompleteIndex, yoyChange, momChange, floorChange, MIN_YOY_SALES } from "../lib/history.js";
 
 // The pop-out charts are the only part of the hero that needs recharts; load
@@ -147,7 +147,7 @@ function CountyStrip({ history, useGroup, selected, onSelect }) {
           <span className="county-delta">
             {t.yoy == null ? <span className="kpi-sub">too few sales to compare</span> : <><Delta value={t.yoy} /> <span className="kpi-sub">YoY</span></>}
           </span>
-          <Sparkline values={t.med} color={selected === t.county ? TEAL_BRIGHT : TEAL} />
+          <Sparkline values={t.med} color={selected === t.county ? "#111111" : TEAL} />
         </button>
       ))}
     </div>
