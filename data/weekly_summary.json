@@ -1,25 +1,33 @@
 {
-  "generated_on": "2026-12-15",
-  "week_start": "2026-12-09",
-  "week_end": "2026-12-15",
-  "sales": 116,
-  "total_volume": 34441484,
-  "median_home_price": 236000,
-  "home_sales": 100,
+  "generated_on": "2026-12-16",
+  "week_start": "2026-12-10",
+  "week_end": "2026-12-16",
+  "sales": 122,
+  "total_volume": 41153612,
+  "median_home_price": 235000,
+  "home_sales": 103,
   "by_county": {
-    "Marathon": 46,
+    "Marathon": 48,
     "Lincoln": 15,
     "Langlade": 10,
-    "Taylor": 8,
-    "Shawano": 16,
-    "Portage": 21
+    "Taylor": 5,
+    "Shawano": 17,
+    "Portage": 27
   },
   "most_active_community": {
     "municipality": "Wausau, City of",
     "county": "Marathon",
-    "sales": 11
+    "sales": 13
   },
   "top_sales": [
+    {
+      "address": "1636 North 3rd Avenue",
+      "municipality": "Wausau, City of",
+      "county": "Marathon",
+      "property_use": "Commercial",
+      "sale_price": 5725000,
+      "recorded_date": "2026-12-16"
+    },
     {
       "address": "316 S. 3rd Avenue",
       "municipality": "Edgar, Village of",
@@ -45,22 +53,14 @@
       "recorded_date": "2026-12-10"
     },
     {
-      "address": "215511 Scout Rd",
-      "municipality": "Mosinee, Town of",
-      "county": "Marathon",
+      "address": "10053 Pine Tree Trail",
+      "municipality": "New Hope, Town of",
+      "county": "Portage",
       "property_use": "Single family",
-      "sale_price": 890810,
-      "recorded_date": "2026-12-09"
-    },
-    {
-      "address": "Oak View Dr",
-      "municipality": "Washington, Town of",
-      "county": "Shawano",
-      "property_use": "Single family",
-      "sale_price": 800000,
-      "recorded_date": "2026-12-11"
+      "sale_price": 990000,
+      "recorded_date": "2026-12-16"
     }
   ],
-  "text": "116 property sales totaling $34,441,484 were recorded across the six-county region Dec 9-15. The median single-family home sold for $236,000. The largest sale was $3,004,400 for 316 S. 3rd Avenue in Edgar.",
+  "text": "122 property sales totaling $41,153,612 were recorded across the six-county region Dec 10-16. The median single-family home sold for $235,000. The largest sale was $5,725,000 for 1636 North 3rd Avenue in Wausau.",
   "url": "https://wausaupilotandreview.com/property-transactions/"
 }

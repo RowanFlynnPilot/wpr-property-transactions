@@ -1,5 +1,5 @@
 {
-  "generated_on": "2026-12-15",
+  "generated_on": "2026-12-16",
   "use_group": "Single family",
   "months": [
     "2026-01",
@@ -170,8 +170,8 @@
     {
       "county": "Lincoln",
       "municipality": "Merrill, City of",
-      "median": 159950,
-      "count": 184
+      "median": 160000,
+      "count": 186
     },
     {
       "county": "Lincoln",
@@ -566,8 +566,8 @@
     {
       "county": "Marathon",
       "municipality": "Wausau, City of",
-      "median": 193500,
-      "count": 618
+      "median": 193000,
+      "count": 620
     },
     {
       "county": "Marathon",
@@ -584,8 +584,8 @@
     {
       "county": "Marathon",
       "municipality": "Weston, Village of",
-      "median": 318672,
-      "count": 206
+      "median": 317345,
+      "count": 207
     },
     {
       "county": "Marathon",
@@ -645,7 +645,7 @@
       "county": "Portage",
       "municipality": "Carson, Town of",
       "median": 205000,
-      "count": 15
+      "count": 17
     },
     {
       "county": "Portage",
@@ -656,8 +656,8 @@
     {
       "county": "Portage",
       "municipality": "Eau Pleine, Town of",
-      "median": 237500,
-      "count": 17
+      "median": 248250,
+      "count": 18
     },
     {
       "county": "Portage",
@@ -668,8 +668,8 @@
     {
       "county": "Portage",
       "municipality": "Hull, Town of",
-      "median": 327500,
-      "count": 57
+      "median": 327750,
+      "count": 58
     },
     {
       "county": "Portage",
@@ -698,8 +698,8 @@
     {
       "county": "Portage",
       "municipality": "New Hope, Town of",
-      "median": 300000,
-      "count": 11
+      "median": 317500,
+      "count": 12
     },
     {
       "county": "Portage",
@@ -740,8 +740,8 @@
     {
       "county": "Portage",
       "municipality": "Stevens Point, City of",
-      "median": 244900,
-      "count": 313
+      "median": 245000,
+      "count": 315
     },
     {
       "county": "Portage",
@@ -944,8 +944,8 @@
     {
       "county": "Shawano",
       "municipality": "Shawano, City of",
-      "median": 205500,
-      "count": 175
+      "median": 205250,
+      "count": 178
     },
     {
       "county": "Shawano",
@@ -9137,6 +9137,7 @@
         12000,
         50000,
         55000,
+        85000,
         95000,
         100000,
         114000,
@@ -9145,6 +9146,7 @@
         155000,
         169453,
         171500,
+        173000,
         174000,
         177000,
         181200,
@@ -9163,6 +9165,7 @@
         288000
       ],
       "Marathon|Weston, Village of": [
+        264900,
         285000,
         305000,
         309900,
@@ -9195,8 +9198,10 @@
       "Lincoln|Merrill, City of": [
         132500,
         157250,
+        164850,
         177900,
-        195000
+        195000,
+        197000
       ],
       "Lincoln|Merrill, Town of": [
         153000,
@@ -9327,12 +9332,15 @@
       "Shawano|Shawano, City of": [
         1900,
         14000,
+        125510,
         175800,
         179900,
+        186000,
         200000,
         200900,
         220000,
         240000,
+        445978,
         490000
       ],
       "Shawano|Washington, Town of": [
@@ -9369,12 +9377,18 @@
       "Portage|Buena Vista, Town of": [
         205000
       ],
+      "Portage|Carson, Town of": [
+        32000,
+        220000
+      ],
       "Portage|Eau Pleine, Town of": [
+        295000,
         525000
       ],
       "Portage|Hull, Town of": [
         58000,
         377500,
+        400000,
         493000
       ],
       "Portage|Linwood, Town of": [
@@ -9382,7 +9396,8 @@
         227000
       ],
       "Portage|New Hope, Town of": [
-        740000
+        740000,
+        990000
       ],
       "Portage|Pine Grove, Town of": [
         450000
@@ -9419,7 +9434,9 @@
         228000,
         230000,
         240000,
+        255000,
         260000,
+        266500,
         299900,
         305000
       ],

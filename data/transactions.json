@@ -1,36 +1,36 @@
 {
-  "generated_on": "2026-12-15",
-  "count": 528,
+  "generated_on": "2026-12-16",
+  "count": 547,
   "market_mix": {
     "All": {
       "Region": {
-        "sales": 528,
-        "financing_known": 526,
-        "cash": 236,
-        "residence_known": 387,
-        "not_primary_residence": 144,
-        "company_buyers": 86
+        "sales": 547,
+        "financing_known": 545,
+        "cash": 242,
+        "residence_known": 400,
+        "not_primary_residence": 148,
+        "company_buyers": 90
       },
       "Marathon": {
-        "sales": 197,
-        "financing_known": 195,
-        "cash": 74,
-        "residence_known": 147,
-        "not_primary_residence": 45,
-        "company_buyers": 37
+        "sales": 203,
+        "financing_known": 201,
+        "cash": 77,
+        "residence_known": 150,
+        "not_primary_residence": 47,
+        "company_buyers": 38
       },
       "Lincoln": {
-        "sales": 69,
-        "financing_known": 69,
-        "cash": 43,
-        "residence_known": 49,
-        "not_primary_residence": 26,
+        "sales": 71,
+        "financing_known": 71,
+        "cash": 44,
+        "residence_known": 51,
+        "not_primary_residence": 27,
         "company_buyers": 13
       },
       "Langlade": {
-        "sales": 42,
-        "financing_known": 42,
-        "cash": 23,
+        "sales": 43,
+        "financing_known": 43,
+        "cash": 24,
         "residence_known": 29,
         "not_primary_residence": 19,
         "company_buyers": 11
@@ -44,45 +44,45 @@
         "company_buyers": 2
       },
       "Shawano": {
-        "sales": 75,
-        "financing_known": 75,
-        "cash": 37,
-        "residence_known": 55,
-        "not_primary_residence": 21,
-        "company_buyers": 8
+        "sales": 78,
+        "financing_known": 78,
+        "cash": 38,
+        "residence_known": 58,
+        "not_primary_residence": 22,
+        "company_buyers": 9
       },
       "Portage": {
-        "sales": 98,
-        "financing_known": 98,
+        "sales": 105,
+        "financing_known": 105,
         "cash": 32,
-        "residence_known": 83,
+        "residence_known": 88,
         "not_primary_residence": 21,
-        "company_buyers": 15
+        "company_buyers": 17
       }
     },
     "Residential": {
       "Region": {
-        "sales": 425,
-        "financing_known": 425,
-        "cash": 169,
-        "residence_known": 377,
-        "not_primary_residence": 135,
-        "company_buyers": 41
+        "sales": 440,
+        "financing_known": 440,
+        "cash": 172,
+        "residence_known": 390,
+        "not_primary_residence": 139,
+        "company_buyers": 44
       },
       "Marathon": {
-        "sales": 163,
-        "financing_known": 163,
-        "cash": 56,
-        "residence_known": 146,
-        "not_primary_residence": 45,
+        "sales": 166,
+        "financing_known": 166,
+        "cash": 57,
+        "residence_known": 149,
+        "not_primary_residence": 47,
         "company_buyers": 20
       },
       "Lincoln": {
-        "sales": 55,
-        "financing_known": 55,
-        "cash": 32,
-        "residence_known": 48,
-        "not_primary_residence": 25,
+        "sales": 57,
+        "financing_known": 57,
+        "cash": 33,
+        "residence_known": 50,
+        "not_primary_residence": 26,
         "company_buyers": 7
       },
       "Langlade": {
@@ -102,38 +102,38 @@
         "company_buyers": 0
       },
       "Shawano": {
-        "sales": 55,
-        "financing_known": 55,
-        "cash": 22,
-        "residence_known": 50,
-        "not_primary_residence": 16,
-        "company_buyers": 1
+        "sales": 58,
+        "financing_known": 58,
+        "cash": 23,
+        "residence_known": 53,
+        "not_primary_residence": 17,
+        "company_buyers": 2
       },
       "Portage": {
-        "sales": 87,
-        "financing_known": 87,
+        "sales": 94,
+        "financing_known": 94,
         "cash": 27,
-        "residence_known": 83,
+        "residence_known": 88,
         "not_primary_residence": 21,
-        "company_buyers": 9
+        "company_buyers": 11
       }
     },
     "Commercial": {
       "Region": {
-        "sales": 36,
-        "financing_known": 36,
-        "cash": 16,
+        "sales": 37,
+        "financing_known": 37,
+        "cash": 17,
         "residence_known": 4,
         "not_primary_residence": 3,
-        "company_buyers": 26
+        "company_buyers": 27
       },
       "Marathon": {
-        "sales": 15,
-        "financing_known": 15,
-        "cash": 5,
+        "sales": 16,
+        "financing_known": 16,
+        "cash": 6,
         "residence_known": 1,
         "not_primary_residence": 0,
-        "company_buyers": 11
+        "company_buyers": 12
       },
       "Lincoln": {
         "sales": 3,
@@ -305,6 +305,22 @@
       "sale_price": 320000,
       "acres": 1.0,
       "buyer_type": "Individual"
+    },
+    {
+      "county": "Marathon",
+      "document_number": "1950027",
+      "recorded_date": "2026-12-16",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Wausau, City of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Commercial",
+      "address": "1636 North 3rd Avenue",
+      "grantor": "TIMBERWOLF SUITES, LLC",
+      "grantee": "5256 ELMORE AVENUE, LLC",
+      "sale_price": 5725000,
+      "acres": 3.8,
+      "buyer_type": "Company"
     },
     {
       "county": "Marathon",
@@ -1168,6 +1184,22 @@
       "grantee": "TERRITO, THEA",
       "sale_price": 169453,
       "acres": 0.12,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Marathon",
+      "document_number": "1950004",
+      "recorded_date": "2026-12-16",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Weston, Village of",
+      "property_type": "Buildings/improvements only",
+      "property_use": "Single family",
+      "address": "3113 Norma Ave",
+      "grantor": "PETERS, BRETT AND JULIE E",
+      "grantee": "MICHOLIC, JOSEPH",
+      "sale_price": 264900,
+      "acres": 0.0,
       "buyer_type": "Individual"
     },
     {
@@ -2068,6 +2100,22 @@
     },
     {
       "county": "Marathon",
+      "document_number": "1950032",
+      "recorded_date": "2026-12-16",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Wien, Town of",
+      "property_type": "Land only",
+      "property_use": "Undeveloped land",
+      "address": "No Property Address",
+      "grantor": "NISELY, ELI E.",
+      "grantee": "DENFELD, JENESSA",
+      "sale_price": 85000,
+      "acres": 10.72,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Marathon",
       "document_number": "1948915",
       "recorded_date": "2026-11-23",
       "document_type": "Trustee's deed",
@@ -2161,6 +2209,22 @@
       "sale_price": 32000,
       "acres": 2.0,
       "buyer_type": "Company"
+    },
+    {
+      "county": "Marathon",
+      "document_number": "1950007",
+      "recorded_date": "2026-12-16",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Wausau, City of",
+      "property_type": "Buildings/improvements only",
+      "property_use": "Single family",
+      "address": "1516 Burek Avenue",
+      "grantor": "DEL CONTE, SHERYL E.",
+      "grantee": "JIRGL, HAYDEN",
+      "sale_price": 85000,
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Marathon",
@@ -2868,6 +2932,22 @@
     },
     {
       "county": "Marathon",
+      "document_number": "1950058",
+      "recorded_date": "2026-12-16",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Wausau, City of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "147 Adolph St",
+      "grantor": "GREGORY, TRAVIS",
+      "grantee": "BERLIK, BRANDON",
+      "sale_price": 173000,
+      "acres": 0.26,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Marathon",
       "document_number": "1949880",
       "recorded_date": "2026-12-14",
       "document_type": "Warranty deed",
@@ -3057,6 +3137,22 @@
       "sale_price": 281500,
       "acres": 1.0,
       "buyer_type": "Individual"
+    },
+    {
+      "county": "Marathon",
+      "document_number": "1950051",
+      "recorded_date": "2026-12-16",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Rib Mountain, Village of",
+      "property_type": "Land only",
+      "property_use": "Undeveloped land",
+      "address": "No Property Address",
+      "grantor": "WOODBURY CUSTOM HOMES, LLC",
+      "grantee": "THE SHOCKEY REVOCABLE LIVING TRUST DATED DECEMBER 4, 1998, AND SUCCESSOR TRUSTEES THEREUNDER",
+      "sale_price": 81000,
+      "acres": 0.66,
+      "buyer_type": "Trust"
     },
     {
       "county": "Marathon",
@@ -3489,6 +3585,22 @@
       "sale_price": 111226,
       "acres": 0.01,
       "buyer_type": "Company"
+    },
+    {
+      "county": "Lincoln",
+      "document_number": "585160",
+      "recorded_date": "2026-12-16",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Merrill, City of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "210 East St",
+      "grantor": "HOLSTEN, NANCY J.",
+      "grantee": "BROWN, JONATHAN A.",
+      "sale_price": 197000,
+      "acres": 0.0,
+      "buyer_type": "Individual"
     },
     {
       "county": "Lincoln",
@@ -4435,6 +4547,22 @@
       "buyer_type": "Trust"
     },
     {
+      "county": "Lincoln",
+      "document_number": "585173",
+      "recorded_date": "2026-12-16",
+      "document_type": "Personal representative's deed",
+      "conveyance_type": "Sale",
+      "municipality": "Merrill, City of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "603 W. 2nd Street",
+      "grantor": "ESTATE OF DOROTHY E. KLEINSCHMIDT",
+      "grantee": "HANKE, RAYMOND O.",
+      "sale_price": 164850,
+      "acres": 0.16,
+      "buyer_type": "Individual"
+    },
+    {
       "county": "Langlade",
       "document_number": "483096",
       "recorded_date": "2026-11-17",
@@ -5088,6 +5216,22 @@
       "grantee": "PAHLOW, DOUGLAS M",
       "sale_price": 560000,
       "acres": 0.5,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Langlade",
+      "document_number": "483406",
+      "recorded_date": "2026-12-16",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Peck, Town of",
+      "property_type": "Land only",
+      "property_use": "Undeveloped land",
+      "address": "N6388 Town Forest Rd",
+      "grantor": "SEG REAL ESTATE LLC",
+      "grantee": "MILLER, TRAVIS",
+      "sale_price": 350000,
+      "acres": 40.0,
       "buyer_type": "Individual"
     },
     {
@@ -5892,6 +6036,22 @@
     },
     {
       "county": "Shawano",
+      "document_number": "802171",
+      "recorded_date": "2026-12-16",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Shawano, City of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "139 Thomas Ave",
+      "grantor": "MUSCHA PROPERTIES LLC",
+      "grantee": "PATTERSON, ISAAC A. & SAMANTHA L.",
+      "sale_price": 445978,
+      "acres": 0.48,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Shawano",
       "document_number": "801663",
       "recorded_date": "2026-11-20",
       "document_type": "Land contract",
@@ -5968,6 +6128,22 @@
       "grantee": "DETERT, BRADY L.",
       "sale_price": 350000,
       "acres": 16.28,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Shawano",
+      "document_number": "802149",
+      "recorded_date": "2026-12-16",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Shawano, City of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "220 S. Union Street",
+      "grantor": "MENCHESKI, JOSEPH MENCHESKI A/K/A JOSEPH E.",
+      "grantee": "HOLL, JENNA",
+      "sale_price": 186000,
+      "acres": 0.16,
       "buyer_type": "Individual"
     },
     {
@@ -6676,6 +6852,22 @@
     },
     {
       "county": "Shawano",
+      "document_number": "802162",
+      "recorded_date": "2026-12-16",
+      "document_type": "Personal representative's deed",
+      "conveyance_type": "Sale",
+      "municipality": "Shawano, City of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "115 Sunset Ave",
+      "grantor": "DAWN M. DEY",
+      "grantee": "VG PROPERTIES LLC, A DOMESTIC LIMTED LIABILITY COMPANY",
+      "sale_price": 125510,
+      "acres": 0.1,
+      "buyer_type": "Company"
+    },
+    {
+      "county": "Shawano",
       "document_number": "801574",
       "recorded_date": "2026-11-16",
       "document_type": "Warranty deed",
@@ -7172,6 +7364,22 @@
     },
     {
       "county": "Portage",
+      "document_number": "928621",
+      "recorded_date": "2026-12-16",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Stevens Point, City of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "2117 Elk St",
+      "grantor": "WEEKS, AMY C.",
+      "grantee": "WADLEIGH, REBECCA",
+      "sale_price": 255000,
+      "acres": 0.17,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Portage",
       "document_number": "928113",
       "recorded_date": "2026-11-24",
       "document_type": "Warranty deed",
@@ -7409,6 +7617,22 @@
       "sale_price": 350000,
       "acres": 0.53,
       "buyer_type": "Individual"
+    },
+    {
+      "county": "Portage",
+      "document_number": "928591",
+      "recorded_date": "2026-12-16",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Carson, Town of",
+      "property_type": "Land only",
+      "property_use": "Single family",
+      "address": "Vacant Land",
+      "grantor": "PETERS, CHRISTOPHER F.",
+      "grantee": "CHRIS BROOKS PROPERTIES LLC",
+      "sale_price": 32000,
+      "acres": 40.0,
+      "buyer_type": "Company"
     },
     {
       "county": "Portage",
@@ -7940,6 +8164,22 @@
     },
     {
       "county": "Portage",
+      "document_number": "928625",
+      "recorded_date": "2026-12-16",
+      "document_type": "Personal representative's deed",
+      "conveyance_type": "Sale",
+      "municipality": "New Hope, Town of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "10053 Pine Tree Trail",
+      "grantor": "CAROL A. MARCUS ESTATE",
+      "grantee": "DELIKOWSKI, MICHAEL LEE",
+      "sale_price": 990000,
+      "acres": 0.97,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Portage",
       "document_number": "928251",
       "recorded_date": "2026-12-02",
       "document_type": "Land contract",
@@ -8052,6 +8292,22 @@
     },
     {
       "county": "Portage",
+      "document_number": "928616",
+      "recorded_date": "2026-12-16",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Hull, Town of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "1603 Meadow View Ln",
+      "grantor": "MEIXNER, JERROD J",
+      "grantee": "WEEKS, KYLE",
+      "sale_price": 400000,
+      "acres": 0.88,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Portage",
       "document_number": "928086",
       "recorded_date": "2026-11-24",
       "document_type": "Warranty deed",
@@ -8096,6 +8352,22 @@
       "grantee": "STILES, APRIL",
       "sale_price": 450000,
       "acres": 27.27,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Portage",
+      "document_number": "928613",
+      "recorded_date": "2026-12-16",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Stevens Point, City of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "2045 Center Street",
+      "grantor": "WILLIAMS A/K/A JEDEDIAH F. WILLIAMS, JEDIDIAH F.",
+      "grantee": "VAN DEHY, JESSE",
+      "sale_price": 266500,
+      "acres": 0.28,
       "buyer_type": "Individual"
     },
     {
@@ -8404,6 +8676,22 @@
     },
     {
       "county": "Portage",
+      "document_number": "928619",
+      "recorded_date": "2026-12-16",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Eau Pleine, Town of",
+      "property_type": "Land and buildings/improvements",
+      "property_use": "Single family",
+      "address": "3844 County Rd E",
+      "grantor": "THOMPSON, TRAVIS C.",
+      "grantee": "SNIADAJEWSKI, CHRISTOPHER",
+      "sale_price": 295000,
+      "acres": 4.02,
+      "buyer_type": "Individual"
+    },
+    {
+      "county": "Portage",
       "document_number": "928238",
       "recorded_date": "2026-12-02",
       "document_type": "Warranty deed",
@@ -8529,6 +8817,22 @@
       "sale_price": 60000,
       "acres": 0.0,
       "buyer_type": "Individual"
+    },
+    {
+      "county": "Portage",
+      "document_number": "928601",
+      "recorded_date": "2026-12-16",
+      "document_type": "Warranty deed",
+      "conveyance_type": "Sale",
+      "municipality": "Carson, Town of",
+      "property_type": "Land only",
+      "property_use": "Single family",
+      "address": "Vacant Land",
+      "grantor": "PETERS, RYAN A.",
+      "grantee": "CHRIS BROOKS PROPERTIES LLC",
+      "sale_price": 220000,
+      "acres": 40.0,
+      "buyer_type": "Company"
     },
     {
       "county": "Portage",
