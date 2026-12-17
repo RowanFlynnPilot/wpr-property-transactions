@@ -1,3 +1,4 @@
+import { perAcre, acresLabel } from "../lib/land.js";
 import { useEffect, useState } from "react";
 import { money, prettyDate, muniLabel } from "../lib/format.js";
 import { useGroupOf } from "../lib/use.js";
@@ -74,7 +75,16 @@ export default function TransactionTable({ records, sort, onSort }) {
               <td data-label="Address">{r.address || "—"}</td>
               <td className="party" data-label="Seller">{r.grantor}</td>
               <td className="party" data-label="Buyer">{r.grantee}</td>
-              <td className="num price" data-label="Price">{money(r.sale_price)}</td>
+              <td className="num price" data-label="Price">
+                <span>
+                  {money(r.sale_price)}
+                  {perAcre(r) != null && (
+                    <small className="per-acre">
+                      {money(perAcre(r))} an acre · {acresLabel(r.acres)}
+                    </small>
+                  )}
+                </span>
+              </td>
             </tr>
           ))}
         </tbody>

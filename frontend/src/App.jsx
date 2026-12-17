@@ -18,6 +18,8 @@ import { readUrlState, writeUrlState } from "./lib/urlState.js";
 import { downloadCsv } from "./lib/csv.js";
 import { track } from "./lib/analytics.js";
 import MarketMix from "./components/MarketMix.jsx";
+import LandPrices from "./components/LandPrices.jsx";
+import RepeatParties from "./components/RepeatParties.jsx";
 
 // The Leaflet map is the heaviest dependency and sits below the fold, so it's
 // code-split: the initial bundle excludes Leaflet and the map chunk streams in
@@ -363,6 +365,19 @@ export default function App() {
             use={filters.use}
           />
           <BuyerMix records={base} selectedCounty={filters.county} use={filters.use} />
+          <RepeatParties
+            records={filteredNoMuni}
+            scopeName={filters.county ? `${filters.county} County` : "the six counties"}
+            onSelect={(name) => {
+              track("Party");
+              setFilters((f) => ({ ...f, query: name, municipality: "", day: "" }));
+              showList();
+            }}
+          />
+          <LandPrices
+            records={filteredNoMuni}
+            scopeName={filters.county ? `${filters.county} County` : "the six counties"}
+          />
           <LoadWhenVisible minHeight={860} label="Loading the 12-month trend…">
             <PriceHistoryChart history={history} useGroup={historyGroup(filters.use)} use={filters.use} />
           </LoadWhenVisible>

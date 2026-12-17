@@ -386,6 +386,12 @@ Matched to wausaupilotandreview.com (2026-07-04 brand pass):
   `table-layout: fixed` with percentage columns, so all eight columns fit the
   frame with no sideways scroll (auto layout hid Buyer and Price at embed
   widths). At 900px and below each row is a labelled card.
+- **Land prices and repeat parties (2026-12-16, Market tab):** `LandPrices`
+  gives the median price per acre by DOR use class for bare land ("Land only")
+  of at least one acre (`lib/land.js`; a median needs 3 sales), and the sales
+  list shows a per-acre line under the price of those sales. `RepeatParties`
+  lists names on two or more of the last 30 days' sales as seller or buyer;
+  a click searches the list for the name. Both read the 30-day feed only.
 - **Chart accessibility:** every chart drawing is `aria-hidden` and paired with a
   `ChartDataTable` (visually hidden table, same numbers) — or with visible text that
   already carries every value. New charts follow the same rule.

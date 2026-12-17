@@ -3815,3 +3815,130 @@ h2 {
     max-width: 100%;
   }
 }
+
+/* --- Land prices + repeat parties (Market tab) ----------------------------- */
+.land,
+.repeat {
+  margin: 1.75rem 0;
+}
+.land-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.land-table th,
+.land-table td {
+  padding: 0.45rem 0.5rem 0.45rem 0;
+  border-bottom: 1px solid var(--wpr-rule);
+  text-align: left;
+  vertical-align: middle;
+}
+.land-table thead th {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid var(--wpr-ink);
+}
+.land-table tbody th {
+  font-family: var(--font-ui);
+  font-weight: 600;
+}
+.land-table .num {
+  text-align: right;
+  font-family: var(--font-data);
+  white-space: nowrap;
+}
+.land-table thead .num {
+  font-family: var(--font-ui);
+}
+.land-table .land-rate {
+  font-weight: 600;
+}
+.land-bar {
+  width: 30%;
+  padding-right: 0;
+}
+.land-bar i {
+  display: block;
+  height: 12px;
+  background: var(--wpr-teal);
+}
+.land-note,
+.repeat-none {
+  margin: 0.6rem 0 0;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  color: #666;
+}
+@media (max-width: 560px) {
+  .land-bar,
+  .land-table thead th:last-child {
+    display: none;
+  }
+}
+.repeat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem 2rem;
+}
+.repeat-col h3 {
+  margin: 0;
+  padding-bottom: 0.4rem;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid var(--wpr-ink);
+}
+.repeat-col ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.repeat-col li {
+  border-bottom: 1px solid var(--wpr-rule);
+}
+.repeat-col button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1.6rem 6.2rem;
+  align-items: baseline;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.45rem 0;
+  background: none;
+  border: 0;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  color: var(--wpr-ink);
+  cursor: pointer;
+}
+.repeat-col button:hover {
+  background: #f4f4f1;
+}
+.repeat-col button:focus-visible {
+  outline: 2px solid var(--wpr-teal);
+}
+.repeat-name {
+  overflow-wrap: break-word;
+}
+.repeat-count,
+.repeat-total {
+  font-family: var(--font-data);
+  text-align: right;
+}
+.repeat-count {
+  font-weight: 700;
+}
+/* Per-acre line under the price of a bare-land sale. */
+.txn-table .per-acre {
+  display: block;
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 0.72rem;
+  color: #666;
+  white-space: normal;
+}
