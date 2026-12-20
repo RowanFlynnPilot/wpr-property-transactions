@@ -1,23 +1,23 @@
 {
-  "generated_on": "2026-12-16",
-  "week_start": "2026-12-10",
-  "week_end": "2026-12-16",
-  "sales": 122,
-  "total_volume": 41153612,
-  "median_home_price": 235000,
-  "home_sales": 103,
+  "generated_on": "2026-12-20",
+  "week_start": "2026-12-12",
+  "week_end": "2026-12-18",
+  "sales": 110,
+  "total_volume": 37582607,
+  "median_home_price": 232500,
+  "home_sales": 98,
   "by_county": {
-    "Marathon": 48,
-    "Lincoln": 15,
-    "Langlade": 10,
-    "Taylor": 5,
-    "Shawano": 17,
-    "Portage": 27
+    "Marathon": 46,
+    "Lincoln": 11,
+    "Langlade": 6,
+    "Taylor": 10,
+    "Shawano": 9,
+    "Portage": 28
   },
   "most_active_community": {
     "municipality": "Wausau, City of",
     "county": "Marathon",
-    "sales": 13
+    "sales": 16
   },
   "top_sales": [
     {
@@ -45,22 +45,22 @@
       "recorded_date": "2026-12-15"
     },
     {
-      "address": "11345/11395 Johnson Ave",
-      "municipality": "Plover, Town of",
-      "county": "Portage",
-      "property_use": "Commercial",
-      "sale_price": 1050000,
-      "recorded_date": "2026-12-10"
-    },
-    {
       "address": "10053 Pine Tree Trail",
       "municipality": "New Hope, Town of",
       "county": "Portage",
       "property_use": "Single family",
       "sale_price": 990000,
       "recorded_date": "2026-12-16"
+    },
+    {
+      "address": "W799 Barker Avenue",
+      "municipality": "Pine River, Town of",
+      "county": "Lincoln",
+      "property_use": "Single family",
+      "sale_price": 720000,
+      "recorded_date": "2026-12-15"
     }
   ],
-  "text": "122 property sales totaling $41,153,612 were recorded across the six-county region Dec 10-16. The median single-family home sold for $235,000. The largest sale was $5,725,000 for 1636 North 3rd Avenue in Wausau.",
+  "text": "110 property sales totaling $37,582,607 were recorded across the six-county region Dec 12-18. The median single-family home sold for $232,500. The largest sale was $5,725,000 for 1636 North 3rd Avenue in Wausau.",
   "url": "https://wausaupilotandreview.com/property-transactions/"
 }

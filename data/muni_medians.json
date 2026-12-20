@@ -1,5 +1,5 @@
 {
-  "generated_on": "2026-12-16",
+  "generated_on": "2026-12-20",
   "use_group": "Single family",
   "months": [
     "2026-01",
@@ -134,8 +134,8 @@
     {
       "county": "Lincoln",
       "municipality": "Birch, Town of",
-      "median": 176000,
-      "count": 8
+      "median": 200000,
+      "count": 9
     },
     {
       "county": "Lincoln",
@@ -164,8 +164,8 @@
     {
       "county": "Lincoln",
       "municipality": "King, Town of",
-      "median": 322450,
-      "count": 44
+      "median": 315000,
+      "count": 45
     },
     {
       "county": "Lincoln",
@@ -368,8 +368,8 @@
     {
       "county": "Marathon",
       "municipality": "Guenther, Town of",
-      "median": 153500,
-      "count": 4
+      "median": 169000,
+      "count": 5
     },
     {
       "county": "Marathon",
@@ -417,7 +417,7 @@
       "county": "Marathon",
       "municipality": "Johnson, Town of",
       "median": 185000,
-      "count": 13
+      "count": 14
     },
     {
       "county": "Marathon",
@@ -428,8 +428,8 @@
     {
       "county": "Marathon",
       "municipality": "Kronenwetter, Village of",
-      "median": 332500,
-      "count": 116
+      "median": 332000,
+      "count": 117
     },
     {
       "county": "Marathon",
@@ -464,8 +464,8 @@
     {
       "county": "Marathon",
       "municipality": "Mosinee, City of",
-      "median": 248000,
-      "count": 85
+      "median": 246450,
+      "count": 86
     },
     {
       "county": "Marathon",
@@ -500,8 +500,8 @@
     {
       "county": "Marathon",
       "municipality": "Rib Mountain, Village of",
-      "median": 310500,
-      "count": 108
+      "median": 310000,
+      "count": 109
     },
     {
       "county": "Marathon",
@@ -542,8 +542,8 @@
     {
       "county": "Marathon",
       "municipality": "Stettin, Town of",
-      "median": 510000,
-      "count": 33
+      "median": 512500,
+      "count": 34
     },
     {
       "county": "Marathon",
@@ -566,8 +566,8 @@
     {
       "county": "Marathon",
       "municipality": "Wausau, City of",
-      "median": 193000,
-      "count": 620
+      "median": 194900,
+      "count": 627
     },
     {
       "county": "Marathon",
@@ -656,8 +656,8 @@
     {
       "county": "Portage",
       "municipality": "Eau Pleine, Town of",
-      "median": 248250,
-      "count": 18
+      "median": 237500,
+      "count": 19
     },
     {
       "county": "Portage",
@@ -668,8 +668,8 @@
     {
       "county": "Portage",
       "municipality": "Hull, Town of",
-      "median": 327750,
-      "count": 58
+      "median": 328000,
+      "count": 59
     },
     {
       "county": "Portage",
@@ -698,8 +698,8 @@
     {
       "county": "Portage",
       "municipality": "New Hope, Town of",
-      "median": 317500,
-      "count": 12
+      "median": 332500,
+      "count": 14
     },
     {
       "county": "Portage",
@@ -722,8 +722,8 @@
     {
       "county": "Portage",
       "municipality": "Plover, Village of",
-      "median": 326450,
-      "count": 174
+      "median": 326916,
+      "count": 177
     },
     {
       "county": "Portage",
@@ -734,14 +734,14 @@
     {
       "county": "Portage",
       "municipality": "Sharon, Town of",
-      "median": 312000,
-      "count": 25
+      "median": 303500,
+      "count": 26
     },
     {
       "county": "Portage",
       "municipality": "Stevens Point, City of",
       "median": 245000,
-      "count": 315
+      "count": 317
     },
     {
       "county": "Portage",
@@ -1016,8 +1016,8 @@
     {
       "county": "Taylor",
       "municipality": "Ford, Town of",
-      "median": 80000,
-      "count": 9
+      "median": 75000,
+      "count": 10
     },
     {
       "county": "Taylor",
@@ -1089,13 +1089,13 @@
       "county": "Taylor",
       "municipality": "Medford, City of",
       "median": 190000,
-      "count": 69
+      "count": 71
     },
     {
       "county": "Taylor",
       "municipality": "Medford, Town of",
-      "median": 292500,
-      "count": 38
+      "median": 285000,
+      "count": 39
     },
     {
       "county": "Taylor",
@@ -1142,8 +1142,8 @@
     {
       "county": "Taylor",
       "municipality": "Westboro, Town of",
-      "median": 137000,
-      "count": 14
+      "median": 160000,
+      "count": 15
     }
   ],
   "monthly_prices": {
@@ -9067,11 +9067,17 @@
         125000,
         130000
       ],
+      "Marathon|Guenther, Town of": [
+        284000
+      ],
       "Marathon|Halsey, Town of": [
         300000
       ],
       "Marathon|Hamburg, Town of": [
         465000
+      ],
+      "Marathon|Johnson, Town of": [
+        185000
       ],
       "Marathon|Knowlton, Town of": [
         452000,
@@ -9081,6 +9087,7 @@
         201740,
         220000,
         297000,
+        330000,
         350000,
         438500,
         465000,
@@ -9099,6 +9106,7 @@
       ],
       "Marathon|Mosinee, City of": [
         174000,
+        175000,
         180000,
         244900
       ],
@@ -9113,6 +9121,7 @@
       "Marathon|Rib Mountain, Village of": [
         94900,
         119900,
+        280000,
         335000,
         352000
       ],
@@ -9131,13 +9140,15 @@
       ],
       "Marathon|Stettin, Town of": [
         275000,
-        275000
+        275000,
+        548590
       ],
       "Marathon|Wausau, City of": [
         12000,
         50000,
         55000,
         85000,
+        90000,
         95000,
         100000,
         114000,
@@ -9152,11 +9163,17 @@
         181200,
         190000,
         193000,
+        218000,
+        223000,
+        235000,
         237000,
+        239900,
         240000,
+        262000,
         270000,
         285000,
         387500,
+        475000,
         506000
       ],
       "Marathon|Wausau, Town of": [
@@ -9175,7 +9192,8 @@
       ],
       "Lincoln|Birch, Town of": [
         200000,
-        287000
+        287000,
+        435000
       ],
       "Lincoln|Bradley, Town of": [
         75000,
@@ -9190,6 +9208,7 @@
         787746
       ],
       "Lincoln|King, Town of": [
+        110000,
         279000,
         400000,
         489000,
@@ -9258,6 +9277,9 @@
       "Taylor|Browning, Town of": [
         170999
       ],
+      "Taylor|Ford, Town of": [
+        20000
+      ],
       "Taylor|Gilman, Village of": [
         57000
       ],
@@ -9276,12 +9298,15 @@
         144900
       ],
       "Taylor|Medford, City of": [
+        75000,
         113000,
         163000,
         188500,
+        230000,
         385000
       ],
       "Taylor|Medford, Town of": [
+        140000,
         340000,
         424900
       ],
@@ -9291,6 +9316,9 @@
       "Taylor|Roosevelt, Town of": [
         100000,
         265000
+      ],
+      "Taylor|Westboro, Town of": [
+        350000
       ],
       "Shawano|Almon, Town of": [
         50000
@@ -9382,11 +9410,13 @@
         220000
       ],
       "Portage|Eau Pleine, Town of": [
+        40000,
         295000,
         525000
       ],
       "Portage|Hull, Town of": [
         58000,
+        330000,
         377500,
         400000,
         493000
@@ -9396,6 +9426,8 @@
         227000
       ],
       "Portage|New Hope, Town of": [
+        330000,
+        465000,
         740000,
         990000
       ],
@@ -9409,14 +9441,18 @@
         293000,
         310000,
         350000,
+        350000,
+        350000,
         375000,
         424282,
         427770,
         445000,
+        450000,
         471000,
         630000
       ],
       "Portage|Sharon, Town of": [
+        118000,
         150000
       ],
       "Portage|Stevens Point, City of": [
@@ -9438,7 +9474,9 @@
         260000,
         266500,
         299900,
-        305000
+        305000,
+        330000,
+        357000
       ],
       "Portage|Whiting, Village of": [
         342500,
