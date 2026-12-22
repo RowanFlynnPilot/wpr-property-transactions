@@ -18,6 +18,7 @@ import { readUrlState, writeUrlState } from "./lib/urlState.js";
 import { downloadCsv } from "./lib/csv.js";
 import { track } from "./lib/analytics.js";
 import MarketMix from "./components/MarketMix.jsx";
+import TownStats from "./components/TownStats.jsx";
 import LandPrices from "./components/LandPrices.jsx";
 import RepeatParties from "./components/RepeatParties.jsx";
 
@@ -287,6 +288,12 @@ export default function App() {
               {stale && <> · this feed is behind — a refresh may have failed</>}
             </p>
           )}
+          {latestRecorded && (
+            <p className="data-lag">
+              A sale appears here after its deed is recorded with the county and posted by the state, which can
+              take from a few days to a few weeks after closing.
+            </p>
+          )}
         </header>
 
       <KpiHero
@@ -417,6 +424,16 @@ export default function App() {
               setFilters((f) => (t ? { ...f, county: t.county, municipality: t.muni } : { ...f, municipality: "" }))
             }
             onSeeSales={() => setTab("sales")}
+          />
+          <TownStats
+            county={filters.county}
+            selectedKey={selectedKey}
+            onSelect={(t) => {
+              setFilters((f) => ({ ...f, county: t.county, municipality: t.muni }));
+              requestAnimationFrame(() =>
+                document.querySelector(".tabs")?.scrollIntoView({ behavior: "smooth", block: "start" })
+              );
+            }}
           />
         </div>
       )}

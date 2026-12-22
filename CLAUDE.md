@@ -392,6 +392,11 @@ Matched to wausaupilotandreview.com (2026-07-04 brand pass):
   list shows a per-acre line under the price of those sales. `RepeatParties`
   lists names on two or more of the last 30 days' sales as seller or buyer;
   a click searches the list for the name. Both read the 30-day feed only.
+- **Every community, side by side (2026-12-21, Your town tab):** `TownStats`
+  is a sortable table of all communities from `muni_history.json`: homes sold,
+  typical price (10 sales), middle half of prices, change on the year before
+  (50 sales in both years). A row click opens that community's report. The
+  header also carries one sentence on the recording lag (`.data-lag`).
 - **Chart accessibility:** every chart drawing is `aria-hidden` and paired with a
   `ChartDataTable` (visually hidden table, same numbers) — or with visible text that
   already carries every value. New charts follow the same rule.

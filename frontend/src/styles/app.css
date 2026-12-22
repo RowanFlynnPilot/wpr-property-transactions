@@ -3942,3 +3942,107 @@ h2 {
   color: #666;
   white-space: normal;
 }
+
+.data-lag {
+  margin: 0.25rem 0 0;
+  max-width: 62ch;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: #666;
+}
+/* --- Every community, side by side (Your town tab) -------------------------- */
+.town-stats {
+  margin: 2rem 0 1rem;
+}
+.ts-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.ts-table th,
+.ts-table td {
+  padding: 0.42rem 0.5rem;
+  border-bottom: 1px solid var(--wpr-rule);
+  text-align: left;
+}
+.ts-table thead th {
+  padding: 0;
+  border-bottom: 2px solid var(--wpr-ink);
+}
+.ts-table thead button {
+  width: 100%;
+  padding: 0.5rem;
+  background: none;
+  border: 0;
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--wpr-ink);
+  text-align: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ts-table .num {
+  text-align: right;
+  font-family: var(--font-data);
+  white-space: nowrap;
+}
+.ts-table thead .num {
+  font-family: inherit;
+}
+.ts-table tbody th button {
+  padding: 0;
+  background: none;
+  border: 0;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--wpr-teal-dark);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.ts-table tbody tr:hover td,
+.ts-table tbody tr:hover th {
+  background: #f4f4f1;
+}
+.ts-table tbody tr.on td,
+.ts-table tbody tr.on th {
+  background: var(--wpr-teal-tint, #eaf2f0);
+}
+.ts-table .ts-price {
+  font-weight: 600;
+}
+.ts-table .up {
+  color: #1d6b4f;
+}
+.ts-table .down {
+  color: #a3271f;
+}
+.ts-note {
+  margin: 0.7rem 0 0;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  color: #666;
+}
+.town-stats .show-more {
+  margin-top: 0.8rem;
+}
+@media (max-width: 640px) {
+  .ts-table .ts-county,
+  .ts-table .ts-range {
+    display: none;
+  }
+  .ts-table th,
+  .ts-table td {
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
+  }
+  .ts-table thead button {
+    padding: 0.5rem 0.25rem;
+    white-space: normal;
+  }
+}
