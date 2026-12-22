@@ -110,7 +110,7 @@ export default function TownStats({ county, selectedKey, onSelect }) {
                 {r.low == null ? "—" : `${moneyCompact(r.low)}–${moneyCompact(r.high)}`}
               </td>
               <td className={`num ${r.change == null ? "" : r.change >= 0 ? "up" : "down"}`}>
-                {r.change == null ? "—" : `${r.change >= 0 ? "▲" : "▼"} ${Math.abs(r.change).toFixed(1)}%`}
+                {r.change == null ? "—" : `${r.change >= 0 ? "▲" : "▼"} ${(Math.abs(r.change) * 100).toFixed(1)}%`}
               </td>
             </tr>
           ))}
