@@ -8,6 +8,7 @@ import csv
 from datetime import datetime
 from pathlib import Path
 
+from .merge import merge_split_filings
 from .models import Transaction
 
 
@@ -45,9 +46,11 @@ def _yes_no(raw: str) -> bool | None:
 
 
 def parse_csv(path: Path) -> list[Transaction]:
+    """One Transaction per SALE: co-owners' split filings are merged, so every
+    consumer (feed, history, summary) counts the same sales."""
     with open(path, newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
-        return [
+        return merge_split_filings([
             Transaction(
                 county=r["County"].strip(),
                 document_number=r["Document Number"].strip(),
@@ -66,6 +69,7 @@ def parse_csv(path: Path) -> list[Transaction]:
                 grantee_type=r.get("Grantee Type", "").strip(),
                 financed=_yes_no(r.get("Has Financing?", "")),
                 primary_residence=_yes_no(r.get("Primary Residence of Grantee?", "")),
+                partial_parcel="less than 100" in r.get("Part of Parcel Transferred", "").lower(),
             )
             for r in reader
-        ]
+        ])

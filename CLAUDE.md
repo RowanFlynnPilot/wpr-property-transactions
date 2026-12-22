@@ -179,6 +179,15 @@ Editor's decisions, and how each is enforced:
    feed: cash purchases, company buyers, not-primary-residence, per use group x
    county). Never add those two fields to the public record without the editor.
 
+**Split filings are merged into one sale** *(2026-12-21)* → when co-owners each
+file a return for their share of one property, DOR lists one sale as several rows
+at a fraction of the price (Harding, Oct 2026: two $175,000 lots filed as eight
+$43,750 "sales"). `scraper/merge.py`, called from `parse_csv`, merges rows flagged
+"Part of Parcel Transferred: less than 100%" that share county, municipality,
+recorded date, buyer and address (parcel number where there is no address); the
+price is summed and the seller reads "<first seller> and N others". An ordinary
+sale of part of a parcel is untouched. Changing this rule needs a full re-backfill.
+
 **Parcel number is withheld** (not on `PublishedRecord`): a free county GIS lookup on a
 parcel number re-identifies the exact property, defeating decision (3). This extends the
 editor's intent beyond her literal answers — flagged to her for confirmation. To re-include
@@ -227,6 +236,7 @@ wpr-property-transactions/
 │   ├── models.py             # Transaction schema (dataclass) + JSON serialization
 │   ├── tap.py                # Playwright: search -> Select All -> Generate Report -> CSV download
 │   ├── parse.py              # DOR CSV rows -> Transaction objects (incl. property_use)
+│   ├── merge.py              # co-owners' split filings -> one sale (called by parse_csv)
 │   ├── policy.py             # editorial publish policy: filter + clean -> PublishedRecord
 │   ├── scrape.py             # orchestration entry point; writes data/transactions.json
 │   └── history.py            # rolling 12-mo aggregates from monthly pulls (both files below)

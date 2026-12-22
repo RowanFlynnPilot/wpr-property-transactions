@@ -35,6 +35,9 @@ class Transaction:
     grantee_type: str = ""                  # DOR "Grantee Type", e.g. "Limited liability company"
     financed: bool | None = None            # DOR "Has Financing?"; None = not stated
     primary_residence: bool | None = None   # DOR "Primary Residence of Grantee?"
+    # DOR "Part of Parcel Transferred" = less than 100%. Used only to merge
+    # co-owners' split filings into one sale (scraper/merge.py); never published.
+    partial_parcel: bool = False
 
     def __post_init__(self) -> None:
         if not self.county or not self.municipality:
