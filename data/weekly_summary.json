@@ -1,23 +1,23 @@
 {
-  "generated_on": "2026-12-20",
-  "week_start": "2026-12-12",
-  "week_end": "2026-12-18",
-  "sales": 110,
-  "total_volume": 37582607,
-  "median_home_price": 232500,
-  "home_sales": 98,
+  "generated_on": "2026-12-21",
+  "week_start": "2026-12-15",
+  "week_end": "2026-12-21",
+  "sales": 119,
+  "total_volume": 36673335,
+  "median_home_price": 221500,
+  "home_sales": 108,
   "by_county": {
-    "Marathon": 46,
-    "Lincoln": 11,
+    "Marathon": 56,
+    "Lincoln": 17,
     "Langlade": 6,
-    "Taylor": 10,
-    "Shawano": 9,
-    "Portage": 28
+    "Taylor": 9,
+    "Shawano": 6,
+    "Portage": 25
   },
   "most_active_community": {
     "municipality": "Wausau, City of",
     "county": "Marathon",
-    "sales": 16
+    "sales": 23
   },
   "top_sales": [
     {
@@ -27,14 +27,6 @@
       "property_use": "Commercial",
       "sale_price": 5725000,
       "recorded_date": "2026-12-16"
-    },
-    {
-      "address": "316 S. 3rd Avenue",
-      "municipality": "Edgar, Village of",
-      "county": "Marathon",
-      "property_use": "Commercial",
-      "sale_price": 3004400,
-      "recorded_date": "2026-12-14"
     },
     {
       "address": "148529 Bird Lane",
@@ -59,8 +51,16 @@
       "property_use": "Single family",
       "sale_price": 720000,
       "recorded_date": "2026-12-15"
+    },
+    {
+      "address": "158 Oak Rd N",
+      "municipality": "Stockton, Town of",
+      "county": "Portage",
+      "property_use": "Single family",
+      "sale_price": 713000,
+      "recorded_date": "2026-12-21"
     }
   ],
-  "text": "110 property sales totaling $37,582,607 were recorded across the six-county region Dec 12-18. The median single-family home sold for $232,500. The largest sale was $5,725,000 for 1636 North 3rd Avenue in Wausau.",
+  "text": "119 property sales totaling $36,673,335 were recorded across the six-county region Dec 15-21. The median single-family home sold for $221,500. The largest sale was $5,725,000 for 1636 North 3rd Avenue in Wausau.",
   "url": "https://wausaupilotandreview.com/property-transactions/"
 }
