@@ -1,56 +1,40 @@
 {
-  "generated_on": "2026-12-21",
-  "week_start": "2026-12-15",
-  "week_end": "2026-12-21",
-  "sales": 119,
-  "total_volume": 36673335,
-  "median_home_price": 221500,
-  "home_sales": 108,
+  "generated_on": "2026-12-27",
+  "week_start": "2026-12-17",
+  "week_end": "2026-12-23",
+  "sales": 125,
+  "total_volume": 28552220,
+  "median_home_price": 210000,
+  "home_sales": 106,
   "by_county": {
     "Marathon": 56,
-    "Lincoln": 17,
+    "Lincoln": 20,
     "Langlade": 6,
-    "Taylor": 9,
-    "Shawano": 6,
-    "Portage": 25
+    "Taylor": 15,
+    "Shawano": 10,
+    "Portage": 18
   },
   "most_active_community": {
     "municipality": "Wausau, City of",
     "county": "Marathon",
-    "sales": 23
+    "sales": 21
   },
   "top_sales": [
     {
-      "address": "1636 North 3rd Avenue",
-      "municipality": "Wausau, City of",
-      "county": "Marathon",
+      "address": "502 N. Us 45 Hwy",
+      "municipality": "Tigerton, Village of",
+      "county": "Shawano",
       "property_use": "Commercial",
-      "sale_price": 5725000,
-      "recorded_date": "2026-12-16"
+      "sale_price": 1901407,
+      "recorded_date": "2026-12-23"
     },
     {
-      "address": "148529 Bird Lane",
-      "municipality": "Knowlton, Town of",
-      "county": "Marathon",
-      "property_use": "Single family",
-      "sale_price": 2698500,
-      "recorded_date": "2026-12-15"
-    },
-    {
-      "address": "10053 Pine Tree Trail",
-      "municipality": "New Hope, Town of",
-      "county": "Portage",
-      "property_use": "Single family",
-      "sale_price": 990000,
-      "recorded_date": "2026-12-16"
-    },
-    {
-      "address": "W799 Barker Avenue",
-      "municipality": "Pine River, Town of",
+      "address": "W1120 Echo Lake Rd",
+      "municipality": "Russell, Town of",
       "county": "Lincoln",
       "property_use": "Single family",
       "sale_price": 720000,
-      "recorded_date": "2026-12-15"
+      "recorded_date": "2026-12-22"
     },
     {
       "address": "158 Oak Rd N",
@@ -59,8 +43,24 @@
       "property_use": "Single family",
       "sale_price": 713000,
       "recorded_date": "2026-12-21"
+    },
+    {
+      "address": "129187 Hillwood Rd",
+      "municipality": "Emmet, Town of",
+      "county": "Marathon",
+      "property_use": "Single family",
+      "sale_price": 575000,
+      "recorded_date": "2026-12-23"
+    },
+    {
+      "address": "231704 Twin Fawn Trail",
+      "municipality": "Stettin, Town of",
+      "county": "Marathon",
+      "property_use": "Single family",
+      "sale_price": 548590,
+      "recorded_date": "2026-12-18"
     }
   ],
-  "text": "119 property sales totaling $36,673,335 were recorded across the six-county region Dec 15-21. The median single-family home sold for $221,500. The largest sale was $5,725,000 for 1636 North 3rd Avenue in Wausau.",
+  "text": "125 property sales totaling $28,552,220 were recorded across the six-county region Dec 17-23. The median single-family home sold for $210,000. The largest sale was $1,901,407 for 502 N. Us 45 Hwy in Tigerton.",
   "url": "https://wausaupilotandreview.com/property-transactions/"
 }
